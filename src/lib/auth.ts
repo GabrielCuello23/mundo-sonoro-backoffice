@@ -28,8 +28,18 @@ export function mapApiUser(user: ApiUser): User {
 }
 
 export function getApiErrorMessage(error: unknown): string {
-  const candidate = error as { response?: { data?: { message?: string | string[] } } };
-  const message = candidate.response?.data?.message;
+  const candidate = error as {
+    response?: {
+      data?: {
+        message?: string | string[];
+        error?: string | { message?: string | string[] };
+      };
+    };
+  };
+  const data = candidate.response?.data;
+  const message =
+    data?.message ??
+    (typeof data?.error === 'string' ? data.error : data?.error?.message);
   if (Array.isArray(message)) return message.join(', ');
   return message || 'No se pudo completar la operación';
 }
