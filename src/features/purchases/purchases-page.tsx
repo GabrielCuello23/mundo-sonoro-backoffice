@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, Clock3, Download, FileText, PackageOpen, RefreshCw, ShoppingCart, X, XCircle } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { CheckCircle2, Clock3, ClipboardList, Download, FileText, Loader2, PackageOpen, RefreshCw, ShoppingCart, X, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { capitalizeFirstLetter, formatCurrency } from '@/lib/utils';
-import { acceptPurchaseContract, downloadPurchaseContracts, getPurchaseContracts, getPurchaseDownloads, getPurchases, type Purchase } from './purchases-api';
+import { acceptPurchaseContract, completeServiceOrder, downloadPurchaseContracts, getDigitalPurchaseDownloads, getDigitalPurchases, getPurchaseContracts, getPurchaseDownloads, getPurchases, getServiceOrders, requestServiceRevision, type BuyerServiceOrder, type Purchase } from './purchases-api';
 import { useState } from 'react';
 import { useLanguage } from '@/providers/language-provider';
 
@@ -34,10 +34,15 @@ function statusClass(status: Purchase['status']) {
 
 export function PurchasesPage() {
   const { t, language } = useLanguage();
+  const queryClient = useQueryClient();
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['purchases'],
     queryFn: () => getPurchases(),
   });
+  const serviceOrders = useQuery({ queryKey: ['buyer-service-orders'], queryFn: getServiceOrders });
+  const digitalPurchases = useQuery({ queryKey: ['digital-purchases'], queryFn: getDigitalPurchases });
+  const revisionMutation = useMutation({ mutationFn: ({ id, note }: { id: string; note: string }) => requestServiceRevision(id, note), onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['buyer-service-orders'] }); }, onError: () => undefined });
+  const completeMutation = useMutation({ mutationFn: completeServiceOrder, onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['buyer-service-orders'] }); }, onError: () => undefined });
 
   if (isLoading) {
     return <div className="space-y-6"><div className="h-10 w-56 animate-pulse rounded bg-slate-200 dark:bg-slate-800" /><div className="h-64 animate-pulse rounded-xl bg-white dark:bg-slate-900" /></div>;
@@ -55,7 +60,21 @@ export function PurchasesPage() {
         {data.items.length === 0 ? <div className="flex min-h-56 flex-col items-center justify-center text-center"><div className="mb-4 rounded-2xl bg-brand-50 p-4 text-brand-600 dark:bg-brand-500/10"><PackageOpen size={30} /></div><h2 className="font-semibold text-slate-900 dark:text-white">{t('noPurchases')}</h2><p className="mt-2 max-w-md text-sm text-slate-500">{t('noPurchasesHint')}</p></div> : <div className="space-y-3">{data.items.map((purchase) => <div key={purchase.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"><div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><p className="font-semibold text-slate-900 dark:text-white">{purchase.items.map((item) => item.title).join(', ')}</p><p className="mt-1 text-xs text-slate-500">{formatDate(purchase.createdAt, language)} · {t('order')} {purchase.id.slice(0, 8).toUpperCase()}</p></div><div className="flex items-center gap-3"><Badge className={statusClass(purchase.status)}>{statusIcon(purchase.status)}{statusLabel(purchase.status, t)}</Badge><span className="font-semibold text-slate-900 dark:text-white">{formatCurrency(purchase.totalCents / 100)}</span></div></div><div className="mt-3 flex flex-wrap items-center gap-2">{purchase.items.map((item) => <Badge key={item.id} className="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{item.licenseName} · {capitalizeFirstLetter(item.producer.displayName)}</Badge>)}{purchase.status === 'PAID' && <><DownloadButton orderId={purchase.id} /><ContractButton orderId={purchase.id} /></>}</div></div>)}</div>}
       </CardContent>
     </Card>
+    <Card><CardHeader><CardTitle className="flex items-center gap-2"><ClipboardList size={20} /> Mis servicios</CardTitle></CardHeader><CardContent className="space-y-4">{serviceOrders.isLoading ? <Loader2 className="mx-auto animate-spin" /> : serviceOrders.data?.length ? serviceOrders.data.map((order) => <ServiceOrderCard key={order.id} order={order} onRevision={(note) => revisionMutation.mutate({ id: order.id, note })} onComplete={() => completeMutation.mutate(order.id)} />) : <p className="text-sm text-slate-500">Todavía no tenés pedidos de servicios.</p>}</CardContent></Card>
+    <Card><CardHeader><CardTitle className="flex items-center gap-2"><PackageOpen size={20} /> Mis sound kits</CardTitle></CardHeader><CardContent className="space-y-3">{digitalPurchases.isLoading ? <Loader2 className="mx-auto animate-spin" /> : digitalPurchases.data?.length ? digitalPurchases.data.map((purchase) => <DigitalPurchaseCard key={purchase.id} purchase={purchase} />) : <p className="text-sm text-slate-500">Todavía no compraste sound kits.</p>}</CardContent></Card>
   </div>;
+}
+
+function DigitalPurchaseCard({ purchase }: { purchase: import('./purchases-api').DigitalPurchase }) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  async function download() { setLoading(true); setError(false); try { const files = await getDigitalPurchaseDownloads(purchase.id); files.filter((file) => file.downloadUrl).forEach((file) => window.open(file.downloadUrl!, '_blank', 'noopener,noreferrer')); } catch { setError(true); } finally { setLoading(false); } }
+  return <div className="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700"><div><p className="font-semibold text-slate-900 dark:text-white">{purchase.product.title}</p><p className="mt-1 text-xs text-slate-500">{purchase.product.licenseName} · {purchase.status} · {new Date(purchase.createdAt).toLocaleDateString('es-AR')}</p></div>{purchase.status === 'PAID' && <Button size="sm" variant="outline" onClick={() => void download()} disabled={loading}><Download size={14} />{error ? 'Reintentar' : loading ? 'Preparando…' : 'Descargar kit'}</Button>}</div>;
+}
+
+function ServiceOrderCard({ order, onRevision, onComplete }: { order: BuyerServiceOrder; onRevision: (note: string) => void; onComplete: () => void }) {
+  const [note, setNote] = useState('');
+  return <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"><div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><p className="font-semibold text-slate-900 dark:text-white">{order.offering.title}</p><p className="mt-1 text-xs text-slate-500">{order.status} · pago {order.paymentStatus} · revisiones {order.revisionCount}/{order.revisionsIncluded}</p><p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600 dark:text-slate-300">{order.brief}</p></div>{order.agreedPriceCents !== null && <span className="font-semibold text-slate-900 dark:text-white">{formatCurrency(order.agreedPriceCents / 100)}</span>}</div>{order.deliveries.length > 0 && <div className="mt-4 space-y-2">{order.deliveries.map((delivery) => <div key={delivery.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300"><span>{delivery.message ?? 'Nueva entrega'} · {delivery.asset?.originalName ?? 'Sin archivo'}</span>{delivery.asset?.downloadUrl && <a href={delivery.asset.downloadUrl} target="_blank" rel="noreferrer" className="font-semibold underline">Descargar</a>}</div>)}</div>}{order.status === 'DELIVERED' && <div className="mt-4 flex flex-col gap-2 sm:flex-row"><input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Comentario para una revisión (opcional)" className="min-w-0 flex-1 rounded-md border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-white/10" /><Button size="sm" variant="outline" disabled={!note.trim()} onClick={() => { onRevision(note.trim()); setNote(''); }}>Solicitar revisión</Button><Button size="sm" onClick={onComplete}>Aceptar entrega</Button></div>}</div>;
 }
 
 function DownloadButton({ orderId }: { orderId: string }) {

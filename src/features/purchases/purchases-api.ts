@@ -80,3 +80,29 @@ export async function downloadPurchaseContracts(orderId: string) {
   const response = await apiClient.get<Blob>(`/purchases/${orderId}/contracts.pdf`, { responseType: 'blob' });
   return response.data;
 }
+
+export type BuyerServiceOrder = {
+  id: string;
+  brief: string;
+  agreedPriceCents: number | null;
+  revisionsIncluded: number;
+  revisionCount: number;
+  paymentStatus: string;
+  status: string;
+  offering: { title: string; category: string };
+  deliveries: Array<{ id: string; message: string | null; asset: { downloadUrl?: string | null; originalName: string } | null; createdAt: string }>;
+};
+
+export async function getServiceOrders() {
+  return (await apiClient.get<BuyerServiceOrder[]>('/service-orders/mine')).data;
+}
+
+export type DigitalPurchase = { id: string; buyerEmail: string; priceCents: number; currency: string; status: 'PENDING' | 'PAID' | 'CANCELLED' | 'REFUNDED'; createdAt: string; product: { id: string; title: string; type: string; licenseName: string } };
+export async function getDigitalPurchases() { return (await apiClient.get<DigitalPurchase[]>('/digital-purchases/mine')).data; }
+export async function getDigitalPurchaseDownloads(id: string) { return (await apiClient.get<{ files: Array<{ id: string; label: string; downloadUrl: string | null }> }>(`/digital-purchases/${id}/downloads`)).data.files; }
+export async function requestServiceRevision(id: string, note: string) {
+  return (await apiClient.post(`/service-orders/${id}/revision`, { note })).data;
+}
+export async function completeServiceOrder(id: string) {
+  return (await apiClient.post(`/service-orders/${id}/complete`)).data;
+}
