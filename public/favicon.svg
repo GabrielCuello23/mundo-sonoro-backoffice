@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Mundo Sonoro Backoffice</title>
+  <rect width="64" height="64" rx="16" fill="#d8fa6d"/>
+  <circle cx="32" cy="32" r="19" fill="#0b0d0b"/>
+  <circle cx="32" cy="32" r="7" fill="#d8fa6d"/>
+  <path d="M32 13a19 19 0 0 1 19 19" fill="none" stroke="#0b0d0b" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -6,11 +6,22 @@ export type DigitalProduct = {
   title: string;
   type: string;
   priceCents: number;
+  soundCount: number;
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  visibility: 'PUBLIC' | 'PRIVATE' | 'UNLISTED';
+  scheduledAt: string | null;
   licenseName: string;
+  licenses: Array<{ id: string; kind: 'ROYALTY_FREE' | 'FUTURE_PARTICIPATION'; name: string; priceCents: number; terms: string | null; futureParticipation: boolean; profitShareBps: number; publishingShareBps: number; enabled: boolean }>;
+  collaborators: Array<{ id: string; name: string; role: string | null; profitShareBps: number; publishingShareBps: number }>;
+  previews: Array<{ id: string; label: string | null; audioUrl: string | null }>;
   files: Array<{ id: string; role: string; label: string | null; asset: AudioAsset }>;
   cover: { id: string; imageUrl?: string | null } | null;
   preview: { id: string; audioUrl?: string | null } | null;
+};
+
+export type DigitalLicenseSale = {
+  id: string; status: string; buyerEmail: string; priceCents: number; licenseName: string; licenseKind: string;
+  profitShareBps: number; publishingShareBps: number; contractId: string | null; contractStatus: string | null; createdAt: string;
 };
 
 export type ServiceOffering = {
@@ -41,6 +52,7 @@ export type ServiceOrder = {
 };
 
 export const getDigitalProducts = async () => (await apiClient.get<DigitalProduct[]>('/digital-products/mine')).data;
+export const getDigitalProductLicenseSales = async (id: string) => (await apiClient.get<DigitalLicenseSale[]>(`/digital-products/${id}/license-sales`)).data;
 export const getServiceOfferings = async () => (await apiClient.get<ServiceOffering[]>('/service-offerings/mine')).data;
 export const getServiceOrders = async () => (await apiClient.get<ServiceOrder[]>('/service-orders/mine')).data;
 export const updateServiceOrderStatus = async (id: string, status: ServiceOrder['status']) => (await apiClient.patch(`/service-orders/${id}/status`, { status })).data;
@@ -49,13 +61,21 @@ export const deliverServiceOrder = async (id: string, assetId?: string, message?
 export async function createDigitalProduct(payload: {
   title: string; description?: string; type: string; tags: string[]; genre?: string; bpm?: number;
   priceCents: number; licenseName: string; licenseTerms?: string; clearanceNote?: string;
-  previewAudioAssetId: string; coverAssetId?: string; status: 'DRAFT';
+  previewAudioAssetId: string; previewAudioAssetIds?: string[]; coverAssetId?: string; soundCount?: number;
+  visibility?: 'PUBLIC' | 'PRIVATE' | 'UNLISTED'; scheduledAt?: string | null;
+  licenses?: Array<{ kind: 'ROYALTY_FREE' | 'FUTURE_PARTICIPATION'; name: string; priceCents: number; terms?: string; futureParticipation: boolean; profitShareBps: number; publishingShareBps: number }>;
+  collaborators?: Array<{ name: string; role?: string; profitShareBps: number; publishingShareBps: number }>;
+  status: 'DRAFT';
 }) {
   return (await apiClient.post<DigitalProduct>('/digital-products', payload)).data;
 }
 
 export async function attachDigitalProductFile(productId: string, assetId: string, label?: string) {
   return (await apiClient.post(`/digital-products/${productId}/files`, { assetId, label, role: 'DOWNLOAD' })).data;
+}
+
+export async function attachDigitalProductPreview(productId: string, assetId: string, label?: string, sortOrder?: number) {
+  return (await apiClient.post(`/digital-products/${productId}/previews`, { assetId, label, sortOrder })).data;
 }
 
 export async function updateDigitalProductStatus(id: string, status: DigitalProduct['status']) {

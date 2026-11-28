@@ -2304,6 +2304,125 @@ Object.assign(featureTranslations.fr, {
   noAudioAssets: "La bibliothèque ne contient pas encore d’audios.",
 });
 
+Object.assign(featureTranslations.es, {
+  freeTrialEnded: "Prueba gratuita finalizada",
+  unlimitedUntil: "Ilimitado hasta",
+  activatePlanHint: "Activá el plan mensual para continuar.",
+  publish: "Publicar",
+});
+Object.assign(featureTranslations.en, {
+  freeTrial: "Free trial",
+  usedBeats: "beats used",
+  freeTrialEnded: "Free trial ended",
+  unlimitedUntil: "Unlimited until",
+  activatePlanHint: "Activate the monthly plan to continue.",
+  publish: "Publish",
+  mercadoPagoDisconnected: "Mercado Pago disconnected",
+  mercadoPagoConnected: "Mercado Pago connected",
+  mercadoPagoConnectError: "Could not connect Mercado Pago.",
+});
+Object.assign(featureTranslations.pt, {
+  noDescriptionBeat: "Este beat não tem descrição.",
+  noLicenses: "Este beat ainda não tem licenças configuradas.",
+  freeTrial: "Teste gratuito",
+  usedBeats: "beats usados",
+  freeTrialEnded: "Teste gratuito encerrado",
+  unlimitedUntil: "Ilimitado até",
+  activatePlanHint: "Ative o plano mensal para continuar.",
+  publish: "Publicar",
+});
+Object.assign(featureTranslations.it, {
+  noDescriptionBeat: "Questo beat non ha una descrizione.",
+  noLicenses: "Questo beat non ha ancora licenze configurate.",
+  freeTrial: "Prova gratuita",
+  usedBeats: "beat utilizzati",
+  freeTrialEnded: "Prova gratuita terminata",
+  unlimitedUntil: "Illimitato fino al",
+  activatePlanHint: "Attiva il piano mensile per continuare.",
+  publish: "Pubblica",
+});
+Object.assign(featureTranslations.de, {
+  noDescriptionBeat: "Dieser Beat hat keine Beschreibung.",
+  noLicenses: "Für diesen Beat sind noch keine Lizenzen konfiguriert.",
+  freeTrial: "Kostenlose Testphase",
+  usedBeats: "verwendete Beats",
+  freeTrialEnded: "Testphase beendet",
+  unlimitedUntil: "Unbegrenzt bis",
+  activatePlanHint: "Aktiviere den Monatsplan, um fortzufahren.",
+  publish: "Veröffentlichen",
+});
+Object.assign(featureTranslations.fr, {
+  noDescriptionBeat: "Ce beat n’a pas de description.",
+  noLicenses: "Aucune licence n’est encore configurée pour ce beat.",
+  invalidCoverFormat: "Format non pris en charge. Importez une image JPG, PNG ou WEBP.",
+  coverTooLarge: "La couverture dépasse la limite autorisée.",
+  beatTitleRequired: "Le titre du beat est obligatoire.",
+  beatAudioRequired: "Ajoutez un fichier audio pour continuer.",
+  licenseRequired: "Configurez au moins une licence pour publier le beat.",
+  scheduleDateRequired: "Indiquez une date de publication.",
+  scheduleDatePast: "La date de publication doit être future.",
+  commercialFreeLicenseRequired: "Une licence commerciale gratuite est nécessaire.",
+  information: "Informations",
+  titleAndSearch: "Titre et recherche",
+  audioAndCover: "Audio et couverture",
+  pricesAndLimits: "Prix et limites",
+  editBeat: "Modifier le beat",
+  editBeatHint: "Ajustez les informations, les fichiers et les licences du beat.",
+  uploadBeatHint: "Importez un beat, ajoutez sa couverture et configurez ses licences.",
+  title: "Titre",
+  beatDescriptionPlaceholder: "Décrivez le beat, son ambiance ou son utilisation prévue…",
+  schedulePublication: "Programmer la publication",
+  schedulePublicationHint: "Le beat sera publié automatiquement à la date choisie.",
+  publicationDateTime: "Date et heure de publication",
+  scheduleDateHint: "Choisissez une date et une heure futures.",
+  freeDownloadHint: "Choisissez si ce beat peut être téléchargé gratuitement.",
+  freeDownloadType: "Type de téléchargement gratuit",
+  listenAndPractice: "Écoute et pratique",
+  personalUseHint: "Téléchargement réservé à l’écoute et à la pratique personnelles.",
+  freeCommercialHint: "Téléchargement gratuit avec usage commercial autorisé.",
+  freeCommercialNotice: "Une licence commerciale gratuite doit être configurée.",
+  addAnotherTag: "Ajouter un autre tag",
+  tagPlaceholder: "Ex. nocturne, cinématique…",
+  tagHint: "Ajoutez des tags séparés par des virgules.",
+  mood: "Ambiance",
+  useLicensePreset: "Utiliser un preset de licence",
+  manualConfiguration: "Configuration manuelle",
+  presetIndependentHint: "Les modifications s’appliquent uniquement à ce beat.",
+  uploadingAndSaving: "Import et enregistrement…",
+  editPricesLater: "Vous pourrez modifier les prix plus tard.",
+  saveDraft: "Enregistrer le brouillon",
+  savePublication: "Enregistrer la publication",
+  publishBeat: "Publier le beat",
+  chooseFile: "Choisir un fichier",
+  currentFile: "Fichier actuel",
+  exclusiveSale: "Vente exclusive",
+  freeTrial: "Essai gratuit",
+  usedBeats: "beats utilisés",
+  freeTrialEnded: "Essai gratuit terminé",
+  unlimitedUntil: "Illimité jusqu’au",
+  activatePlanHint: "Activez le forfait mensuel pour continuer.",
+  publish: "Publier",
+});
+
+Object.assign(extra.es, { rankingsLoadError: "No pudimos cargar los rankings.", communityInMotion: "La comunidad en movimiento", rankings: "Rankings", rankingsDescription: "Descubrí quiénes están publicando y vendiendo más en Mundo Sonoro.", topPublishers: "Más publican", topPublishersHint: "Productores con más beats publicados", topSellers: "Más venden", topSellersHint: "Productores con más unidades vendidas", beats: "beats", updatedAt: "Actualizado", paidOrdersOnly: "Las ventas cuentan únicamente órdenes pagadas.", noPublicUsername: "Sin usuario público", noRankingData: "Todavía no hay datos para este ranking." });
+Object.assign(extra.en, { rankingsLoadError: "Could not load the rankings.", communityInMotion: "The community in motion", rankings: "Rankings", rankingsDescription: "See who is publishing and selling the most on Mundo Sonoro.", topPublishers: "Top publishers", topPublishersHint: "Producers with the most published beats", topSellers: "Top sellers", topSellersHint: "Producers with the most units sold", beats: "beats", updatedAt: "Updated", paidOrdersOnly: "Only paid orders count toward sales.", noPublicUsername: "No public username", noRankingData: "There is no data for this ranking yet." });
+Object.assign(extra.pt, { rankingsLoadError: "Não foi possível carregar os rankings.", communityInMotion: "A comunidade em movimento", rankings: "Rankings", rankingsDescription: "Descubra quem publica e vende mais no Mundo Sonoro.", topPublishers: "Quem mais publica", topPublishersHint: "Produtores com mais beats publicados", topSellers: "Quem mais vende", topSellersHint: "Produtores com mais unidades vendidas", beats: "beats", updatedAt: "Atualizado", paidOrdersOnly: "As vendas contam apenas pedidos pagos.", noPublicUsername: "Sem usuário público", noRankingData: "Ainda não há dados para este ranking." });
+Object.assign(extra.it, { rankingsLoadError: "Impossibile caricare le classifiche.", communityInMotion: "La community in movimento", rankings: "Classifiche", rankingsDescription: "Scopri chi pubblica e vende di più su Mundo Sonoro.", topPublishers: "Chi pubblica di più", topPublishersHint: "Produttori con più beat pubblicati", topSellers: "Chi vende di più", topSellersHint: "Produttori con più unità vendute", beats: "beat", updatedAt: "Aggiornato", paidOrdersOnly: "Le vendite conteggiano solo gli ordini pagati.", noPublicUsername: "Nessun nome utente pubblico", noRankingData: "Non ci sono ancora dati per questa classifica." });
+Object.assign(extra.de, { rankingsLoadError: "Ranglisten konnten nicht geladen werden.", communityInMotion: "Die Community in Bewegung", rankings: "Ranglisten", rankingsDescription: "Entdecke, wer auf Mundo Sonoro am meisten veröffentlicht und verkauft.", topPublishers: "Meiste Veröffentlichungen", topPublishersHint: "Produzenten mit den meisten veröffentlichten Beats", topSellers: "Meiste Verkäufe", topSellersHint: "Produzenten mit den meisten verkauften Einheiten", beats: "Beats", updatedAt: "Aktualisiert", paidOrdersOnly: "Für Verkäufe zählen nur bezahlte Bestellungen.", noPublicUsername: "Kein öffentlicher Benutzername", noRankingData: "Noch keine Daten für diese Rangliste." });
+Object.assign(extra.fr, { rankingsLoadError: "Impossible de charger les classements.", communityInMotion: "La communauté en mouvement", rankings: "Classements", rankingsDescription: "Découvrez qui publie et vend le plus sur Mundo Sonoro.", topPublishers: "Meilleurs éditeurs", topPublishersHint: "Producteurs ayant publié le plus de beats", topSellers: "Meilleurs vendeurs", topSellersHint: "Producteurs ayant vendu le plus d’unités", beats: "beats", updatedAt: "Mis à jour", paidOrdersOnly: "Seules les commandes payées comptent dans les ventes.", noPublicUsername: "Aucun nom d’utilisateur public", noRankingData: "Aucune donnée pour ce classement pour le moment." });
+Object.assign(extra.es, { rewardWon: "Ganaste {points} puntos en la ruleta", rewardRedeemed: "Canjeaste un mes gratis de suscripción", emailVerifiedSpin: "Email verificado. Ya podés girar la ruleta.", rewardsLoadError: "No pudimos cargar tus recompensas.", growthProgram: "Programa de crecimiento", rewards: "Recompensas", rewardsDescription: "Invitá compradores, ganá puntos y accedé a meses gratis de Mundo Sonoro.", pointsAvailable: "Puntos disponibles", forFreeMonth: "para un mes gratis", dailyWheel: "Ruleta diaria", spinAvailable: "Giro disponible", available: "Disponible", on: "el", soon: "pronto", spinning: "Girando…", spinWheel: "Girar ruleta", monthlyRedeem: "Canje mensual", readyToRedeem: "Listo para canjear", pointsMissing: "Faltan", redeeming: "Canjeando…", redeemFreeMonth: "Canjear mes gratis" });
+Object.assign(extra.en, { rewardWon: "You won {points} points on the wheel", rewardRedeemed: "You redeemed one free subscription month", emailVerifiedSpin: "Email verified. You can spin the wheel now.", rewardsLoadError: "Could not load your rewards.", growthProgram: "Growth program", rewards: "Rewards", rewardsDescription: "Invite buyers, earn points, and unlock free months of Mundo Sonoro.", pointsAvailable: "Available points", forFreeMonth: "toward a free month", dailyWheel: "Daily wheel", spinAvailable: "Spin available", available: "Available", on: "on", soon: "soon", spinning: "Spinning…", spinWheel: "Spin the wheel", monthlyRedeem: "Monthly redemption", readyToRedeem: "Ready to redeem", pointsMissing: "Missing", redeeming: "Redeeming…", redeemFreeMonth: "Redeem free month" });
+Object.assign(extra.pt, { rewardWon: "Você ganhou {points} pontos na roleta", rewardRedeemed: "Você resgatou um mês grátis de assinatura", emailVerifiedSpin: "Email verificado. Você já pode girar a roleta.", rewardsLoadError: "Não foi possível carregar suas recompensas.", growthProgram: "Programa de crescimento", rewards: "Recompensas", rewardsDescription: "Convide compradores, ganhe pontos e acesse meses grátis do Mundo Sonoro.", pointsAvailable: "Pontos disponíveis", forFreeMonth: "para um mês grátis", dailyWheel: "Roleta diária", spinAvailable: "Giro disponível", available: "Disponível", on: "em", soon: "em breve", spinning: "Girando…", spinWheel: "Girar roleta", monthlyRedeem: "Resgate mensal", readyToRedeem: "Pronto para resgatar", pointsMissing: "Faltam", redeeming: "Resgatando…", redeemFreeMonth: "Resgatar mês grátis" });
+Object.assign(extra.it, { rewardWon: "Hai vinto {points} punti alla ruota", rewardRedeemed: "Hai riscattato un mese di abbonamento gratuito", emailVerifiedSpin: "Email verificata. Ora puoi girare la ruota.", rewardsLoadError: "Impossibile caricare i premi.", growthProgram: "Programma di crescita", rewards: "Premi", rewardsDescription: "Invita acquirenti, guadagna punti e ottieni mesi gratuiti di Mundo Sonoro.", pointsAvailable: "Punti disponibili", forFreeMonth: "per un mese gratuito", dailyWheel: "Ruota giornaliera", spinAvailable: "Giro disponibile", available: "Disponibile", on: "il", soon: "presto", spinning: "Giro in corso…", spinWheel: "Gira la ruota", monthlyRedeem: "Riscatto mensile", readyToRedeem: "Pronto per il riscatto", pointsMissing: "Mancano", redeeming: "Riscatto…", redeemFreeMonth: "Riscatta mese gratuito" });
+Object.assign(extra.de, { rewardWon: "Du hast {points} Punkte am Glücksrad gewonnen", rewardRedeemed: "Du hast einen kostenlosen Abomonat eingelöst", emailVerifiedSpin: "E-Mail bestätigt. Du kannst jetzt drehen.", rewardsLoadError: "Belohnungen konnten nicht geladen werden.", growthProgram: "Wachstumsprogramm", rewards: "Belohnungen", rewardsDescription: "Lade Käufer ein, sammle Punkte und erhalte kostenlose Monate bei Mundo Sonoro.", pointsAvailable: "Verfügbare Punkte", forFreeMonth: "für einen kostenlosen Monat", dailyWheel: "Tägliches Glücksrad", spinAvailable: "Drehung verfügbar", available: "Verfügbar", on: "am", soon: "bald", spinning: "Wird gedreht…", spinWheel: "Glücksrad drehen", monthlyRedeem: "Monatliche Einlösung", readyToRedeem: "Bereit zum Einlösen", pointsMissing: "Fehlen", redeeming: "Wird eingelöst…", redeemFreeMonth: "Kostenlosen Monat einlösen" });
+Object.assign(extra.fr, { rewardWon: "Vous avez gagné {points} points à la roue", rewardRedeemed: "Vous avez obtenu un mois d’abonnement gratuit", emailVerifiedSpin: "E-mail vérifié. Vous pouvez tourner la roue.", rewardsLoadError: "Impossible de charger vos récompenses.", growthProgram: "Programme de croissance", rewards: "Récompenses", rewardsDescription: "Invitez des acheteurs, gagnez des points et obtenez des mois gratuits sur Mundo Sonoro.", pointsAvailable: "Points disponibles", forFreeMonth: "pour un mois gratuit", dailyWheel: "Roue quotidienne", spinAvailable: "Tour disponible", available: "Disponible", on: "le", soon: "bientôt", spinning: "La roue tourne…", spinWheel: "Tourner la roue", monthlyRedeem: "Échange mensuel", readyToRedeem: "Prêt à échanger", pointsMissing: "Il manque", redeeming: "Échange…", redeemFreeMonth: "Échanger un mois gratuit" });
+Object.assign(extra.es, { codeCopied: "Código copiado", referralCodeTitle: "Tu código de invitación", referralCodeHint: "Compartilo con compradores. Cuando una compra aprobada use tu código, recibís 30 puntos.", generating: "Generando…", copyCode: "Copiar código", pointsHistory: "Historial de puntos", noPointActivity: "Todavía no tenés movimientos de puntos.", points: "puntos" });
+Object.assign(extra.en, { codeCopied: "Code copied", referralCodeTitle: "Your referral code", referralCodeHint: "Share it with buyers. When an approved purchase uses your code, you receive 30 points.", generating: "Generating…", copyCode: "Copy code", pointsHistory: "Points history", noPointActivity: "You do not have point activity yet.", points: "points" });
+Object.assign(extra.pt, { codeCopied: "Código copiado", referralCodeTitle: "Seu código de indicação", referralCodeHint: "Compartilhe com compradores. Quando uma compra aprovada usar seu código, você recebe 30 pontos.", generating: "Gerando…", copyCode: "Copiar código", pointsHistory: "Histórico de pontos", noPointActivity: "Você ainda não tem movimentos de pontos.", points: "pontos" });
+Object.assign(extra.it, { codeCopied: "Codice copiato", referralCodeTitle: "Il tuo codice invito", referralCodeHint: "Condividilo con gli acquirenti. Quando un acquisto approvato usa il tuo codice, ricevi 30 punti.", generating: "Generazione…", copyCode: "Copia codice", pointsHistory: "Cronologia punti", noPointActivity: "Non hai ancora movimenti di punti.", points: "punti" });
+Object.assign(extra.de, { codeCopied: "Code kopiert", referralCodeTitle: "Dein Einladungscode", referralCodeHint: "Teile ihn mit Käufern. Wenn ein genehmigter Kauf deinen Code verwendet, erhältst du 30 Punkte.", generating: "Wird erstellt…", copyCode: "Code kopieren", pointsHistory: "Punkteverlauf", noPointActivity: "Du hast noch keine Punktebewegungen.", points: "Punkte" });
+Object.assign(extra.fr, { codeCopied: "Code copié", referralCodeTitle: "Votre code de parrainage", referralCodeHint: "Partagez-le avec les acheteurs. Lorsqu’un achat approuvé utilise votre code, vous recevez 30 points.", generating: "Génération…", copyCode: "Copier le code", pointsHistory: "Historique des points", noPointActivity: "Vous n’avez pas encore d’activité de points.", points: "points" });
+
 type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
