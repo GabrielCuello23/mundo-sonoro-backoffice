@@ -1,0 +1,21 @@
+import { apiClient } from '@/lib/api-client';
+
+export interface ProducerSubscription {
+  status: 'TRIAL' | 'ACTIVE' | 'EXPIRED' | 'PAST_DUE' | 'CANCELLED';
+  isTrial: boolean;
+  isActive: boolean;
+  isFree: boolean;
+  canUpload: boolean;
+  beatCount: number;
+  beatLimit: number | null;
+  trialEndsAt: string;
+  freeAccessEndsAt: string | null;
+  currentPeriodEndsAt: string | null;
+  monthlyPrice: number;
+  currency: string;
+}
+
+export async function getProducerSubscription(): Promise<ProducerSubscription> {
+  const response = await apiClient.get<ProducerSubscription>('/producer/subscription');
+  return response.data;
+}

@@ -1,0 +1,114 @@
+import { useEffect, useMemo, useRef, useState, type DragEventHandler } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Compass, GripVertical, ListMusic, Pause, Pencil, Play, Plus, Save, Sparkles, WandSparkles, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { getApiErrorMessage } from '@/lib/auth';
+import { capitalizeFirstLetter } from '@/lib/utils';
+import { useLanguage } from '@/providers/language-provider';
+import { addBeatToPlaylist, createPlaylist, getPlaylists, getRecommendations, reorderPlaylist, updatePlaylist, type Playlist, type PlaylistBeat } from './playlists-api';
+
+function BeatRow({ beat, active, onPlay, onAdd, dragEnabled = false, isDragged = false, onDragStart, onDragOver, onDrop, onDragEnd }: { beat: PlaylistBeat; active: boolean; onPlay: () => void; onAdd?: () => void; dragEnabled?: boolean; isDragged?: boolean; onDragStart?: DragEventHandler<HTMLDivElement>; onDragOver?: DragEventHandler<HTMLDivElement>; onDrop?: DragEventHandler<HTMLDivElement>; onDragEnd?: DragEventHandler<HTMLDivElement> }) {
+  return <div draggable={dragEnabled} onDragStart={onDragStart} onDragOver={onDragOver} onDrop={onDrop} onDragEnd={onDragEnd} className={`flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition dark:border-slate-700 ${dragEnabled ? 'cursor-grab active:cursor-grabbing' : ''} ${isDragged ? 'border-brand-500 bg-brand-50 opacity-60 dark:bg-brand-500/10' : ''}`}>
+    {dragEnabled && <GripVertical className="shrink-0 text-slate-400" size={18} aria-label="Arrastrar para reordenar" />}
+    <button type="button" onClick={onPlay} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white hover:bg-brand-700" aria-label={`${active ? 'Pausar' : 'Reproducir'} ${beat.title}`}>
+      {active ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+    </button>
+    <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{beat.title}</p><p className="mt-1 truncate text-xs text-slate-500">{capitalizeFirstLetter(beat.producer?.displayName ?? 'Mundo Sonoro')} · {beat.genre ?? 'Beat'}{beat.bpm ? ` · ${beat.bpm} BPM` : ''}</p></div>
+    {onAdd && <Button type="button" variant="outline" size="sm" onClick={onAdd}><Plus size={15} /> Agregar</Button>}
+  </div>;
+}
+
+export function PlaylistsPage() {
+  const { t } = useLanguage();
+  const queryClient = useQueryClient();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [activeBeatId, setActiveBeatId] = useState<string | null>(null);
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
+  const [genre, setGenre] = useState('Todos');
+  const [sort, setSort] = useState<'popular' | 'recent'>('popular');
+  const [surprise, setSurprise] = useState(false);
+  const [newPlaylistName, setNewPlaylistName] = useState('');
+  const [newPlaylistDescription, setNewPlaylistDescription] = useState('');
+  const [editingPlaylistId, setEditingPlaylistId] = useState<string | null>(null);
+  const [editingPlaylistName, setEditingPlaylistName] = useState('');
+  const [editingPlaylistDescription, setEditingPlaylistDescription] = useState('');
+  const [beatToAdd, setBeatToAdd] = useState<PlaylistBeat | null>(null);
+  const [targetPlaylistId, setTargetPlaylistId] = useState('');
+  const [draggedPlaylistItemId, setDraggedPlaylistItemId] = useState<string | null>(null);
+  const playlistsQuery = useQuery({ queryKey: ['playlists'], queryFn: getPlaylists });
+  const recommendationsQuery = useQuery({ queryKey: ['playlist-recommendations', genre, sort, surprise], queryFn: () => getRecommendations({ genre, sort, surprise }) });
+  const playlists = playlistsQuery.data ?? [];
+  const selectedPlaylist = playlists.find((playlist) => playlist.id === selectedPlaylistId) ?? playlists[0] ?? null;
+  const genres = useMemo(() => ['Todos', ...new Set((recommendationsQuery.data?.items ?? []).map((beat) => beat.genre).filter(Boolean) as string[])], [recommendationsQuery.data?.items]);
+  useEffect(() => { if (!selectedPlaylistId && playlists[0]) setSelectedPlaylistId(playlists[0].id); }, [playlists, selectedPlaylistId]);
+  const createMutation = useMutation({
+    mutationFn: () => createPlaylist(newPlaylistName.trim(), newPlaylistDescription.trim()),
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => [playlist, ...(current ?? [])]); setSelectedPlaylistId(playlist.id); setNewPlaylistName(''); setNewPlaylistDescription(''); toast.success('Playlist creada'); },
+    onError: (error) => toast.error(getApiErrorMessage(error)),
+  });
+  const updateMutation = useMutation({
+    mutationFn: () => updatePlaylist(editingPlaylistId!, { name: editingPlaylistName.trim(), description: editingPlaylistDescription.trim() || null }),
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setEditingPlaylistId(null); toast.success('Playlist actualizada'); },
+    onError: (error) => toast.error(getApiErrorMessage(error)),
+  });
+  const addMutation = useMutation({
+    mutationFn: ({ playlistId, beatId }: { playlistId: string; beatId: string }) => addBeatToPlaylist(playlistId, beatId),
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setSelectedPlaylistId(playlist.id); setBeatToAdd(null); toast.success(`Beat agregado a ${playlist.name}`); },
+    onError: (error) => toast.error(getApiErrorMessage(error)),
+  });
+  const reorderMutation = useMutation({
+    mutationFn: ({ playlistId, beatIds }: { playlistId: string; beatIds: string[] }) => reorderPlaylist(playlistId, beatIds),
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setDraggedPlaylistItemId(null); toast.success('Orden de la playlist actualizado'); },
+    onError: (error) => { void queryClient.invalidateQueries({ queryKey: ['playlists'] }); setDraggedPlaylistItemId(null); toast.error(getApiErrorMessage(error)); },
+  });
+  const handlePlaylistItemDrop = (playlistId: string, targetItemId: string) => {
+    if (!draggedPlaylistItemId || draggedPlaylistItemId === targetItemId || reorderMutation.isPending) return;
+    const playlist = playlists.find((item) => item.id === playlistId);
+    if (!playlist) return;
+    const nextItems = [...playlist.items];
+    const sourceIndex = nextItems.findIndex((item) => item.id === draggedPlaylistItemId);
+    const targetIndex = nextItems.findIndex((item) => item.id === targetItemId);
+    if (sourceIndex < 0 || targetIndex < 0) return;
+    const [movedItem] = nextItems.splice(sourceIndex, 1);
+    nextItems.splice(sourceIndex < targetIndex ? targetIndex - 1 : targetIndex, 0, movedItem);
+    queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlistId ? { ...item, items: nextItems } : item));
+    reorderMutation.mutate({ playlistId, beatIds: nextItems.map((item) => item.beat.id) });
+  };
+  const playBeat = (beat: PlaylistBeat) => {
+    if (!beat.audio?.audioUrl) return;
+    if (activeBeatId === beat.id) { audioRef.current?.pause(); setActiveBeatId(null); return; }
+    audioRef.current?.pause();
+    const audio = new Audio(beat.audio.audioUrl); audio.onended = () => setActiveBeatId(null); audioRef.current = audio;
+    void audio.play().catch(() => setActiveBeatId(null)); setActiveBeatId(beat.id);
+  };
+
+  return <div className="space-y-6">
+    <div><h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Playlists</h1><p className="mt-1 text-sm text-slate-500">Escuchá, guardá y descubrí beats según tus gustos.</p></div>
+    <div className="grid gap-6 xl:grid-cols-[.85fr_1.15fr]">
+      <Card>
+        <CardHeader><div><CardTitle className="flex items-center gap-2"><ListMusic size={20} className="text-brand-600" /> Mis playlists</CardTitle><p className="mt-1 text-xs text-slate-500">Tus selecciones guardadas y listas para escuchar.</p></div></CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2"><div className="flex gap-2"><Input value={newPlaylistName} onChange={(event) => setNewPlaylistName(event.target.value)} placeholder="Nombre de la playlist" /><Button type="button" disabled={!newPlaylistName.trim() || createMutation.isPending} onClick={() => createMutation.mutate()}><Plus size={16} /> Crear</Button></div><Input value={newPlaylistDescription} onChange={(event) => setNewPlaylistDescription(event.target.value)} placeholder="Descripción opcional: mood, proyecto o contexto" /></div>
+          {playlists.length === 0 ? <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">Todavía no tenés playlists. Creá la primera y agregá beats desde las recomendaciones.</div> : playlists.map((playlist) => <button key={playlist.id} type="button" onClick={() => setSelectedPlaylistId(playlist.id)} className={`w-full rounded-xl border p-4 text-left transition ${selectedPlaylist?.id === playlist.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}`}><div className="flex items-center justify-between gap-3"><span className="font-semibold text-slate-900 dark:text-white">{playlist.name}</span><Badge>{playlist.items.length} beats</Badge></div></button>)}
+          {selectedPlaylist && <div className="border-t border-slate-200 pt-4 dark:border-slate-700">
+            {editingPlaylistId === selectedPlaylist.id ? <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-3 dark:border-brand-500/30 dark:bg-brand-500/10"><div className="space-y-2"><Input value={editingPlaylistName} onChange={(event) => setEditingPlaylistName(event.target.value)} placeholder="Nombre de la playlist" /><Input value={editingPlaylistDescription} onChange={(event) => setEditingPlaylistDescription(event.target.value)} placeholder="Descripción de la playlist" /></div><p className="mt-3 text-xs font-medium text-brand-700 dark:text-brand-300">Modo edición activo: arrastrá las canciones para cambiar su orden.</p><div className="mt-3 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => { setEditingPlaylistId(null); setDraggedPlaylistItemId(null); }}><X size={15} /> Cancelar</Button><Button type="button" disabled={!editingPlaylistName.trim() || updateMutation.isPending} onClick={() => updateMutation.mutate()}><Save size={15} /> Guardar</Button></div></div> : <div className="mb-3 flex items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{selectedPlaylist.name}</p><p className="mt-1 text-sm text-slate-500">{selectedPlaylist.description || 'Sin descripción'}</p></div><Button type="button" variant="ghost" size="sm" onClick={() => { setEditingPlaylistId(selectedPlaylist.id); setEditingPlaylistName(selectedPlaylist.name); setEditingPlaylistDescription(selectedPlaylist.description ?? ''); }}><Pencil size={15} /> Editar</Button></div>}
+            <div className="space-y-2">{selectedPlaylist.items.length === 0 ? <p className="text-sm text-slate-500">Playlist vacía.</p> : selectedPlaylist.items.map((item) => <BeatRow key={item.id} beat={item.beat} active={activeBeatId === item.beat.id} onPlay={() => playBeat(item.beat)} dragEnabled={editingPlaylistId === selectedPlaylist.id} isDragged={draggedPlaylistItemId === item.id} onDragStart={() => setDraggedPlaylistItemId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); handlePlaylistItemDrop(selectedPlaylist.id, item.id); }} onDragEnd={() => setDraggedPlaylistItemId(null)} />)}</div>
+          </div>}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader><div><CardTitle className="flex items-center gap-2"><Compass size={20} className="text-brand-600" /> Recomendado para vos</CardTitle><p className="mt-1 text-xs text-slate-500">Basado en tus géneros favoritos. Podés cambiar el criterio cuando quieras.</p></div><Sparkles className="text-brand-600" size={21} /></CardHeader>
+        <CardContent>
+          <div className="flex flex-wrap gap-2"><Button type="button" size="sm" variant={surprise ? 'default' : 'outline'} onClick={() => setSurprise((value) => !value)}><WandSparkles size={15} /> Sorprendeme</Button>{genres.map((item) => <Button key={item} type="button" size="sm" variant={!surprise && genre === item ? 'default' : 'outline'} onClick={() => { setSurprise(false); setGenre(item); }}>{item}</Button>)}<Button type="button" size="sm" variant={sort === 'popular' ? 'default' : 'outline'} onClick={() => setSort('popular')}>Más likes</Button><Button type="button" size="sm" variant={sort === 'recent' ? 'default' : 'outline'} onClick={() => setSort('recent')}>Más recientes</Button></div>
+          <div className="mt-5 space-y-2">{recommendationsQuery.isLoading ? <p className="py-10 text-center text-sm text-slate-500">Buscando beats para vos…</p> : recommendationsQuery.data?.items.length ? recommendationsQuery.data.items.map((beat) => <div key={beat.id}><BeatRow beat={beat} active={activeBeatId === beat.id} onPlay={() => playBeat(beat)} onAdd={() => { setBeatToAdd((current) => current?.id === beat.id ? null : beat); setTargetPlaylistId(selectedPlaylist?.id ?? playlists[0]?.id ?? ''); }} />{beatToAdd?.id === beat.id && <div className="mt-1 rounded-xl border border-brand-200 bg-brand-50 p-3 dark:border-brand-500/30 dark:bg-brand-500/10"><div className="flex flex-col gap-3 sm:flex-row sm:items-end"><label className="min-w-0 flex-1"><span className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Agregar <span className="text-slate-900 dark:text-white">{beat.title}</span> a:</span><select value={targetPlaylistId} onChange={(event) => setTargetPlaylistId(event.target.value)} disabled={playlists.length === 0} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 dark:border-slate-600 dark:bg-slate-950 dark:text-white"><option value="">Seleccioná una playlist</option>{playlists.map((playlist) => <option key={playlist.id} value={playlist.id}>{playlist.name} · {playlist.items.length} beats</option>)}</select></label><div className="flex gap-2"><Button type="button" disabled={!targetPlaylistId || addMutation.isPending} onClick={() => addMutation.mutate({ playlistId: targetPlaylistId, beatId: beat.id })}>Agregar</Button><Button type="button" variant="ghost" onClick={() => setBeatToAdd(null)}>Cancelar</Button></div></div>{playlists.length === 0 && <p className="mt-2 text-xs text-slate-500">Primero creá una playlist en el panel “Mis playlists”.</p>}</div>}</div>) : <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No encontramos beats con ese filtro. Probá “Sorprendeme” o cambiá el género.</div>}</div>
+          {!selectedPlaylist && <p className="mt-4 text-xs text-slate-500">Creá una playlist para guardarla; al presionar “Agregar” vas a elegir el destino.</p>}
+          {recommendationsQuery.data?.preferences?.length ? <p className="mt-5 text-xs text-slate-500">Tus gustos: <span className="font-semibold text-slate-700 dark:text-slate-300">{recommendationsQuery.data.preferences.join(', ')}</span></p> : null}
+        </CardContent>
+      </Card>
+    </div>
+  </div>;
+}
