@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Edit3, Loader2, Plus, Save, Star, Trash2, X } from "lucide-react";
+import { Edit3, History, Loader2, Plus, Save, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { getApiErrorMessage } from "@/lib/auth";
 import {
   createLicensePreset,
   deleteLicensePreset,
+  getLicenseAudit,
   getLicensePresets,
   updateLicensePreset,
   type LicensePresetPayload,
@@ -24,13 +25,14 @@ import { useLanguage } from "@/providers/language-provider";
 
 type ItemDraft = Omit<
   BeatLicense,
-  "id" | "maxStreams" | "maxDownloads" | "maxVideos"
-> & { maxStreams: string; maxDownloads: string; maxVideos: string };
+  "id" | "maxStreams" | "maxDownloads" | "maxVideos" | "version" | "contractVersion"
+> & { maxStreams: string; maxDownloads: string; maxVideos: string; contractVersion?: string };
 type PresetDraft = {
   id?: string;
   name: string;
   description: string;
   isDefault: boolean;
+  contractVersion: string;
   items: ItemDraft[];
 };
 
@@ -45,6 +47,7 @@ const DEFAULT_ITEMS: ItemDraft[] = [
     maxVideos: "1",
     commercialUse: true,
     exclusive: false,
+    contractVersion: "1.0",
     enabled: true,
     sortOrder: 0,
   },
@@ -58,6 +61,7 @@ const DEFAULT_ITEMS: ItemDraft[] = [
     maxVideos: "2",
     commercialUse: true,
     exclusive: false,
+    contractVersion: "1.0",
     enabled: true,
     sortOrder: 1,
   },
@@ -71,6 +75,7 @@ const DEFAULT_ITEMS: ItemDraft[] = [
     maxVideos: "",
     commercialUse: true,
     exclusive: false,
+    contractVersion: "1.0",
     enabled: true,
     sortOrder: 2,
   },
@@ -84,6 +89,7 @@ const DEFAULT_ITEMS: ItemDraft[] = [
     maxVideos: "",
     commercialUse: true,
     exclusive: true,
+    contractVersion: "1.0",
     enabled: false,
     sortOrder: 3,
   },
@@ -95,18 +101,21 @@ function toDraft(preset?: LicensePreset): PresetDraft {
       name: "",
       description: "",
       isDefault: false,
-      items: DEFAULT_ITEMS.map((item) => ({ ...item })),
+      contractVersion: "1.0",
+      items: DEFAULT_ITEMS.map((item) => ({ ...item, contractVersion: "1.0" })),
     };
   return {
     id: preset.id,
     name: preset.name,
     description: preset.description ?? "",
     isDefault: preset.isDefault,
+    contractVersion: preset.contractVersion ?? "1.0",
     items: preset.items.map((item) => ({
       ...item,
       maxStreams: item.maxStreams?.toString() ?? "",
       maxDownloads: item.maxDownloads?.toString() ?? "",
       maxVideos: item.maxVideos?.toString() ?? "",
+      contractVersion: item.contractVersion ?? "1.0",
     })),
   };
 }
@@ -117,6 +126,7 @@ function toPayload(draft: PresetDraft): LicensePresetPayload {
     name: draft.name.trim(),
     description: draft.description.trim() || undefined,
     isDefault: draft.isDefault,
+    contractVersion: draft.contractVersion.trim() || "1.0",
     items: draft.items.map((item) => ({
       ...item,
       maxStreams: limit(item.maxStreams),
@@ -127,11 +137,15 @@ function toPayload(draft: PresetDraft): LicensePresetPayload {
 }
 
 export function SettingsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const queryClient = useQueryClient();
   const { data: presets = [], isLoading } = useQuery({
     queryKey: ["license-presets"],
     queryFn: getLicensePresets,
+  });
+  const { data: audit = [], isLoading: auditLoading } = useQuery({
+    queryKey: ["license-audit"],
+    queryFn: getLicenseAudit,
   });
   const [draft, setDraft] = useState<PresetDraft | null>(null);
   const saveMutation = useMutation({
@@ -239,10 +253,42 @@ export function SettingsPage() {
           saving={saveMutation.isPending}
           onChange={updateDraft}
           onItemChange={updateItem}
+          onAddItem={() => setDraft((current) => current ? {
+            ...current,
+            items: [...current.items, {
+              type: "CUSTOM",
+              name: t("customLicenseDefaultName"),
+              priceCents: 0,
+              deliveryFormat: "WAV + MP3",
+              maxStreams: "",
+              maxDownloads: "",
+              maxVideos: "",
+              commercialUse: true,
+              exclusive: false,
+              includesStems: false,
+              terms: "",
+              requiresCredit: true,
+              contractVersion: "1.0",
+              enabled: true,
+              sortOrder: current.items.length,
+            }],
+          } : current)}
           onCancel={() => setDraft(null)}
           onSave={save}
         />
       )}
+      <Card>
+        <CardHeader>
+          <div>
+            <CardTitle>{t("licenseAuditTitle")}</CardTitle>
+            <p className="mt-1 text-xs text-slate-500">{t("licenseAuditDescription")}</p>
+          </div>
+          <History className="text-brand-600" size={21} />
+        </CardHeader>
+        <CardContent>
+          {auditLoading ? <p className="py-6 text-center text-sm text-slate-500">{t("loadingLicenseAudit")}</p> : audit.length === 0 ? <p className="py-6 text-center text-sm text-slate-500">{t("noLicenseAudit")}</p> : <div className="space-y-3">{audit.map((entry) => <div key={entry.id} className="flex flex-col gap-1 rounded-xl border border-slate-200 p-3 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-medium text-slate-800 dark:text-white">{t(`licenseAuditAction_${entry.action}`)}</p><p className="text-xs text-slate-500">{entry.entityType} · {entry.entityId ?? t("notAvailable")}</p></div><time className="text-xs text-slate-400" dateTime={entry.createdAt}>{new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(entry.createdAt))}</time></div>)}</div>}
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -275,7 +321,7 @@ function PresetRow({
         <p className="mt-1 text-xs text-slate-500">
           {preset.description ?? t("noDescription")} ·{" "}
           {preset.items.filter((item) => item.enabled).length}{" "}
-          {t("activeLicenses")}
+          {t("activeLicenses")} · {t("licenseVersionLabel")} {preset.version ?? 1} · {t("contractVersionLabel")} {preset.contractVersion ?? "1.0"}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {preset.items.map((item) => (
@@ -312,6 +358,7 @@ function PresetEditorModal({
   saving,
   onChange,
   onItemChange,
+  onAddItem,
   onCancel,
   onSave,
 }: {
@@ -319,6 +366,7 @@ function PresetEditorModal({
   saving: boolean;
   onChange: (patch: Partial<PresetDraft>) => void;
   onItemChange: (index: number, patch: Partial<ItemDraft>) => void;
+  onAddItem: () => void;
   onCancel: () => void;
   onSave: () => void;
 }) {
@@ -367,6 +415,10 @@ function PresetEditorModal({
                 />
               </div>
               <div>
+                <Label htmlFor="preset-contract-version">{t("contractVersion")}</Label>
+                <Input id="preset-contract-version" value={draft.contractVersion} onChange={(event) => onChange({ contractVersion: event.target.value })} placeholder={t("contractVersionExample")} />
+              </div>
+              <div>
                 <Label htmlFor="preset-description">
                   {t("presetDescription")}
                 </Label>
@@ -400,6 +452,7 @@ function PresetEditorModal({
                 />
               ))}
             </div>
+            {draft.items.length < 4 && <Button type="button" variant="outline" onClick={onAddItem}><Plus size={15} /> {t("addCustomLicense")}</Button>}
           </div>
         </div>
         <div className="flex flex-col-reverse gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-800 sm:flex-row sm:justify-end">
@@ -513,11 +566,11 @@ function PresetItemEditor({
           />
         </div>
         <div className="sm:col-span-2">
-          <Label>Condiciones de licencia</Label>
+          <Label>{t("licenseTerms")}</Label>
           <textarea
             value={item.terms ?? ""}
             onChange={(event) => onChange({ terms: event.target.value })}
-            placeholder="Ej. Uso comercial en 1 lanzamiento, sin reventa del instrumental…"
+            placeholder={t("licenseTermsPlaceholder")}
             className="mt-1 min-h-24 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           />
           <label className="mt-3 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
@@ -527,9 +580,21 @@ function PresetItemEditor({
               onChange={(event) => onChange({ requiresCredit: event.target.checked })}
               className="h-4 w-4 accent-brand-600"
             />
-            Requiere acreditar al productor
+            {t("requiresCredit")}
           </label>
         </div>
+        <div>
+          <Label>{t("contractVersion")}</Label>
+          <Input
+            value={item.contractVersion ?? "1.0"}
+            onChange={(event) => onChange({ contractVersion: event.target.value })}
+            placeholder={t("contractVersionExample")}
+          />
+        </div>
+        <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <input type="checkbox" checked={item.includesStems ?? false} onChange={(event) => onChange({ includesStems: event.target.checked })} className="h-4 w-4 accent-brand-600" />
+          {t("includesStems")}
+        </label>
       </div>
     </div>
   );

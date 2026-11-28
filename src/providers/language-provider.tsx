@@ -1431,6 +1431,30 @@ Object.assign(featureTranslations.es, {
   dashboardLoadError: "No se pudo cargar el dashboard.",
   licensesSaved: "Configuración de licencias guardada",
   licenseConfigDeleted: "Configuración eliminada",
+  licenseAuditTitle: "Historial y auditoría",
+  licenseAuditDescription:
+    "Cambios de licencias y contratos registrados para trazabilidad.",
+  loadingLicenseAudit: "Cargando historial…",
+  noLicenseAudit: "Todavía no hay cambios registrados.",
+  contractVersion: "Versión legal del contrato",
+  licenseTerms: "Condiciones de licencia",
+  licenseTermsPlaceholder:
+    "Ej. Uso comercial en un lanzamiento, sin reventa del instrumental…",
+  requiresCredit: "Requiere acreditar al productor",
+  addCustomLicense: "Agregar licencia personalizada",
+  customLicenseDefaultName: "Licencia personalizada",
+  notAvailable: "No disponible",
+  licenseVersionLabel: "versión",
+  contractVersionLabel: "contrato",
+  contractVersionExample: "Ej. 1.0",
+  exclusiveLockedTitle: "Beat bloqueado por venta exclusiva",
+  exclusiveLockedDescription:
+    "Las licencias nuevas quedaron deshabilitadas automáticamente; las compras históricas siguen vigentes.",
+  includesStems: "Incluye stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "Preset de licencia creado",
+  licenseAuditAction_LICENSE_PRESET_UPDATED: "Preset de licencia actualizado",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "Preset de licencia eliminado",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Licencias del beat actualizadas",
   roleUpdated: "Rol de usuario actualizado",
   userStatusUpdated: "Estado de usuario actualizado",
   hidePassword: "Ocultar contraseña",
@@ -1522,6 +1546,30 @@ Object.assign(featureTranslations.en, {
   dashboardLoadError: "The dashboard could not be loaded.",
   licensesSaved: "License configuration saved",
   licenseConfigDeleted: "Configuration deleted",
+  licenseAuditTitle: "History and audit",
+  licenseAuditDescription:
+    "License and contract changes recorded for traceability.",
+  loadingLicenseAudit: "Loading history…",
+  noLicenseAudit: "No changes have been recorded yet.",
+  contractVersion: "Legal contract version",
+  licenseTerms: "License terms",
+  licenseTermsPlaceholder:
+    "E.g. Commercial use in one release, no resale of the instrumental…",
+  requiresCredit: "Producer credit required",
+  addCustomLicense: "Add custom license",
+  customLicenseDefaultName: "Custom license",
+  notAvailable: "Not available",
+  licenseVersionLabel: "version",
+  contractVersionLabel: "contract",
+  contractVersionExample: "E.g. 1.0",
+  exclusiveLockedTitle: "Beat locked after an exclusive sale",
+  exclusiveLockedDescription:
+    "New licenses were disabled automatically; historical purchases remain valid.",
+  includesStems: "Includes stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "License preset created",
+  licenseAuditAction_LICENSE_PRESET_UPDATED: "License preset updated",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "License preset deleted",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Beat licenses updated",
   roleUpdated: "User role updated",
   userStatusUpdated: "User status updated",
   hidePassword: "Hide password",
@@ -1610,6 +1658,31 @@ Object.assign(featureTranslations.pt, {
   dashboardLoadError: "Não foi possível carregar o painel.",
   licensesSaved: "Configuração de licenças salva",
   licenseConfigDeleted: "Configuração excluída",
+  licenseAuditTitle: "Histórico e auditoria",
+  licenseAuditDescription:
+    "Alterações de licenças e contratos registradas para rastreabilidade.",
+  loadingLicenseAudit: "Carregando histórico…",
+  noLicenseAudit: "Ainda não há alterações registradas.",
+  contractVersion: "Versão legal do contrato",
+  licenseTerms: "Condições da licença",
+  licenseTermsPlaceholder:
+    "Ex.: Uso comercial em um lançamento, sem revenda do instrumental…",
+  requiresCredit: "Exige crédito ao produtor",
+  addCustomLicense: "Adicionar licença personalizada",
+  customLicenseDefaultName: "Licença personalizada",
+  notAvailable: "Não disponível",
+  licenseVersionLabel: "versão",
+  contractVersionLabel: "contrato",
+  contractVersionExample: "Ex. 1.0",
+  exclusiveLockedTitle: "Beat bloqueado por venda exclusiva",
+  exclusiveLockedDescription:
+    "As novas licenças foram desativadas automaticamente; as compras históricas continuam válidas.",
+  includesStems: "Inclui stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "Predefinição de licença criada",
+  licenseAuditAction_LICENSE_PRESET_UPDATED:
+    "Predefinição de licença atualizada",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "Predefinição de licença excluída",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Licenças do beat atualizadas",
   roleUpdated: "Função do usuário atualizada",
   userStatusUpdated: "Status do usuário atualizado",
   hidePassword: "Ocultar senha",
@@ -1701,6 +1774,30 @@ Object.assign(featureTranslations.it, {
   dashboardLoadError: "Impossibile caricare la dashboard.",
   licensesSaved: "Configurazione licenze salvata",
   licenseConfigDeleted: "Configurazione eliminata",
+  licenseAuditTitle: "Cronologia e audit",
+  licenseAuditDescription:
+    "Modifiche a licenze e contratti registrate per la tracciabilità.",
+  loadingLicenseAudit: "Caricamento cronologia…",
+  noLicenseAudit: "Non ci sono ancora modifiche registrate.",
+  contractVersion: "Versione legale del contratto",
+  licenseTerms: "Termini della licenza",
+  licenseTermsPlaceholder:
+    "Es. Uso commerciale in una pubblicazione, senza rivendita dello strumentale…",
+  requiresCredit: "Richiede il credito al produttore",
+  addCustomLicense: "Aggiungi licenza personalizzata",
+  customLicenseDefaultName: "Licenza personalizzata",
+  notAvailable: "Non disponibile",
+  licenseVersionLabel: "versione",
+  contractVersionLabel: "contratto",
+  contractVersionExample: "Es. 1.0",
+  exclusiveLockedTitle: "Beat bloccato dopo una vendita esclusiva",
+  exclusiveLockedDescription:
+    "Le nuove licenze sono state disattivate automaticamente; gli acquisti storici restano validi.",
+  includesStems: "Include gli stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "Preset licenza creato",
+  licenseAuditAction_LICENSE_PRESET_UPDATED: "Preset licenza aggiornato",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "Preset licenza eliminato",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Licenze del beat aggiornate",
   roleUpdated: "Ruolo utente aggiornato",
   userStatusUpdated: "Stato utente aggiornato",
   hidePassword: "Nascondi password",
@@ -1793,6 +1890,30 @@ Object.assign(featureTranslations.de, {
   dashboardLoadError: "Das Dashboard konnte nicht geladen werden.",
   licensesSaved: "Lizenzkonfiguration gespeichert",
   licenseConfigDeleted: "Konfiguration gelöscht",
+  licenseAuditTitle: "Verlauf und Audit",
+  licenseAuditDescription:
+    "Lizenz- und Vertragsänderungen werden nachvollziehbar protokolliert.",
+  loadingLicenseAudit: "Verlauf wird geladen…",
+  noLicenseAudit: "Noch keine Änderungen protokolliert.",
+  contractVersion: "Rechtliche Vertragsversion",
+  licenseTerms: "Lizenzbedingungen",
+  licenseTermsPlaceholder:
+    "Z. B. kommerzielle Nutzung in einer Veröffentlichung, kein Weiterverkauf des Instrumentals…",
+  requiresCredit: "Produzenten-Credit erforderlich",
+  addCustomLicense: "Benutzerdefinierte Lizenz hinzufügen",
+  customLicenseDefaultName: "Benutzerdefinierte Lizenz",
+  notAvailable: "Nicht verfügbar",
+  licenseVersionLabel: "Version",
+  contractVersionLabel: "Vertrag",
+  contractVersionExample: "Z. B. 1.0",
+  exclusiveLockedTitle: "Beat nach exklusivem Verkauf gesperrt",
+  exclusiveLockedDescription:
+    "Neue Lizenzen wurden automatisch deaktiviert; historische Käufe bleiben gültig.",
+  includesStems: "Enthält Stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "Lizenzvorlage erstellt",
+  licenseAuditAction_LICENSE_PRESET_UPDATED: "Lizenzvorlage aktualisiert",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "Lizenzvorlage gelöscht",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Beat-Lizenzen aktualisiert",
   roleUpdated: "Benutzerrolle aktualisiert",
   userStatusUpdated: "Benutzerstatus aktualisiert",
   hidePassword: "Passwort ausblenden",
@@ -1886,6 +2007,30 @@ Object.assign(featureTranslations.fr, {
   dashboardLoadError: "Impossible de charger le tableau de bord.",
   licensesSaved: "Configuration des licences enregistrée",
   licenseConfigDeleted: "Configuration supprimée",
+  licenseAuditTitle: "Historique et audit",
+  licenseAuditDescription:
+    "Les changements de licences et de contrats sont enregistrés pour la traçabilité.",
+  loadingLicenseAudit: "Chargement de l’historique…",
+  noLicenseAudit: "Aucun changement n’est encore enregistré.",
+  contractVersion: "Version juridique du contrat",
+  licenseTerms: "Conditions de licence",
+  licenseTermsPlaceholder:
+    "Ex. Utilisation commerciale pour une sortie, sans revente de l’instrumental…",
+  requiresCredit: "Crédit du producteur requis",
+  addCustomLicense: "Ajouter une licence personnalisée",
+  customLicenseDefaultName: "Licence personnalisée",
+  notAvailable: "Non disponible",
+  licenseVersionLabel: "version",
+  contractVersionLabel: "contrat",
+  contractVersionExample: "Ex. 1.0",
+  exclusiveLockedTitle: "Beat bloqué après une vente exclusive",
+  exclusiveLockedDescription:
+    "Les nouvelles licences ont été désactivées automatiquement ; les achats historiques restent valides.",
+  includesStems: "Inclut les stems",
+  licenseAuditAction_LICENSE_PRESET_CREATED: "Préréglage de licence créé",
+  licenseAuditAction_LICENSE_PRESET_UPDATED: "Préréglage de licence mis à jour",
+  licenseAuditAction_LICENSE_PRESET_DELETED: "Préréglage de licence supprimé",
+  licenseAuditAction_BEAT_LICENSES_UPDATED: "Licences du beat mises à jour",
   roleUpdated: "Rôle utilisateur mis à jour",
   userStatusUpdated: "Statut utilisateur mis à jour",
   hidePassword: "Masquer le mot de passe",
@@ -2354,33 +2499,41 @@ Object.assign(featureTranslations.de, {
 Object.assign(featureTranslations.fr, {
   noDescriptionBeat: "Ce beat n’a pas de description.",
   noLicenses: "Aucune licence n’est encore configurée pour ce beat.",
-  invalidCoverFormat: "Format non pris en charge. Importez une image JPG, PNG ou WEBP.",
+  invalidCoverFormat:
+    "Format non pris en charge. Importez une image JPG, PNG ou WEBP.",
   coverTooLarge: "La couverture dépasse la limite autorisée.",
   beatTitleRequired: "Le titre du beat est obligatoire.",
   beatAudioRequired: "Ajoutez un fichier audio pour continuer.",
   licenseRequired: "Configurez au moins une licence pour publier le beat.",
   scheduleDateRequired: "Indiquez une date de publication.",
   scheduleDatePast: "La date de publication doit être future.",
-  commercialFreeLicenseRequired: "Une licence commerciale gratuite est nécessaire.",
+  commercialFreeLicenseRequired:
+    "Une licence commerciale gratuite est nécessaire.",
   information: "Informations",
   titleAndSearch: "Titre et recherche",
   audioAndCover: "Audio et couverture",
   pricesAndLimits: "Prix et limites",
   editBeat: "Modifier le beat",
-  editBeatHint: "Ajustez les informations, les fichiers et les licences du beat.",
-  uploadBeatHint: "Importez un beat, ajoutez sa couverture et configurez ses licences.",
+  editBeatHint:
+    "Ajustez les informations, les fichiers et les licences du beat.",
+  uploadBeatHint:
+    "Importez un beat, ajoutez sa couverture et configurez ses licences.",
   title: "Titre",
-  beatDescriptionPlaceholder: "Décrivez le beat, son ambiance ou son utilisation prévue…",
+  beatDescriptionPlaceholder:
+    "Décrivez le beat, son ambiance ou son utilisation prévue…",
   schedulePublication: "Programmer la publication",
-  schedulePublicationHint: "Le beat sera publié automatiquement à la date choisie.",
+  schedulePublicationHint:
+    "Le beat sera publié automatiquement à la date choisie.",
   publicationDateTime: "Date et heure de publication",
   scheduleDateHint: "Choisissez une date et une heure futures.",
   freeDownloadHint: "Choisissez si ce beat peut être téléchargé gratuitement.",
   freeDownloadType: "Type de téléchargement gratuit",
   listenAndPractice: "Écoute et pratique",
-  personalUseHint: "Téléchargement réservé à l’écoute et à la pratique personnelles.",
+  personalUseHint:
+    "Téléchargement réservé à l’écoute et à la pratique personnelles.",
   freeCommercialHint: "Téléchargement gratuit avec usage commercial autorisé.",
-  freeCommercialNotice: "Une licence commerciale gratuite doit être configurée.",
+  freeCommercialNotice:
+    "Une licence commerciale gratuite doit être configurée.",
   addAnotherTag: "Ajouter un autre tag",
   tagPlaceholder: "Ex. nocturne, cinématique…",
   tagHint: "Ajoutez des tags séparés par des virgules.",
@@ -2404,28 +2557,828 @@ Object.assign(featureTranslations.fr, {
   publish: "Publier",
 });
 
-Object.assign(extra.es, { rankingsLoadError: "No pudimos cargar los rankings.", communityInMotion: "La comunidad en movimiento", rankings: "Rankings", rankingsDescription: "Descubrí quiénes están publicando y vendiendo más en Mundo Sonoro.", topPublishers: "Más publican", topPublishersHint: "Productores con más beats publicados", topSellers: "Más venden", topSellersHint: "Productores con más unidades vendidas", beats: "beats", updatedAt: "Actualizado", paidOrdersOnly: "Las ventas cuentan únicamente órdenes pagadas.", noPublicUsername: "Sin usuario público", noRankingData: "Todavía no hay datos para este ranking." });
-Object.assign(extra.en, { rankingsLoadError: "Could not load the rankings.", communityInMotion: "The community in motion", rankings: "Rankings", rankingsDescription: "See who is publishing and selling the most on Mundo Sonoro.", topPublishers: "Top publishers", topPublishersHint: "Producers with the most published beats", topSellers: "Top sellers", topSellersHint: "Producers with the most units sold", beats: "beats", updatedAt: "Updated", paidOrdersOnly: "Only paid orders count toward sales.", noPublicUsername: "No public username", noRankingData: "There is no data for this ranking yet." });
-Object.assign(extra.pt, { rankingsLoadError: "Não foi possível carregar os rankings.", communityInMotion: "A comunidade em movimento", rankings: "Rankings", rankingsDescription: "Descubra quem publica e vende mais no Mundo Sonoro.", topPublishers: "Quem mais publica", topPublishersHint: "Produtores com mais beats publicados", topSellers: "Quem mais vende", topSellersHint: "Produtores com mais unidades vendidas", beats: "beats", updatedAt: "Atualizado", paidOrdersOnly: "As vendas contam apenas pedidos pagos.", noPublicUsername: "Sem usuário público", noRankingData: "Ainda não há dados para este ranking." });
-Object.assign(extra.it, { rankingsLoadError: "Impossibile caricare le classifiche.", communityInMotion: "La community in movimento", rankings: "Classifiche", rankingsDescription: "Scopri chi pubblica e vende di più su Mundo Sonoro.", topPublishers: "Chi pubblica di più", topPublishersHint: "Produttori con più beat pubblicati", topSellers: "Chi vende di più", topSellersHint: "Produttori con più unità vendute", beats: "beat", updatedAt: "Aggiornato", paidOrdersOnly: "Le vendite conteggiano solo gli ordini pagati.", noPublicUsername: "Nessun nome utente pubblico", noRankingData: "Non ci sono ancora dati per questa classifica." });
-Object.assign(extra.de, { rankingsLoadError: "Ranglisten konnten nicht geladen werden.", communityInMotion: "Die Community in Bewegung", rankings: "Ranglisten", rankingsDescription: "Entdecke, wer auf Mundo Sonoro am meisten veröffentlicht und verkauft.", topPublishers: "Meiste Veröffentlichungen", topPublishersHint: "Produzenten mit den meisten veröffentlichten Beats", topSellers: "Meiste Verkäufe", topSellersHint: "Produzenten mit den meisten verkauften Einheiten", beats: "Beats", updatedAt: "Aktualisiert", paidOrdersOnly: "Für Verkäufe zählen nur bezahlte Bestellungen.", noPublicUsername: "Kein öffentlicher Benutzername", noRankingData: "Noch keine Daten für diese Rangliste." });
-Object.assign(extra.fr, { rankingsLoadError: "Impossible de charger les classements.", communityInMotion: "La communauté en mouvement", rankings: "Classements", rankingsDescription: "Découvrez qui publie et vend le plus sur Mundo Sonoro.", topPublishers: "Meilleurs éditeurs", topPublishersHint: "Producteurs ayant publié le plus de beats", topSellers: "Meilleurs vendeurs", topSellersHint: "Producteurs ayant vendu le plus d’unités", beats: "beats", updatedAt: "Mis à jour", paidOrdersOnly: "Seules les commandes payées comptent dans les ventes.", noPublicUsername: "Aucun nom d’utilisateur public", noRankingData: "Aucune donnée pour ce classement pour le moment." });
-Object.assign(extra.es, { rewardWon: "Ganaste {points} puntos en la ruleta", rewardRedeemed: "Canjeaste un mes gratis de suscripción", emailVerifiedSpin: "Email verificado. Ya podés girar la ruleta.", rewardsLoadError: "No pudimos cargar tus recompensas.", growthProgram: "Programa de crecimiento", rewards: "Recompensas", rewardsDescription: "Invitá compradores, ganá puntos y accedé a meses gratis de Mundo Sonoro.", pointsAvailable: "Puntos disponibles", forFreeMonth: "para un mes gratis", dailyWheel: "Ruleta diaria", spinAvailable: "Giro disponible", available: "Disponible", on: "el", soon: "pronto", spinning: "Girando…", spinWheel: "Girar ruleta", monthlyRedeem: "Canje mensual", readyToRedeem: "Listo para canjear", pointsMissing: "Faltan", redeeming: "Canjeando…", redeemFreeMonth: "Canjear mes gratis" });
-Object.assign(extra.en, { rewardWon: "You won {points} points on the wheel", rewardRedeemed: "You redeemed one free subscription month", emailVerifiedSpin: "Email verified. You can spin the wheel now.", rewardsLoadError: "Could not load your rewards.", growthProgram: "Growth program", rewards: "Rewards", rewardsDescription: "Invite buyers, earn points, and unlock free months of Mundo Sonoro.", pointsAvailable: "Available points", forFreeMonth: "toward a free month", dailyWheel: "Daily wheel", spinAvailable: "Spin available", available: "Available", on: "on", soon: "soon", spinning: "Spinning…", spinWheel: "Spin the wheel", monthlyRedeem: "Monthly redemption", readyToRedeem: "Ready to redeem", pointsMissing: "Missing", redeeming: "Redeeming…", redeemFreeMonth: "Redeem free month" });
-Object.assign(extra.pt, { rewardWon: "Você ganhou {points} pontos na roleta", rewardRedeemed: "Você resgatou um mês grátis de assinatura", emailVerifiedSpin: "Email verificado. Você já pode girar a roleta.", rewardsLoadError: "Não foi possível carregar suas recompensas.", growthProgram: "Programa de crescimento", rewards: "Recompensas", rewardsDescription: "Convide compradores, ganhe pontos e acesse meses grátis do Mundo Sonoro.", pointsAvailable: "Pontos disponíveis", forFreeMonth: "para um mês grátis", dailyWheel: "Roleta diária", spinAvailable: "Giro disponível", available: "Disponível", on: "em", soon: "em breve", spinning: "Girando…", spinWheel: "Girar roleta", monthlyRedeem: "Resgate mensal", readyToRedeem: "Pronto para resgatar", pointsMissing: "Faltam", redeeming: "Resgatando…", redeemFreeMonth: "Resgatar mês grátis" });
-Object.assign(extra.it, { rewardWon: "Hai vinto {points} punti alla ruota", rewardRedeemed: "Hai riscattato un mese di abbonamento gratuito", emailVerifiedSpin: "Email verificata. Ora puoi girare la ruota.", rewardsLoadError: "Impossibile caricare i premi.", growthProgram: "Programma di crescita", rewards: "Premi", rewardsDescription: "Invita acquirenti, guadagna punti e ottieni mesi gratuiti di Mundo Sonoro.", pointsAvailable: "Punti disponibili", forFreeMonth: "per un mese gratuito", dailyWheel: "Ruota giornaliera", spinAvailable: "Giro disponibile", available: "Disponibile", on: "il", soon: "presto", spinning: "Giro in corso…", spinWheel: "Gira la ruota", monthlyRedeem: "Riscatto mensile", readyToRedeem: "Pronto per il riscatto", pointsMissing: "Mancano", redeeming: "Riscatto…", redeemFreeMonth: "Riscatta mese gratuito" });
-Object.assign(extra.de, { rewardWon: "Du hast {points} Punkte am Glücksrad gewonnen", rewardRedeemed: "Du hast einen kostenlosen Abomonat eingelöst", emailVerifiedSpin: "E-Mail bestätigt. Du kannst jetzt drehen.", rewardsLoadError: "Belohnungen konnten nicht geladen werden.", growthProgram: "Wachstumsprogramm", rewards: "Belohnungen", rewardsDescription: "Lade Käufer ein, sammle Punkte und erhalte kostenlose Monate bei Mundo Sonoro.", pointsAvailable: "Verfügbare Punkte", forFreeMonth: "für einen kostenlosen Monat", dailyWheel: "Tägliches Glücksrad", spinAvailable: "Drehung verfügbar", available: "Verfügbar", on: "am", soon: "bald", spinning: "Wird gedreht…", spinWheel: "Glücksrad drehen", monthlyRedeem: "Monatliche Einlösung", readyToRedeem: "Bereit zum Einlösen", pointsMissing: "Fehlen", redeeming: "Wird eingelöst…", redeemFreeMonth: "Kostenlosen Monat einlösen" });
-Object.assign(extra.fr, { rewardWon: "Vous avez gagné {points} points à la roue", rewardRedeemed: "Vous avez obtenu un mois d’abonnement gratuit", emailVerifiedSpin: "E-mail vérifié. Vous pouvez tourner la roue.", rewardsLoadError: "Impossible de charger vos récompenses.", growthProgram: "Programme de croissance", rewards: "Récompenses", rewardsDescription: "Invitez des acheteurs, gagnez des points et obtenez des mois gratuits sur Mundo Sonoro.", pointsAvailable: "Points disponibles", forFreeMonth: "pour un mois gratuit", dailyWheel: "Roue quotidienne", spinAvailable: "Tour disponible", available: "Disponible", on: "le", soon: "bientôt", spinning: "La roue tourne…", spinWheel: "Tourner la roue", monthlyRedeem: "Échange mensuel", readyToRedeem: "Prêt à échanger", pointsMissing: "Il manque", redeeming: "Échange…", redeemFreeMonth: "Échanger un mois gratuit" });
-Object.assign(extra.es, { codeCopied: "Código copiado", referralCodeTitle: "Tu código de invitación", referralCodeHint: "Compartilo con compradores. Cuando una compra aprobada use tu código, recibís 30 puntos.", generating: "Generando…", copyCode: "Copiar código", pointsHistory: "Historial de puntos", noPointActivity: "Todavía no tenés movimientos de puntos.", points: "puntos" });
-Object.assign(extra.en, { codeCopied: "Code copied", referralCodeTitle: "Your referral code", referralCodeHint: "Share it with buyers. When an approved purchase uses your code, you receive 30 points.", generating: "Generating…", copyCode: "Copy code", pointsHistory: "Points history", noPointActivity: "You do not have point activity yet.", points: "points" });
-Object.assign(extra.pt, { codeCopied: "Código copiado", referralCodeTitle: "Seu código de indicação", referralCodeHint: "Compartilhe com compradores. Quando uma compra aprovada usar seu código, você recebe 30 pontos.", generating: "Gerando…", copyCode: "Copiar código", pointsHistory: "Histórico de pontos", noPointActivity: "Você ainda não tem movimentos de pontos.", points: "pontos" });
-Object.assign(extra.it, { codeCopied: "Codice copiato", referralCodeTitle: "Il tuo codice invito", referralCodeHint: "Condividilo con gli acquirenti. Quando un acquisto approvato usa il tuo codice, ricevi 30 punti.", generating: "Generazione…", copyCode: "Copia codice", pointsHistory: "Cronologia punti", noPointActivity: "Non hai ancora movimenti di punti.", points: "punti" });
-Object.assign(extra.de, { codeCopied: "Code kopiert", referralCodeTitle: "Dein Einladungscode", referralCodeHint: "Teile ihn mit Käufern. Wenn ein genehmigter Kauf deinen Code verwendet, erhältst du 30 Punkte.", generating: "Wird erstellt…", copyCode: "Code kopieren", pointsHistory: "Punkteverlauf", noPointActivity: "Du hast noch keine Punktebewegungen.", points: "Punkte" });
-Object.assign(extra.fr, { codeCopied: "Code copié", referralCodeTitle: "Votre code de parrainage", referralCodeHint: "Partagez-le avec les acheteurs. Lorsqu’un achat approuvé utilise votre code, vous recevez 30 points.", generating: "Génération…", copyCode: "Copier le code", pointsHistory: "Historique des points", noPointActivity: "Vous n’avez pas encore d’activité de points.", points: "points" });
+Object.assign(extra.es, {
+  rankingsLoadError: "No pudimos cargar los rankings.",
+  communityInMotion: "La comunidad en movimiento",
+  rankings: "Rankings",
+  rankingsDescription:
+    "Descubrí quiénes están publicando y vendiendo más en Mundo Sonoro.",
+  topPublishers: "Más publican",
+  topPublishersHint: "Productores con más beats publicados",
+  topSellers: "Más venden",
+  topSellersHint: "Productores con más unidades vendidas",
+  beats: "beats",
+  updatedAt: "Actualizado",
+  paidOrdersOnly: "Las ventas cuentan únicamente órdenes pagadas.",
+  noPublicUsername: "Sin usuario público",
+  noRankingData: "Todavía no hay datos para este ranking.",
+});
+Object.assign(extra.en, {
+  rankingsLoadError: "Could not load the rankings.",
+  communityInMotion: "The community in motion",
+  rankings: "Rankings",
+  rankingsDescription:
+    "See who is publishing and selling the most on Mundo Sonoro.",
+  topPublishers: "Top publishers",
+  topPublishersHint: "Producers with the most published beats",
+  topSellers: "Top sellers",
+  topSellersHint: "Producers with the most units sold",
+  beats: "beats",
+  updatedAt: "Updated",
+  paidOrdersOnly: "Only paid orders count toward sales.",
+  noPublicUsername: "No public username",
+  noRankingData: "There is no data for this ranking yet.",
+});
+Object.assign(extra.pt, {
+  rankingsLoadError: "Não foi possível carregar os rankings.",
+  communityInMotion: "A comunidade em movimento",
+  rankings: "Rankings",
+  rankingsDescription: "Descubra quem publica e vende mais no Mundo Sonoro.",
+  topPublishers: "Quem mais publica",
+  topPublishersHint: "Produtores com mais beats publicados",
+  topSellers: "Quem mais vende",
+  topSellersHint: "Produtores com mais unidades vendidas",
+  beats: "beats",
+  updatedAt: "Atualizado",
+  paidOrdersOnly: "As vendas contam apenas pedidos pagos.",
+  noPublicUsername: "Sem usuário público",
+  noRankingData: "Ainda não há dados para este ranking.",
+});
+Object.assign(extra.it, {
+  rankingsLoadError: "Impossibile caricare le classifiche.",
+  communityInMotion: "La community in movimento",
+  rankings: "Classifiche",
+  rankingsDescription: "Scopri chi pubblica e vende di più su Mundo Sonoro.",
+  topPublishers: "Chi pubblica di più",
+  topPublishersHint: "Produttori con più beat pubblicati",
+  topSellers: "Chi vende di più",
+  topSellersHint: "Produttori con più unità vendute",
+  beats: "beat",
+  updatedAt: "Aggiornato",
+  paidOrdersOnly: "Le vendite conteggiano solo gli ordini pagati.",
+  noPublicUsername: "Nessun nome utente pubblico",
+  noRankingData: "Non ci sono ancora dati per questa classifica.",
+});
+Object.assign(extra.de, {
+  rankingsLoadError: "Ranglisten konnten nicht geladen werden.",
+  communityInMotion: "Die Community in Bewegung",
+  rankings: "Ranglisten",
+  rankingsDescription:
+    "Entdecke, wer auf Mundo Sonoro am meisten veröffentlicht und verkauft.",
+  topPublishers: "Meiste Veröffentlichungen",
+  topPublishersHint: "Produzenten mit den meisten veröffentlichten Beats",
+  topSellers: "Meiste Verkäufe",
+  topSellersHint: "Produzenten mit den meisten verkauften Einheiten",
+  beats: "Beats",
+  updatedAt: "Aktualisiert",
+  paidOrdersOnly: "Für Verkäufe zählen nur bezahlte Bestellungen.",
+  noPublicUsername: "Kein öffentlicher Benutzername",
+  noRankingData: "Noch keine Daten für diese Rangliste.",
+});
+Object.assign(extra.fr, {
+  rankingsLoadError: "Impossible de charger les classements.",
+  communityInMotion: "La communauté en mouvement",
+  rankings: "Classements",
+  rankingsDescription: "Découvrez qui publie et vend le plus sur Mundo Sonoro.",
+  topPublishers: "Meilleurs éditeurs",
+  topPublishersHint: "Producteurs ayant publié le plus de beats",
+  topSellers: "Meilleurs vendeurs",
+  topSellersHint: "Producteurs ayant vendu le plus d’unités",
+  beats: "beats",
+  updatedAt: "Mis à jour",
+  paidOrdersOnly: "Seules les commandes payées comptent dans les ventes.",
+  noPublicUsername: "Aucun nom d’utilisateur public",
+  noRankingData: "Aucune donnée pour ce classement pour le moment.",
+});
+Object.assign(extra.es, {
+  rewardWon: "Ganaste {points} puntos en la ruleta",
+  rewardRedeemed: "Canjeaste un mes gratis de suscripción",
+  emailVerifiedSpin: "Email verificado. Ya podés girar la ruleta.",
+  rewardsLoadError: "No pudimos cargar tus recompensas.",
+  growthProgram: "Programa de crecimiento",
+  rewards: "Recompensas",
+  rewardsDescription:
+    "Invitá compradores, ganá puntos y accedé a meses gratis de Mundo Sonoro.",
+  pointsAvailable: "Puntos disponibles",
+  forFreeMonth: "para un mes gratis",
+  dailyWheel: "Ruleta diaria",
+  spinAvailable: "Giro disponible",
+  available: "Disponible",
+  on: "el",
+  soon: "pronto",
+  spinning: "Girando…",
+  spinWheel: "Girar ruleta",
+  monthlyRedeem: "Canje mensual",
+  readyToRedeem: "Listo para canjear",
+  pointsMissing: "Faltan",
+  redeeming: "Canjeando…",
+  redeemFreeMonth: "Canjear mes gratis",
+});
+Object.assign(extra.en, {
+  rewardWon: "You won {points} points on the wheel",
+  rewardRedeemed: "You redeemed one free subscription month",
+  emailVerifiedSpin: "Email verified. You can spin the wheel now.",
+  rewardsLoadError: "Could not load your rewards.",
+  growthProgram: "Growth program",
+  rewards: "Rewards",
+  rewardsDescription:
+    "Invite buyers, earn points, and unlock free months of Mundo Sonoro.",
+  pointsAvailable: "Available points",
+  forFreeMonth: "toward a free month",
+  dailyWheel: "Daily wheel",
+  spinAvailable: "Spin available",
+  available: "Available",
+  on: "on",
+  soon: "soon",
+  spinning: "Spinning…",
+  spinWheel: "Spin the wheel",
+  monthlyRedeem: "Monthly redemption",
+  readyToRedeem: "Ready to redeem",
+  pointsMissing: "Missing",
+  redeeming: "Redeeming…",
+  redeemFreeMonth: "Redeem free month",
+});
+Object.assign(extra.pt, {
+  rewardWon: "Você ganhou {points} pontos na roleta",
+  rewardRedeemed: "Você resgatou um mês grátis de assinatura",
+  emailVerifiedSpin: "Email verificado. Você já pode girar a roleta.",
+  rewardsLoadError: "Não foi possível carregar suas recompensas.",
+  growthProgram: "Programa de crescimento",
+  rewards: "Recompensas",
+  rewardsDescription:
+    "Convide compradores, ganhe pontos e acesse meses grátis do Mundo Sonoro.",
+  pointsAvailable: "Pontos disponíveis",
+  forFreeMonth: "para um mês grátis",
+  dailyWheel: "Roleta diária",
+  spinAvailable: "Giro disponível",
+  available: "Disponível",
+  on: "em",
+  soon: "em breve",
+  spinning: "Girando…",
+  spinWheel: "Girar roleta",
+  monthlyRedeem: "Resgate mensal",
+  readyToRedeem: "Pronto para resgatar",
+  pointsMissing: "Faltam",
+  redeeming: "Resgatando…",
+  redeemFreeMonth: "Resgatar mês grátis",
+});
+Object.assign(extra.it, {
+  rewardWon: "Hai vinto {points} punti alla ruota",
+  rewardRedeemed: "Hai riscattato un mese di abbonamento gratuito",
+  emailVerifiedSpin: "Email verificata. Ora puoi girare la ruota.",
+  rewardsLoadError: "Impossibile caricare i premi.",
+  growthProgram: "Programma di crescita",
+  rewards: "Premi",
+  rewardsDescription:
+    "Invita acquirenti, guadagna punti e ottieni mesi gratuiti di Mundo Sonoro.",
+  pointsAvailable: "Punti disponibili",
+  forFreeMonth: "per un mese gratuito",
+  dailyWheel: "Ruota giornaliera",
+  spinAvailable: "Giro disponibile",
+  available: "Disponibile",
+  on: "il",
+  soon: "presto",
+  spinning: "Giro in corso…",
+  spinWheel: "Gira la ruota",
+  monthlyRedeem: "Riscatto mensile",
+  readyToRedeem: "Pronto per il riscatto",
+  pointsMissing: "Mancano",
+  redeeming: "Riscatto…",
+  redeemFreeMonth: "Riscatta mese gratuito",
+});
+Object.assign(extra.de, {
+  rewardWon: "Du hast {points} Punkte am Glücksrad gewonnen",
+  rewardRedeemed: "Du hast einen kostenlosen Abomonat eingelöst",
+  emailVerifiedSpin: "E-Mail bestätigt. Du kannst jetzt drehen.",
+  rewardsLoadError: "Belohnungen konnten nicht geladen werden.",
+  growthProgram: "Wachstumsprogramm",
+  rewards: "Belohnungen",
+  rewardsDescription:
+    "Lade Käufer ein, sammle Punkte und erhalte kostenlose Monate bei Mundo Sonoro.",
+  pointsAvailable: "Verfügbare Punkte",
+  forFreeMonth: "für einen kostenlosen Monat",
+  dailyWheel: "Tägliches Glücksrad",
+  spinAvailable: "Drehung verfügbar",
+  available: "Verfügbar",
+  on: "am",
+  soon: "bald",
+  spinning: "Wird gedreht…",
+  spinWheel: "Glücksrad drehen",
+  monthlyRedeem: "Monatliche Einlösung",
+  readyToRedeem: "Bereit zum Einlösen",
+  pointsMissing: "Fehlen",
+  redeeming: "Wird eingelöst…",
+  redeemFreeMonth: "Kostenlosen Monat einlösen",
+});
+Object.assign(extra.fr, {
+  rewardWon: "Vous avez gagné {points} points à la roue",
+  rewardRedeemed: "Vous avez obtenu un mois d’abonnement gratuit",
+  emailVerifiedSpin: "E-mail vérifié. Vous pouvez tourner la roue.",
+  rewardsLoadError: "Impossible de charger vos récompenses.",
+  growthProgram: "Programme de croissance",
+  rewards: "Récompenses",
+  rewardsDescription:
+    "Invitez des acheteurs, gagnez des points et obtenez des mois gratuits sur Mundo Sonoro.",
+  pointsAvailable: "Points disponibles",
+  forFreeMonth: "pour un mois gratuit",
+  dailyWheel: "Roue quotidienne",
+  spinAvailable: "Tour disponible",
+  available: "Disponible",
+  on: "le",
+  soon: "bientôt",
+  spinning: "La roue tourne…",
+  spinWheel: "Tourner la roue",
+  monthlyRedeem: "Échange mensuel",
+  readyToRedeem: "Prêt à échanger",
+  pointsMissing: "Il manque",
+  redeeming: "Échange…",
+  redeemFreeMonth: "Échanger un mois gratuit",
+});
+Object.assign(extra.es, {
+  codeCopied: "Código copiado",
+  referralCodeTitle: "Tu código de invitación",
+  referralCodeHint:
+    "Compartilo con compradores. Cuando una compra aprobada use tu código, recibís 30 puntos.",
+  generating: "Generando…",
+  copyCode: "Copiar código",
+  pointsHistory: "Historial de puntos",
+  noPointActivity: "Todavía no tenés movimientos de puntos.",
+  points: "puntos",
+});
+Object.assign(extra.en, {
+  codeCopied: "Code copied",
+  referralCodeTitle: "Your referral code",
+  referralCodeHint:
+    "Share it with buyers. When an approved purchase uses your code, you receive 30 points.",
+  generating: "Generating…",
+  copyCode: "Copy code",
+  pointsHistory: "Points history",
+  noPointActivity: "You do not have point activity yet.",
+  points: "points",
+});
+Object.assign(extra.pt, {
+  codeCopied: "Código copiado",
+  referralCodeTitle: "Seu código de indicação",
+  referralCodeHint:
+    "Compartilhe com compradores. Quando uma compra aprovada usar seu código, você recebe 30 pontos.",
+  generating: "Gerando…",
+  copyCode: "Copiar código",
+  pointsHistory: "Histórico de pontos",
+  noPointActivity: "Você ainda não tem movimentos de pontos.",
+  points: "pontos",
+});
+Object.assign(extra.it, {
+  codeCopied: "Codice copiato",
+  referralCodeTitle: "Il tuo codice invito",
+  referralCodeHint:
+    "Condividilo con gli acquirenti. Quando un acquisto approvato usa il tuo codice, ricevi 30 punti.",
+  generating: "Generazione…",
+  copyCode: "Copia codice",
+  pointsHistory: "Cronologia punti",
+  noPointActivity: "Non hai ancora movimenti di punti.",
+  points: "punti",
+});
+Object.assign(extra.de, {
+  codeCopied: "Code kopiert",
+  referralCodeTitle: "Dein Einladungscode",
+  referralCodeHint:
+    "Teile ihn mit Käufern. Wenn ein genehmigter Kauf deinen Code verwendet, erhältst du 30 Punkte.",
+  generating: "Wird erstellt…",
+  copyCode: "Code kopieren",
+  pointsHistory: "Punkteverlauf",
+  noPointActivity: "Du hast noch keine Punktebewegungen.",
+  points: "Punkte",
+});
+Object.assign(extra.fr, {
+  codeCopied: "Code copié",
+  referralCodeTitle: "Votre code de parrainage",
+  referralCodeHint:
+    "Partagez-le avec les acheteurs. Lorsqu’un achat approuvé utilise votre code, vous recevez 30 points.",
+  generating: "Génération…",
+  copyCode: "Copier le code",
+  pointsHistory: "Historique des points",
+  noPointActivity: "Vous n’avez pas encore d’activité de points.",
+  points: "points",
+});
+Object.assign(extra.es, {
+  memberships: "Membresías",
+  membershipsDescription:
+    "Creá planes recurrentes, beneficios por nivel y contenido exclusivo para tu comunidad.",
+  newMembershipPlan: "Nuevo plan",
+  newMembershipContent: "Nuevo contenido",
+  membershipPlanCreated: "Plan de membresía creado.",
+  membershipContentCreated: "Contenido exclusivo creado.",
+  membershipPlanName: "Nombre del nivel",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Precio mensual ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Descargas mensuales",
+  membershipDescriptionLabel: "Descripción",
+  membershipDescriptionPlaceholder:
+    "Contá qué recibe la comunidad en este nivel.",
+  membershipBenefits: "Beneficios (uno por línea)",
+  membershipBenefitsPlaceholder:
+    "Acceso anticipado\nBiblioteca privada\nDescargas exclusivas",
+  membershipPlansList: "Planes publicados",
+  membershipContentList: "Contenido exclusivo",
+  membershipDownloadsShort: "descargas/mes",
+  membershipSubscribers: "suscriptores",
+  noMembershipPlans: "Todavía no creaste planes de membresía.",
+  noMembershipContent: "Todavía no agregaste contenido exclusivo.",
+  membershipContentTitle: "Título",
+  membershipContentTitlePlaceholder: "Nuevo pack, sesión o nota…",
+  membershipContentType: "Tipo",
+  membershipRequiredPlan: "Nivel requerido",
+  membershipAllPlans: "Todos los miembros",
+  membershipExternalUrl: "Enlace de contenido",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Publicación",
+  membershipType_AUDIO: "Audio",
+  membershipType_VIDEO: "Video",
+  membershipType_DOWNLOAD: "Descarga",
+  saveMembership: "Guardar",
+  activate: "Activar",
+  deactivate: "Desactivar",
+  membersOnly: "Solo para miembros",
+});
+Object.assign(extra.en, {
+  memberships: "Memberships",
+  membershipsDescription:
+    "Create recurring plans, level benefits, and exclusive content for your community.",
+  newMembershipPlan: "New plan",
+  newMembershipContent: "New content",
+  membershipPlanCreated: "Membership plan created.",
+  membershipContentCreated: "Exclusive content created.",
+  membershipPlanName: "Level name",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Monthly price ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Monthly downloads",
+  membershipDescriptionLabel: "Description",
+  membershipDescriptionPlaceholder:
+    "Explain what the community receives at this level.",
+  membershipBenefits: "Benefits (one per line)",
+  membershipBenefitsPlaceholder:
+    "Early access\nPrivate library\nExclusive downloads",
+  membershipPlansList: "Published plans",
+  membershipContentList: "Exclusive content",
+  membershipDownloadsShort: "downloads/month",
+  membershipSubscribers: "subscribers",
+  noMembershipPlans: "You have not created membership plans yet.",
+  noMembershipContent: "You have not added exclusive content yet.",
+  membershipContentTitle: "Title",
+  membershipContentTitlePlaceholder: "New pack, session, or note…",
+  membershipContentType: "Type",
+  membershipRequiredPlan: "Required level",
+  membershipAllPlans: "All members",
+  membershipExternalUrl: "Content link",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Post",
+  membershipType_AUDIO: "Audio",
+  membershipType_VIDEO: "Video",
+  membershipType_DOWNLOAD: "Download",
+  saveMembership: "Save",
+  activate: "Activate",
+  deactivate: "Deactivate",
+  membersOnly: "Members only",
+});
+Object.assign(extra.pt, {
+  memberships: "Assinaturas",
+  membershipsDescription:
+    "Crie planos recorrentes, benefícios por nível e conteúdo exclusivo para sua comunidade.",
+  newMembershipPlan: "Novo plano",
+  newMembershipContent: "Novo conteúdo",
+  membershipPlanCreated: "Plano de assinatura criado.",
+  membershipContentCreated: "Conteúdo exclusivo criado.",
+  membershipPlanName: "Nome do nível",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Preço mensal ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Downloads mensais",
+  membershipDescriptionLabel: "Descrição",
+  membershipDescriptionPlaceholder:
+    "Explique o que a comunidade recebe neste nível.",
+  membershipBenefits: "Benefícios (um por linha)",
+  membershipBenefitsPlaceholder:
+    "Acesso antecipado\nBiblioteca privada\nDownloads exclusivos",
+  membershipPlansList: "Planos publicados",
+  membershipContentList: "Conteúdo exclusivo",
+  membershipDownloadsShort: "downloads/mês",
+  membershipSubscribers: "assinantes",
+  noMembershipPlans: "Você ainda não criou planos de assinatura.",
+  noMembershipContent: "Você ainda não adicionou conteúdo exclusivo.",
+  membershipContentTitle: "Título",
+  membershipContentTitlePlaceholder: "Novo pack, sessão ou nota…",
+  membershipContentType: "Tipo",
+  membershipRequiredPlan: "Nível necessário",
+  membershipAllPlans: "Todos os membros",
+  membershipExternalUrl: "Link do conteúdo",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Publicação",
+  membershipType_AUDIO: "Áudio",
+  membershipType_VIDEO: "Vídeo",
+  membershipType_DOWNLOAD: "Download",
+  saveMembership: "Salvar",
+  activate: "Ativar",
+  deactivate: "Desativar",
+  membersOnly: "Apenas para membros",
+});
+Object.assign(extra.it, {
+  memberships: "Abbonamenti",
+  membershipsDescription:
+    "Crea piani ricorrenti, vantaggi per livello e contenuti esclusivi per la tua community.",
+  newMembershipPlan: "Nuovo piano",
+  newMembershipContent: "Nuovo contenuto",
+  membershipPlanCreated: "Piano di abbonamento creato.",
+  membershipContentCreated: "Contenuto esclusivo creato.",
+  membershipPlanName: "Nome del livello",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Prezzo mensile ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Download mensili",
+  membershipDescriptionLabel: "Descrizione",
+  membershipDescriptionPlaceholder:
+    "Spiega cosa riceve la community a questo livello.",
+  membershipBenefits: "Vantaggi (uno per riga)",
+  membershipBenefitsPlaceholder:
+    "Accesso anticipato\nBiblioteca privata\nDownload esclusivi",
+  membershipPlansList: "Piani pubblicati",
+  membershipContentList: "Contenuti esclusivi",
+  membershipDownloadsShort: "download/mese",
+  membershipSubscribers: "abbonati",
+  noMembershipPlans: "Non hai ancora creato piani di abbonamento.",
+  noMembershipContent: "Non hai ancora aggiunto contenuti esclusivi.",
+  membershipContentTitle: "Titolo",
+  membershipContentTitlePlaceholder: "Nuovo pack, sessione o nota…",
+  membershipContentType: "Tipo",
+  membershipRequiredPlan: "Livello richiesto",
+  membershipAllPlans: "Tutti i membri",
+  membershipExternalUrl: "Link al contenuto",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Post",
+  membershipType_AUDIO: "Audio",
+  membershipType_VIDEO: "Video",
+  membershipType_DOWNLOAD: "Download",
+  saveMembership: "Salva",
+  activate: "Attiva",
+  deactivate: "Disattiva",
+  membersOnly: "Solo per membri",
+});
+Object.assign(extra.de, {
+  memberships: "Mitgliedschaften",
+  membershipsDescription:
+    "Erstelle wiederkehrende Pläne, Vorteile nach Stufe und exklusive Inhalte für deine Community.",
+  newMembershipPlan: "Neuer Plan",
+  newMembershipContent: "Neue Inhalte",
+  membershipPlanCreated: "Mitgliedschaftsplan erstellt.",
+  membershipContentCreated: "Exklusive Inhalte erstellt.",
+  membershipPlanName: "Name der Stufe",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Monatlicher Preis ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Downloads pro Monat",
+  membershipDescriptionLabel: "Beschreibung",
+  membershipDescriptionPlaceholder:
+    "Erkläre, was die Community auf dieser Stufe erhält.",
+  membershipBenefits: "Vorteile (einer pro Zeile)",
+  membershipBenefitsPlaceholder:
+    "Früher Zugang\nPrivate Bibliothek\nExklusive Downloads",
+  membershipPlansList: "Veröffentlichte Pläne",
+  membershipContentList: "Exklusive Inhalte",
+  membershipDownloadsShort: "Downloads/Monat",
+  membershipSubscribers: "Abonnenten",
+  noMembershipPlans: "Du hast noch keine Mitgliedschaftspläne erstellt.",
+  noMembershipContent: "Du hast noch keine exklusiven Inhalte hinzugefügt.",
+  membershipContentTitle: "Titel",
+  membershipContentTitlePlaceholder: "Neues Pack, Session oder Notiz…",
+  membershipContentType: "Typ",
+  membershipRequiredPlan: "Erforderliche Stufe",
+  membershipAllPlans: "Alle Mitglieder",
+  membershipExternalUrl: "Inhaltslink",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Beitrag",
+  membershipType_AUDIO: "Audio",
+  membershipType_VIDEO: "Video",
+  membershipType_DOWNLOAD: "Download",
+  saveMembership: "Speichern",
+  activate: "Aktivieren",
+  deactivate: "Deaktivieren",
+  membersOnly: "Nur für Mitglieder",
+});
+Object.assign(extra.fr, {
+  memberships: "Abonnements",
+  membershipsDescription:
+    "Créez des formules récurrentes, des avantages par niveau et du contenu exclusif pour votre communauté.",
+  newMembershipPlan: "Nouvelle formule",
+  newMembershipContent: "Nouveau contenu",
+  membershipPlanCreated: "Formule d’abonnement créée.",
+  membershipContentCreated: "Contenu exclusif créé.",
+  membershipPlanName: "Nom du niveau",
+  membershipPlanNamePlaceholder: "Base, Pro, Backstage…",
+  membershipPrice: "Prix mensuel ARS",
+  membershipPricePlaceholder: "1500",
+  membershipDownloads: "Téléchargements mensuels",
+  membershipDescriptionLabel: "Description",
+  membershipDescriptionPlaceholder:
+    "Expliquez ce que la communauté reçoit à ce niveau.",
+  membershipBenefits: "Avantages (un par ligne)",
+  membershipBenefitsPlaceholder:
+    "Accès anticipé\nBibliothèque privée\nTéléchargements exclusifs",
+  membershipPlansList: "Formules publiées",
+  membershipContentList: "Contenu exclusif",
+  membershipDownloadsShort: "téléchargements/mois",
+  membershipSubscribers: "abonnés",
+  noMembershipPlans: "Vous n’avez pas encore créé de formules.",
+  noMembershipContent: "Vous n’avez pas encore ajouté de contenu exclusif.",
+  membershipContentTitle: "Titre",
+  membershipContentTitlePlaceholder: "Nouveau pack, session ou note…",
+  membershipContentType: "Type",
+  membershipRequiredPlan: "Niveau requis",
+  membershipAllPlans: "Tous les membres",
+  membershipExternalUrl: "Lien du contenu",
+  membershipExternalUrlPlaceholder: "https://…",
+  membershipType_POST: "Publication",
+  membershipType_AUDIO: "Audio",
+  membershipType_VIDEO: "Vidéo",
+  membershipType_DOWNLOAD: "Téléchargement",
+  saveMembership: "Enregistrer",
+  activate: "Activer",
+  deactivate: "Désactiver",
+  membersOnly: "Réservé aux membres",
+});
+
+Object.assign(extra.es, {
+  codes: "Códigos",
+  codesDescription:
+    "Administrá los códigos gratuitos de suscripción y revisá quién usó cada uno.",
+  codesQuantity: "Cantidad",
+  generateCodes: "Generar códigos",
+  codesGenerated: "Códigos generados",
+  codesGenerateError: "No se pudieron generar los códigos.",
+  codesQuantityError: "Ingresá una cantidad entre 1 y 500.",
+  codesTotal: "Códigos totales",
+  codesAvailable: "Disponibles",
+  codesUsed: "Usados",
+  codesList: "Listado de códigos",
+  codesListHint: "Los códigos usados muestran el usuario que los canjeó.",
+  searchCodes: "Buscar código o usuario…",
+  filterCodes: "Filtrar códigos",
+  allCodes: "Todos",
+  refreshCodes: "Actualizar códigos",
+  noCodes: "No hay códigos que coincidan con el filtro.",
+  usedBy: "Usado por",
+  usedAt: "Fecha de uso",
+  createdAt: "Creado",
+  used: "Usado",
+  notUsed: "Sin usar",
+  userUnavailable: "Usuario no disponible",
+  notAvailable: "No disponible",
+});
+Object.assign(extra.en, {
+  codes: "Codes",
+  codesDescription:
+    "Manage free subscription codes and see who redeemed each one.",
+  codesQuantity: "Quantity",
+  generateCodes: "Generate codes",
+  codesGenerated: "Codes generated",
+  codesGenerateError: "The codes could not be generated.",
+  codesQuantityError: "Enter a quantity between 1 and 500.",
+  codesTotal: "Total codes",
+  codesAvailable: "Available",
+  codesUsed: "Used",
+  codesList: "Code list",
+  codesListHint: "Used codes show the user who redeemed them.",
+  searchCodes: "Search code or user…",
+  filterCodes: "Filter codes",
+  allCodes: "All",
+  refreshCodes: "Refresh codes",
+  noCodes: "No codes match the filter.",
+  usedBy: "Used by",
+  usedAt: "Used at",
+  createdAt: "Created",
+  used: "Used",
+  notUsed: "Unused",
+  userUnavailable: "User unavailable",
+  notAvailable: "Not available",
+});
+Object.assign(extra.pt, {
+  codes: "Códigos",
+  codesDescription:
+    "Gerencie os códigos gratuitos de assinatura e veja quem resgatou cada um.",
+  codesQuantity: "Quantidade",
+  generateCodes: "Gerar códigos",
+  codesGenerated: "Códigos gerados",
+  codesGenerateError: "Não foi possível gerar os códigos.",
+  codesQuantityError: "Insira uma quantidade entre 1 e 500.",
+  codesTotal: "Códigos totais",
+  codesAvailable: "Disponíveis",
+  codesUsed: "Usados",
+  codesList: "Lista de códigos",
+  codesListHint: "Os códigos usados mostram o usuário que os resgatou.",
+  searchCodes: "Buscar código ou usuário…",
+  filterCodes: "Filtrar códigos",
+  allCodes: "Todos",
+  refreshCodes: "Atualizar códigos",
+  noCodes: "Nenhum código corresponde ao filtro.",
+  usedBy: "Usado por",
+  usedAt: "Data de uso",
+  createdAt: "Criado",
+  used: "Usado",
+  notUsed: "Não usado",
+  userUnavailable: "Usuário indisponível",
+  notAvailable: "Não disponível",
+});
+Object.assign(extra.it, {
+  codes: "Codici",
+  codesDescription:
+    "Gestisci i codici gratuiti dell’abbonamento e vedi chi ha riscattato ciascuno.",
+  codesQuantity: "Quantità",
+  generateCodes: "Genera codici",
+  codesGenerated: "Codici generati",
+  codesGenerateError: "Non è stato possibile generare i codici.",
+  codesQuantityError: "Inserisci una quantità tra 1 e 500.",
+  codesTotal: "Codici totali",
+  codesAvailable: "Disponibili",
+  codesUsed: "Usati",
+  codesList: "Elenco codici",
+  codesListHint: "I codici usati mostrano l’utente che li ha riscattati.",
+  searchCodes: "Cerca codice o utente…",
+  filterCodes: "Filtra codici",
+  allCodes: "Tutti",
+  refreshCodes: "Aggiorna codici",
+  noCodes: "Nessun codice corrisponde al filtro.",
+  usedBy: "Usato da",
+  usedAt: "Data di utilizzo",
+  createdAt: "Creato",
+  used: "Usato",
+  notUsed: "Non usato",
+  userUnavailable: "Utente non disponibile",
+  notAvailable: "Non disponibile",
+});
+Object.assign(extra.de, {
+  codes: "Codes",
+  codesDescription:
+    "Verwalte kostenlose Abonnementcodes und sieh, wer welchen Code eingelöst hat.",
+  codesQuantity: "Anzahl",
+  generateCodes: "Codes generieren",
+  codesGenerated: "Codes generiert",
+  codesGenerateError: "Die Codes konnten nicht generiert werden.",
+  codesQuantityError: "Gib eine Anzahl zwischen 1 und 500 ein.",
+  codesTotal: "Codes insgesamt",
+  codesAvailable: "Verfügbar",
+  codesUsed: "Verwendet",
+  codesList: "Codeliste",
+  codesListHint:
+    "Bei verwendeten Codes wird der einlösende Benutzer angezeigt.",
+  searchCodes: "Code oder Benutzer suchen…",
+  filterCodes: "Codes filtern",
+  allCodes: "Alle",
+  refreshCodes: "Codes aktualisieren",
+  noCodes: "Keine Codes entsprechen dem Filter.",
+  usedBy: "Verwendet von",
+  usedAt: "Verwendet am",
+  createdAt: "Erstellt",
+  used: "Verwendet",
+  notUsed: "Unbenutzt",
+  userUnavailable: "Benutzer nicht verfügbar",
+  notAvailable: "Nicht verfügbar",
+});
+Object.assign(extra.fr, {
+  codes: "Codes",
+  codesDescription:
+    "Gérez les codes d’abonnement gratuits et voyez qui a utilisé chacun d’eux.",
+  codesQuantity: "Quantité",
+  generateCodes: "Générer des codes",
+  codesGenerated: "Codes générés",
+  codesGenerateError: "Impossible de générer les codes.",
+  codesQuantityError: "Saisissez une quantité entre 1 et 500.",
+  codesTotal: "Codes au total",
+  codesAvailable: "Disponibles",
+  codesUsed: "Utilisés",
+  codesList: "Liste des codes",
+  codesListHint:
+    "Les codes utilisés affichent l’utilisateur qui les a utilisés.",
+  searchCodes: "Rechercher un code ou un utilisateur…",
+  filterCodes: "Filtrer les codes",
+  allCodes: "Tous",
+  refreshCodes: "Actualiser les codes",
+  noCodes: "Aucun code ne correspond au filtre.",
+  usedBy: "Utilisé par",
+  usedAt: "Date d’utilisation",
+  createdAt: "Créé",
+  used: "Utilisé",
+  notUsed: "Non utilisé",
+  userUnavailable: "Utilisateur indisponible",
+  notAvailable: "Non disponible",
+});
+
+Object.assign(extra.es, { codesLoadError: "No pudimos cargar los códigos." });
+Object.assign(extra.en, { codesLoadError: "We could not load the codes." });
+Object.assign(extra.pt, {
+  codesLoadError: "Não foi possível carregar os códigos.",
+});
+Object.assign(extra.it, { codesLoadError: "Impossibile caricare i codici." });
+Object.assign(extra.de, {
+  codesLoadError: "Die Codes konnten nicht geladen werden.",
+});
+Object.assign(extra.fr, { codesLoadError: "Impossible de charger les codes." });
+
+Object.assign(extra.es, {
+  actions: "Acciones",
+  codeDeleted: "Código eliminado",
+  codeDeleteError: "No se pudo eliminar el código.",
+  deleteCodeConfirm:
+    "¿Querés eliminar este código? Esta acción no se puede deshacer.",
+});
+Object.assign(extra.en, {
+  actions: "Actions",
+  codeDeleted: "Code deleted",
+  codeDeleteError: "The code could not be deleted.",
+  deleteCodeConfirm: "Delete this code? This action cannot be undone.",
+});
+Object.assign(extra.pt, {
+  actions: "Ações",
+  codeDeleted: "Código excluído",
+  codeDeleteError: "Não foi possível excluir o código.",
+  deleteCodeConfirm: "Excluir este código? Esta ação não pode ser desfeita.",
+});
+Object.assign(extra.it, {
+  actions: "Azioni",
+  codeDeleted: "Codice eliminato",
+  codeDeleteError: "Non è stato possibile eliminare il codice.",
+  deleteCodeConfirm:
+    "Eliminare questo codice? L’azione non può essere annullata.",
+});
+Object.assign(extra.de, {
+  actions: "Aktionen",
+  codeDeleted: "Code gelöscht",
+  codeDeleteError: "Der Code konnte nicht gelöscht werden.",
+  deleteCodeConfirm:
+    "Diesen Code löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+});
+Object.assign(extra.fr, {
+  actions: "Actions",
+  codeDeleted: "Code supprimé",
+  codeDeleteError: "Impossible de supprimer le code.",
+  deleteCodeConfirm: "Supprimer ce code ? Cette action est irréversible.",
+});
+
+Object.assign(extra.es, {
+  exclusiveLockedTitle: "Venta exclusiva concretada",
+  exclusiveLockedDescription:
+    "Este beat ya no está disponible para nuevas licencias.",
+});
+Object.assign(extra.en, {
+  exclusiveLockedTitle: "Exclusive sale completed",
+  exclusiveLockedDescription:
+    "This beat is no longer available for new licenses.",
+});
+Object.assign(extra.pt, {
+  exclusiveLockedTitle: "Venda exclusiva concluída",
+  exclusiveLockedDescription:
+    "Este beat não está mais disponível para novas licenças.",
+});
+Object.assign(extra.it, {
+  exclusiveLockedTitle: "Vendita esclusiva completata",
+  exclusiveLockedDescription:
+    "Questo beat non è più disponibile per nuove licenze.",
+});
+Object.assign(extra.de, {
+  exclusiveLockedTitle: "Exklusiver Verkauf abgeschlossen",
+  exclusiveLockedDescription:
+    "Dieser Beat ist für neue Lizenzen nicht mehr verfügbar.",
+});
+Object.assign(extra.fr, {
+  exclusiveLockedTitle: "Vente exclusive finalisée",
+  exclusiveLockedDescription:
+    "Ce beat n’est plus disponible pour de nouvelles licences.",
+});
+
+Object.assign(extra.es, {
+  landingBuilderTitle: "Constructor visual", landingBuilderHint: "Componé tu landing por bloques. Arrastrá para ordenar y editá cada sección desde el inspector.", landingStructure: "Estructura", landingAddBlock: "Agregar bloque", landingInspector: "Inspector", landingSelectBlock: "Seleccioná un bloque", landingBuilderFooter: "Los bloques se guardan como un documento versionado y se renderizan de forma segura.", saveLanding: "Guardar landing", landingBlockhero: "Hero", landingBlockrichText: "Texto", landingBlockimage: "Imagen", landingBlockcatalog: "Catálogo", landingBlockstats: "Estadísticas", landingBlockcta: "Llamada a la acción", landingBlockspacer: "Espaciador", landingEyebrow: "Antetítulo", landingAlignment: "Alineación", landingAlignLeft: "Izquierda", landingAlignCenter: "Centro", landingSectionTitle: "Título", landingSectionDescription: "Descripción", landingBackgroundImage: "Imagen de fondo", landingButtonLabel: "Texto del botón", landingButtonUrl: "Destino del botón", landingImageUrl: "URL de imagen", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Texto alternativo", landingImageAltPlaceholder: "Describí la imagen", landingImageCaption: "Pie de imagen", landingStatValue: "Valor", landingStatLabel: "Etiqueta", landingSpacerHeight: "Altura", landingSpacerSmall: "Pequeña", landingSpacerMedium: "Mediana", landingSpacerLarge: "Grande", duplicateBlock: "Duplicar bloque", deleteBlock: "Eliminar bloque",
+});
+Object.assign(extra.en, {
+  landingBuilderTitle: "Visual builder", landingBuilderHint: "Compose your landing with blocks. Drag to reorder and edit each section in the inspector.", landingStructure: "Structure", landingAddBlock: "Add block", landingInspector: "Inspector", landingSelectBlock: "Select a block", landingBuilderFooter: "Blocks are saved as a versioned document and rendered safely.", saveLanding: "Save landing", landingBlockhero: "Hero", landingBlockrichText: "Text", landingBlockimage: "Image", landingBlockcatalog: "Catalog", landingBlockstats: "Statistics", landingBlockcta: "Call to action", landingBlockspacer: "Spacer", landingEyebrow: "Eyebrow", landingAlignment: "Alignment", landingAlignLeft: "Left", landingAlignCenter: "Center", landingSectionTitle: "Title", landingSectionDescription: "Description", landingBackgroundImage: "Background image", landingButtonLabel: "Button label", landingButtonUrl: "Button destination", landingImageUrl: "Image URL", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Alt text", landingImageAltPlaceholder: "Describe the image", landingImageCaption: "Image caption", landingStatValue: "Value", landingStatLabel: "Label", landingSpacerHeight: "Height", landingSpacerSmall: "Small", landingSpacerMedium: "Medium", landingSpacerLarge: "Large", duplicateBlock: "Duplicate block", deleteBlock: "Delete block",
+});
+Object.assign(extra.pt, { landingBuilderTitle: "Construtor visual", landingBuilderHint: "Monte sua landing com blocos. Arraste para ordenar e edite cada seção no inspetor.", landingStructure: "Estrutura", landingAddBlock: "Adicionar bloco", landingInspector: "Inspetor", landingSelectBlock: "Selecione um bloco", landingBuilderFooter: "Os blocos são salvos como um documento versionado e renderizados com segurança.", saveLanding: "Salvar landing", landingBlockhero: "Hero", landingBlockrichText: "Texto", landingBlockimage: "Imagem", landingBlockcatalog: "Catálogo", landingBlockstats: "Estatísticas", landingBlockcta: "Chamada para ação", landingBlockspacer: "Espaçador", landingEyebrow: "Antetítulo", landingAlignment: "Alinhamento", landingAlignLeft: "Esquerda", landingAlignCenter: "Centro", landingSectionTitle: "Título", landingSectionDescription: "Descrição", landingBackgroundImage: "Imagem de fundo", landingButtonLabel: "Texto do botão", landingButtonUrl: "Destino do botão", landingImageUrl: "URL da imagem", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Texto alternativo", landingImageAltPlaceholder: "Descreva a imagem", landingImageCaption: "Legenda da imagem", landingStatValue: "Valor", landingStatLabel: "Rótulo", landingSpacerHeight: "Altura", landingSpacerSmall: "Pequena", landingSpacerMedium: "Média", landingSpacerLarge: "Grande", duplicateBlock: "Duplicar bloco", deleteBlock: "Excluir bloco" });
+Object.assign(extra.it, { landingBuilderTitle: "Builder visuale", landingBuilderHint: "Componi la landing con blocchi. Trascina per riordinare e modifica ogni sezione nell’ispettore.", landingStructure: "Struttura", landingAddBlock: "Aggiungi blocco", landingInspector: "Ispettore", landingSelectBlock: "Seleziona un blocco", landingBuilderFooter: "I blocchi vengono salvati come documento versionato e renderizzati in sicurezza.", saveLanding: "Salva landing", landingBlockhero: "Hero", landingBlockrichText: "Testo", landingBlockimage: "Immagine", landingBlockcatalog: "Catalogo", landingBlockstats: "Statistiche", landingBlockcta: "Call to action", landingBlockspacer: "Spaziatore", landingEyebrow: "Sopratitolo", landingAlignment: "Allineamento", landingAlignLeft: "Sinistra", landingAlignCenter: "Centro", landingSectionTitle: "Titolo", landingSectionDescription: "Descrizione", landingBackgroundImage: "Immagine di sfondo", landingButtonLabel: "Testo del pulsante", landingButtonUrl: "Destinazione del pulsante", landingImageUrl: "URL immagine", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Testo alternativo", landingImageAltPlaceholder: "Descrivi l’immagine", landingImageCaption: "Didascalia immagine", landingStatValue: "Valore", landingStatLabel: "Etichetta", landingSpacerHeight: "Altezza", landingSpacerSmall: "Piccola", landingSpacerMedium: "Media", landingSpacerLarge: "Grande", duplicateBlock: "Duplica blocco", deleteBlock: "Elimina blocco" });
+Object.assign(extra.de, { landingBuilderTitle: "Visueller Builder", landingBuilderHint: "Stelle deine Landingpage aus Blöcken zusammen. Ziehe sie zum Sortieren und bearbeite jede Sektion im Inspektor.", landingStructure: "Struktur", landingAddBlock: "Block hinzufügen", landingInspector: "Inspektor", landingSelectBlock: "Block auswählen", landingBuilderFooter: "Blöcke werden als versioniertes Dokument gespeichert und sicher gerendert.", saveLanding: "Landing speichern", landingBlockhero: "Hero", landingBlockrichText: "Text", landingBlockimage: "Bild", landingBlockcatalog: "Katalog", landingBlockstats: "Statistiken", landingBlockcta: "Call-to-Action", landingBlockspacer: "Abstand", landingEyebrow: "Übertitel", landingAlignment: "Ausrichtung", landingAlignLeft: "Links", landingAlignCenter: "Mitte", landingSectionTitle: "Titel", landingSectionDescription: "Beschreibung", landingBackgroundImage: "Hintergrundbild", landingButtonLabel: "Buttontext", landingButtonUrl: "Buttonziel", landingImageUrl: "Bild-URL", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Alternativtext", landingImageAltPlaceholder: "Bild beschreiben", landingImageCaption: "Bildunterschrift", landingStatValue: "Wert", landingStatLabel: "Bezeichnung", landingSpacerHeight: "Höhe", landingSpacerSmall: "Klein", landingSpacerMedium: "Mittel", landingSpacerLarge: "Groß", duplicateBlock: "Block duplizieren", deleteBlock: "Block löschen" });
+Object.assign(extra.fr, { landingBuilderTitle: "Constructeur visuel", landingBuilderHint: "Composez votre landing avec des blocs. Faites-les glisser pour les réordonner et modifiez chaque section dans l’inspecteur.", landingStructure: "Structure", landingAddBlock: "Ajouter un bloc", landingInspector: "Inspecteur", landingSelectBlock: "Sélectionnez un bloc", landingBuilderFooter: "Les blocs sont enregistrés dans un document versionné et rendus en toute sécurité.", saveLanding: "Enregistrer la landing", landingBlockhero: "Hero", landingBlockrichText: "Texte", landingBlockimage: "Image", landingBlockcatalog: "Catalogue", landingBlockstats: "Statistiques", landingBlockcta: "Appel à l’action", landingBlockspacer: "Espace", landingEyebrow: "Surtitre", landingAlignment: "Alignement", landingAlignLeft: "Gauche", landingAlignCenter: "Centre", landingSectionTitle: "Titre", landingSectionDescription: "Description", landingBackgroundImage: "Image d’arrière-plan", landingButtonLabel: "Libellé du bouton", landingButtonUrl: "Destination du bouton", landingImageUrl: "URL de l’image", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Texte alternatif", landingImageAltPlaceholder: "Décrivez l’image", landingImageCaption: "Légende de l’image", landingStatValue: "Valeur", landingStatLabel: "Libellé", landingSpacerHeight: "Hauteur", landingSpacerSmall: "Petite", landingSpacerMedium: "Moyenne", landingSpacerLarge: "Grande", duplicateBlock: "Dupliquer le bloc", deleteBlock: "Supprimer le bloc" });
+
+Object.assign(extra.es, { landingSaved: "Landing guardada.", landingPlanLabel: "Plan Pro", myLanding: "Mi landing", landingDescription: "Diseñá una web propia para presentar tus beats, kits y servicios con libertad total.", landingProActive: "Landing Pro activa", landingProRequired: "Disponible con el Plan Pro", landingProRequiredDescription: "Activá la landing propia por ARS 20.000 mensuales y usá una URL como", activatePro: "Activar Plan Pro", landingBuilderSection: "Composición visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidad y publicación", landingPrimaryColor: "Color principal", landingSecondaryColor: "Color secundario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL de portada", landingSeoTitle: "Título SEO", landingSeoDescription: "Descripción SEO", publishLanding: "Publicar mi landing Pro", saving: "Guardando…", moveUp: "Mover arriba", moveDown: "Mover abajo" });
+Object.assign(extra.en, { landingSaved: "Landing saved.", landingPlanLabel: "Pro plan", myLanding: "My landing", landingDescription: "Design your own website to present beats, kits and services with total freedom.", landingProActive: "Pro landing active", landingProRequired: "Available with the Pro plan", landingProRequiredDescription: "Activate your own landing for ARS 20,000 per month and use a URL such as", activatePro: "Activate Pro plan", landingBuilderSection: "Visual composition", landingBuilderMode: "Editor mode", landingAdvancedSettings: "Identity and publishing", landingPrimaryColor: "Primary color", landingSecondaryColor: "Secondary color", landingLogoUrl: "Logo URL", landingCoverUrl: "Cover URL", landingSeoTitle: "SEO title", landingSeoDescription: "SEO description", publishLanding: "Publish my Pro landing", saving: "Saving…", moveUp: "Move up", moveDown: "Move down" });
+Object.assign(extra.pt, { landingSaved: "Landing salva.", landingPlanLabel: "Plano Pro", myLanding: "Minha landing", landingDescription: "Crie um site próprio para apresentar beats, kits e serviços com total liberdade.", landingProActive: "Landing Pro ativa", landingProRequired: "Disponível com o Plano Pro", landingProRequiredDescription: "Ative sua landing por ARS 20.000 mensais e use uma URL como", activatePro: "Ativar Plano Pro", landingBuilderSection: "Composição visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidade e publicação", landingPrimaryColor: "Cor principal", landingSecondaryColor: "Cor secundária", landingLogoUrl: "URL do logo", landingCoverUrl: "URL da capa", landingSeoTitle: "Título SEO", landingSeoDescription: "Descrição SEO", publishLanding: "Publicar minha landing Pro", saving: "Salvando…", moveUp: "Mover para cima", moveDown: "Mover para baixo" });
+Object.assign(extra.it, { landingSaved: "Landing salvata.", landingPlanLabel: "Piano Pro", myLanding: "La mia landing", landingDescription: "Crea un sito per presentare beat, kit e servizi con totale libertà.", landingProActive: "Landing Pro attiva", landingProRequired: "Disponibile con il Piano Pro", landingProRequiredDescription: "Attiva la tua landing per ARS 20.000 al mese e usa un URL come", activatePro: "Attiva Piano Pro", landingBuilderSection: "Composizione visuale", landingBuilderMode: "Modalità editor", landingAdvancedSettings: "Identità e pubblicazione", landingPrimaryColor: "Colore principale", landingSecondaryColor: "Colore secondario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL della copertina", landingSeoTitle: "Titolo SEO", landingSeoDescription: "Descrizione SEO", publishLanding: "Pubblica la mia landing Pro", saving: "Salvataggio…", moveUp: "Sposta su", moveDown: "Sposta giù" });
+Object.assign(extra.de, { landingSaved: "Landing gespeichert.", landingPlanLabel: "Pro-Tarif", myLanding: "Meine Landingpage", landingDescription: "Gestalte eine eigene Website, um Beats, Kits und Services völlig frei zu präsentieren.", landingProActive: "Pro-Landing aktiv", landingProRequired: "Mit dem Pro-Tarif verfügbar", landingProRequiredDescription: "Aktiviere deine Landingpage für ARS 20.000 monatlich und nutze eine URL wie", activatePro: "Pro-Tarif aktivieren", landingBuilderSection: "Visuelle Komposition", landingBuilderMode: "Editor-Modus", landingAdvancedSettings: "Identität und Veröffentlichung", landingPrimaryColor: "Primärfarbe", landingSecondaryColor: "Sekundärfarbe", landingLogoUrl: "Logo-URL", landingCoverUrl: "Cover-URL", landingSeoTitle: "SEO-Titel", landingSeoDescription: "SEO-Beschreibung", publishLanding: "Meine Pro-Landingpage veröffentlichen", saving: "Wird gespeichert…", moveUp: "Nach oben", moveDown: "Nach unten" });
+Object.assign(extra.fr, { landingSaved: "Landing enregistrée.", landingPlanLabel: "Formule Pro", myLanding: "Ma landing", landingDescription: "Concevez votre propre site pour présenter vos beats, kits et services en toute liberté.", landingProActive: "Landing Pro active", landingProRequired: "Disponible avec la formule Pro", landingProRequiredDescription: "Activez votre landing pour 20 000 ARS par mois et utilisez une URL comme", activatePro: "Activer la formule Pro", landingBuilderSection: "Composition visuelle", landingBuilderMode: "Mode éditeur", landingAdvancedSettings: "Identité et publication", landingPrimaryColor: "Couleur principale", landingSecondaryColor: "Couleur secondaire", landingLogoUrl: "URL du logo", landingCoverUrl: "URL de couverture", landingSeoTitle: "Titre SEO", landingSeoDescription: "Description SEO", publishLanding: "Publier ma landing Pro", saving: "Enregistrement…", moveUp: "Monter", moveDown: "Descendre" });
 
 const warnedMissingTranslations = new Set<string>();
 
-function resolveTranslation(language: Language, key: string, fallback?: string): string {
+function resolveTranslation(
+  language: Language,
+  key: string,
+  fallback?: string,
+): string {
   const translated =
     featureTranslations[language][key] ??
     freeAccessTranslations[language][key] ??
@@ -2443,7 +3396,9 @@ function resolveTranslation(language: Language, key: string, fallback?: string):
       const warningKey = `${language}:${key}`;
       if (!warnedMissingTranslations.has(warningKey)) {
         warnedMissingTranslations.add(warningKey);
-        console.warn(`[i18n] Falta traducción ${warningKey}; se usa español como fallback.`);
+        console.warn(
+          `[i18n] Falta traducción ${warningKey}; se usa español como fallback.`,
+        );
       }
     }
     return spanish;
@@ -2479,7 +3434,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     () => ({
       language,
       setLanguage,
-      t: (key: string, fallback?: string) => resolveTranslation(language, key, fallback),
+      t: (key: string, fallback?: string) =>
+        resolveTranslation(language, key, fallback),
     }),
     [language],
   );

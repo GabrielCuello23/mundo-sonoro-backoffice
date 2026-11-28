@@ -16,6 +16,7 @@ jobs:
           node-version: 22.20.0
           cache: npm
       - run: npm ci
+      - run: npm audit --omit=dev
       - run: npm run i18n:check
       - run: npm run lint
       - run: npm run test:run

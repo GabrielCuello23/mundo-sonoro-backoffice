@@ -5,7 +5,17 @@ export type LicensePresetPayload = {
   name: string;
   description?: string;
   isDefault?: boolean;
+  contractVersion?: string;
   items: Omit<BeatLicense, 'id'>[];
+};
+
+export type LicenseAuditEntry = {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  metadata: unknown;
+  createdAt: string;
 };
 
 export async function getLicensePresets(): Promise<LicensePreset[]> {
@@ -25,5 +35,10 @@ export async function updateLicensePreset(id: string, payload: Partial<LicensePr
 
 export async function deleteLicensePreset(id: string): Promise<void> {
   await apiClient.delete(`/settings/license-presets/${id}`);
+}
+
+export async function getLicenseAudit(): Promise<LicenseAuditEntry[]> {
+  const response = await apiClient.get<LicenseAuditEntry[]>('/settings/license-presets/audit');
+  return response.data;
 }
 

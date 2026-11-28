@@ -7,7 +7,7 @@ export interface AudioAsset {
   mimeType: string;
   sizeBytes: number;
   kind: 'AUDIO' | 'IMAGE' | 'STEMS' | 'MIDI' | 'DOCUMENT';
-  status: 'PENDING' | 'READY' | 'FAILED';
+  status: 'PENDING' | 'SCANNING' | 'READY' | 'INFECTED' | 'FAILED';
   createdAt: string;
   audioUrl?: string;
   imageUrl?: string;
@@ -16,7 +16,7 @@ export interface AudioAsset {
 
 export interface BeatLicense {
   id?: string;
-  type: 'BASIC' | 'PREMIUM' | 'UNLIMITED' | 'EXCLUSIVE';
+  type: 'BASIC' | 'PREMIUM' | 'UNLIMITED' | 'EXCLUSIVE' | 'CUSTOM';
   name: string;
   priceCents: number;
   deliveryFormat: string;
@@ -25,10 +25,13 @@ export interface BeatLicense {
   maxVideos: number | null;
   commercialUse: boolean;
   exclusive: boolean;
+  includesStems?: boolean;
   terms?: string | null;
   requiresCredit?: boolean;
   enabled: boolean;
   sortOrder: number;
+  version?: number;
+  contractVersion?: string;
 }
 
 export interface LicensePreset {
@@ -36,6 +39,8 @@ export interface LicensePreset {
   name: string;
   description: string | null;
   isDefault: boolean;
+  version?: number;
+  contractVersion?: string;
   createdAt: string;
   updatedAt: string;
   items: BeatLicense[];
@@ -53,6 +58,7 @@ export interface Beat {
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   scheduledAt: string | null;
   freeDownloadEnabled: boolean;
+  exclusiveSoldAt?: string | null;
   freeDownloadMode: 'PERSONAL' | 'COMMERCIAL';
   freeDownloadLicense: BeatLicense | null;
   likeCount: number;
@@ -108,8 +114,18 @@ export async function uploadFileAsset(
   onProgress(90);
 
   const completeResponse = await apiClient.post<AudioAsset & { imageUrl?: string }>(`/files/${asset.id}/complete`);
+  let completed = completeResponse.data;
+  for (let attempt = 0; attempt < 240 && completed.status !== 'READY'; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const statusResponse = await apiClient.get<AudioAsset & { imageUrl?: string }>(`/files/${asset.id}`);
+    completed = statusResponse.data;
+    onProgress(Math.min(99, 90 + Math.round((attempt / 240) * 9)));
+  }
+  if (completed.status !== 'READY') {
+    throw new Error('El análisis de seguridad del archivo está tardando más de lo esperado.');
+  }
   onProgress(100);
-  return completeResponse.data;
+  return completed;
 }
 
 export async function getBeats(): Promise<Beat[]> {

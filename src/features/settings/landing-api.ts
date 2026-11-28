@@ -1,5 +1,18 @@
 import { apiClient } from '@/lib/api-client';
 
+export type LandingBlockType = 'hero' | 'richText' | 'image' | 'catalog' | 'stats' | 'cta' | 'spacer';
+
+export interface LandingBlock {
+  id: string;
+  type: LandingBlockType;
+  settings: Record<string, string | number | boolean | null>;
+}
+
+export interface LandingDocument {
+  version: 1;
+  blocks: LandingBlock[];
+}
+
 export interface ProducerLanding {
   enabled: boolean;
   heroTitle: string | null;
@@ -10,6 +23,7 @@ export interface ProducerLanding {
   secondaryColor: string;
   seoTitle: string | null;
   seoDescription: string | null;
+  document?: LandingDocument | null;
 }
 
 export interface ProducerLandingResponse {

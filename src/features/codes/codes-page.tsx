@@ -1,0 +1,387 @@
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  CheckCircle2,
+  Clock3,
+  Copy,
+  KeyRound,
+  Loader2,
+  Plus,
+  RefreshCw,
+  Search,
+  Ticket,
+  Trash2,
+  XCircle,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
+import { useLanguage } from "@/providers/language-provider";
+import {
+  createSubscriptionTickets,
+  deleteSubscriptionTicket,
+  getSubscriptionTickets,
+  type SubscriptionTicket,
+} from "./codes-api";
+
+type TicketFilter = "all" | "available" | "used";
+
+function formatDate(
+  value: string | null,
+  language: string,
+  emptyLabel: string,
+) {
+  if (!value) return emptyLabel;
+  return new Intl.DateTimeFormat(language, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
+function formatNumber(value: number, language: string) {
+  return new Intl.NumberFormat(language).format(value);
+}
+
+export function CodesPage() {
+  const { t, language } = useLanguage();
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<TicketFilter>("all");
+  const [quantity, setQuantity] = useState("10");
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ["subscription-tickets"],
+    queryFn: getSubscriptionTickets,
+  });
+
+  const createMutation = useMutation({
+    mutationFn: () => createSubscriptionTickets(Number(quantity)),
+    onSuccess: (result) => {
+      toast.success(
+        `${t("codesGenerated")}: ${formatNumber(result.created, language)}`,
+      );
+      queryClient.invalidateQueries({ queryKey: ["subscription-tickets"] });
+    },
+    onError: () => toast.error(t("codesGenerateError")),
+  });
+  const deleteMutation = useMutation({
+    mutationFn: deleteSubscriptionTicket,
+    onSuccess: () => {
+      toast.success(t("codeDeleted"));
+      queryClient.invalidateQueries({ queryKey: ["subscription-tickets"] });
+    },
+    onError: () => toast.error(t("codeDeleteError")),
+  });
+
+  useEffect(() => {
+    if (isError) toast.error(t("codesLoadError"));
+  }, [isError, t]);
+
+  const filteredTickets = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+    return (data?.tickets ?? []).filter((ticket) => {
+      const matchesFilter =
+        filter === "all" ||
+        (filter === "available"
+          ? ticket.status === "AVAILABLE"
+          : ticket.status === "USED");
+      const searchable =
+        `${ticket.code} ${ticket.usedBy?.displayName ?? ""} ${ticket.usedBy?.email ?? ""}`.toLowerCase();
+      return (
+        matchesFilter &&
+        (!normalizedSearch || searchable.includes(normalizedSearch))
+      );
+    });
+  }, [data?.tickets, filter, search]);
+
+  async function copyCode(code: string) {
+    await navigator.clipboard.writeText(code);
+    toast.success(t("codeCopied"));
+  }
+
+  function submitCreation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const parsedQuantity = Number(quantity);
+    if (
+      !Number.isInteger(parsedQuantity) ||
+      parsedQuantity < 1 ||
+      parsedQuantity > 500
+    ) {
+      toast.error(t("codesQuantityError"));
+      return;
+    }
+    createMutation.mutate();
+  }
+
+  function requestDelete(ticket: SubscriptionTicket) {
+    if (ticket.status !== "AVAILABLE") return;
+    if (!window.confirm(t("deleteCodeConfirm"))) return;
+    deleteMutation.mutate(ticket.id);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {t("codes")}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">{t("codesDescription")}</p>
+        </div>
+        <form
+          className="flex flex-col gap-2 sm:flex-row sm:items-end"
+          onSubmit={submitCreation}
+        >
+          <label className="text-xs font-medium text-slate-500">
+            <span className="mb-1 block">{t("codesQuantity")}</span>
+            <Input
+              type="number"
+              min={1}
+              max={500}
+              value={quantity}
+              onChange={(event) => setQuantity(event.target.value)}
+              aria-label={t("codesQuantity")}
+              className="w-full sm:w-28"
+            />
+          </label>
+          <Button type="submit" disabled={createMutation.isPending}>
+            {createMutation.isPending ? (
+              <Loader2 className="animate-spin" size={16} />
+            ) : (
+              <Plus size={16} />
+            )}
+            {t("generateCodes")}
+          </Button>
+        </form>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard
+          label={t("codesTotal")}
+          value={data?.summary.total ?? 0}
+          icon={<Ticket size={18} />}
+        />
+        <StatCard
+          label={t("codesAvailable")}
+          value={data?.summary.available ?? 0}
+          icon={<CheckCircle2 size={18} />}
+        />
+        <StatCard
+          label={t("codesUsed")}
+          value={data?.summary.used ?? 0}
+          icon={<Clock3 size={18} />}
+        />
+      </div>
+
+      <Card>
+        <CardHeader className="flex-col items-stretch gap-4 md:flex-row md:items-center">
+          <div>
+            <CardTitle>{t("codesList")}</CardTitle>
+            <p className="mt-1 text-xs text-slate-500">{t("codesListHint")}</p>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="relative sm:w-64">
+              <Search
+                className="absolute left-3 top-2.5 text-slate-400"
+                size={17}
+              />
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={t("searchCodes")}
+                className="pl-9"
+              />
+            </div>
+            <select
+              value={filter}
+              onChange={(event) =>
+                setFilter(event.target.value as TicketFilter)
+              }
+              aria-label={t("filterCodes")}
+              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              <option value="all">{t("allCodes")}</option>
+              <option value="available">{t("codesAvailable")}</option>
+              <option value="used">{t("codesUsed")}</option>
+            </select>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => void refetch()}
+              aria-label={t("refreshCodes")}
+              title={t("refreshCodes")}
+            >
+              <RefreshCw size={16} />
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="animate-spin text-brand-600" />
+            </div>
+          ) : isError ? (
+            <div className="flex flex-col items-center gap-4 py-12 text-center">
+              <XCircle className="text-red-500" size={30} />
+              <p className="text-sm text-red-600">{t("codesLoadError")}</p>
+              <Button variant="outline" onClick={() => void refetch()}>
+                <RefreshCw size={16} />
+                {t("retry")}
+              </Button>
+            </div>
+          ) : filteredTickets.length === 0 ? (
+            <div className="py-12 text-center">
+              <KeyRound className="mx-auto text-slate-300" size={30} />
+              <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+                {t("noCodes")}
+              </p>
+            </div>
+          ) : (
+            <Table>
+              <THead>
+                <TR>
+                  <TH>{t("code")}</TH>
+                  <TH>{t("status")}</TH>
+                  <TH>{t("usedBy")}</TH>
+                  <TH>{t("usedAt")}</TH>
+                  <TH>{t("createdAt")}</TH>
+                  <TH>
+                    <span className="sr-only">{t("actions")}</span>
+                  </TH>
+                </TR>
+              </THead>
+              <TBody>
+                {filteredTickets.map((ticket) => (
+                  <CodeRow
+                    key={ticket.id}
+                    ticket={ticket}
+                    language={language}
+                    onCopy={() => void copyCode(ticket.code)}
+                    onDelete={() => requestDelete(ticket)}
+                    deleting={deleteMutation.isPending}
+                    t={t}
+                  />
+                ))}
+              </TBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  icon,
+}: {
+  label: string;
+  value: number;
+  icon: ReactNode;
+}) {
+  return (
+    <Card>
+      <CardContent className="flex items-center justify-between p-5">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+            {label}
+          </p>
+          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
+            {value}
+          </p>
+        </div>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10">
+          {icon}
+        </span>
+      </CardContent>
+    </Card>
+  );
+}
+
+function CodeRow({
+  ticket,
+  language,
+  onCopy,
+  onDelete,
+  deleting,
+  t,
+}: {
+  ticket: SubscriptionTicket;
+  language: string;
+  onCopy: () => void;
+  onDelete: () => void;
+  deleting: boolean;
+  t: (key: string) => string;
+}) {
+  return (
+    <TR>
+      <TD>
+        <span className="font-mono text-sm font-semibold tracking-wider text-slate-900 dark:text-white">
+          {ticket.code}
+        </span>
+      </TD>
+      <TD>
+        <Badge
+          className={
+            ticket.status === "AVAILABLE"
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-slate-100 text-slate-600"
+          }
+        >
+          {ticket.status === "AVAILABLE" ? t("available") : t("used")}
+        </Badge>
+      </TD>
+      <TD>
+        {ticket.usedBy ? (
+          <div>
+            <p className="font-medium text-slate-900 dark:text-white">
+              {ticket.usedBy.displayName}
+            </p>
+            <p className="text-xs text-slate-500">{ticket.usedBy.email}</p>
+          </div>
+        ) : (
+          <span className="text-slate-400">
+            {ticket.status === "USED" ? t("userUnavailable") : t("notUsed")}
+          </span>
+        )}
+      </TD>
+      <TD>{formatDate(ticket.usedAt, language, t("notAvailable"))}</TD>
+      <TD>{formatDate(ticket.createdAt, language, t("notAvailable"))}</TD>
+      <TD className="text-right">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={onCopy}
+          aria-label={`${t("copyCode")} ${ticket.code}`}
+          title={t("copyCode")}
+        >
+          <Copy size={16} />
+        </Button>
+        {ticket.status === "AVAILABLE" && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onDelete}
+            disabled={deleting}
+            aria-label={`${t("delete")} ${ticket.code}`}
+            title={t("delete")}
+          >
+            <Trash2 size={16} />
+          </Button>
+        )}
+      </TD>
+    </TR>
+  );
+}

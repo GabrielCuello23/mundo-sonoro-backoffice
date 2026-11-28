@@ -1,0 +1,50 @@
+import { apiClient } from "@/lib/api-client";
+
+export interface SubscriptionTicketUser {
+  id: string;
+  displayName: string;
+  email: string;
+  username: string | null;
+}
+
+export interface SubscriptionTicket {
+  id: string;
+  code: string;
+  status: "AVAILABLE" | "USED";
+  createdAt: string;
+  usedAt: string | null;
+  usedBy: SubscriptionTicketUser | null;
+}
+
+export interface SubscriptionTicketsResponse {
+  summary: {
+    total: number;
+    available: number;
+    used: number;
+  };
+  tickets: SubscriptionTicket[];
+}
+
+export async function getSubscriptionTickets() {
+  const response = await apiClient.get<SubscriptionTicketsResponse>(
+    "/admin/subscription-tickets",
+  );
+  return response.data;
+}
+
+export async function createSubscriptionTickets(quantity: number) {
+  const response = await apiClient.post<{ created: number }>(
+    "/admin/subscription-tickets",
+    {
+      quantity,
+    },
+  );
+  return response.data;
+}
+
+export async function deleteSubscriptionTicket(id: string) {
+  const response = await apiClient.delete<{ deleted: boolean; id: string }>(
+    `/admin/subscription-tickets/${id}`,
+  );
+  return response.data;
+}

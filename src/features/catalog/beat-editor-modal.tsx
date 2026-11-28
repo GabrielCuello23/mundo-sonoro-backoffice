@@ -137,7 +137,9 @@ function toLicenseDraft(license: BeatLicense): LicenseDraft {
     maxVideos: license.maxVideos?.toString() ?? "",
     commercialUse: license.commercialUse,
     exclusive: license.exclusive,
+    includesStems: license.includesStems ?? false,
     terms: license.terms ?? "",
+    contractVersion: license.contractVersion ?? "1.0",
     requiresCredit: license.requiresCredit ?? true,
     enabled: license.enabled,
     sortOrder: license.sortOrder,
@@ -407,6 +409,8 @@ export function BeatEditorModal({
           maxVideos: parseLimit(license.maxVideos),
           commercialUse: license.commercialUse,
           exclusive: license.exclusive,
+          includesStems: license.includesStems ?? false,
+          contractVersion: license.contractVersion?.trim() || "1.0",
           enabled: license.enabled,
           sortOrder: license.sortOrder,
         })),
@@ -1016,11 +1020,11 @@ function LicenseEditor({
           />
         </div>
         <div className="sm:col-span-2">
-          <Label>Condiciones de licencia</Label>
+          <Label>{t("licenseTerms")}</Label>
           <textarea
             value={license.terms ?? ""}
             onChange={(event) => onChange({ terms: event.target.value })}
-            placeholder="Ej. Uso comercial en 1 lanzamiento, sin reventa del instrumental…"
+            placeholder={t("licenseTermsPlaceholder")}
             className="mt-1 min-h-24 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           />
           <label className="mt-3 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
@@ -1030,9 +1034,21 @@ function LicenseEditor({
               onChange={(event) => onChange({ requiresCredit: event.target.checked })}
               className="h-4 w-4 accent-brand-600"
             />
-            Requiere acreditar al productor
+            {t("requiresCredit")}
           </label>
         </div>
+        <div>
+          <Label>{t("contractVersion")}</Label>
+          <Input
+            value={license.contractVersion ?? "1.0"}
+            onChange={(event) => onChange({ contractVersion: event.target.value })}
+            placeholder={t("contractVersionExample")}
+          />
+        </div>
+        <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <input type="checkbox" checked={license.includesStems ?? false} onChange={(event) => onChange({ includesStems: event.target.checked })} className="h-4 w-4 accent-brand-600" />
+          {t("includesStems")}
+        </label>
       </div>
     </div>
   );

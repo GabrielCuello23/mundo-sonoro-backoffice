@@ -43,6 +43,15 @@ export async function uploadAvatar(file: File, onProgress: (progress: number) =>
   if (!uploadResponse.ok) throw new Error('El almacenamiento rechazó la imagen.');
   onProgress(90);
   await apiClient.post(`/users/me/avatar/${intentResponse.data.file.id}/complete`);
+  for (let attempt = 0; attempt < 240; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const statusResponse = await apiClient.get<{ status: 'SCANNING' | 'READY' }>(
+      `/files/${intentResponse.data.file.id}`,
+    );
+    if (statusResponse.data.status === 'READY') break;
+    if (attempt === 239) throw new Error('El análisis de seguridad de la imagen está tardando más de lo esperado.');
+    onProgress(Math.min(99, 90 + Math.round((attempt / 240) * 9)));
+  }
   onProgress(95);
   const updated = await updateProfile({ avatarAssetId: intentResponse.data.file.id });
   onProgress(100);

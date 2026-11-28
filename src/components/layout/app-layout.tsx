@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   ChevronLeft,
+  Crown,
   Disc3,
   Globe2,
   FileAudio,
@@ -20,6 +21,7 @@ import {
   SlidersHorizontal,
   Sun,
   Tag,
+  Ticket,
   Trophy,
   UserRound,
   Users,
@@ -46,14 +48,31 @@ const navigation = [
   },
   { key: "catalog", to: "/catalog", resource: "catalog", icon: Package },
   { key: "products", to: "/products", resource: "products", icon: Package },
+  {
+    key: "memberships",
+    to: "/memberships",
+    resource: "memberships",
+    icon: Crown,
+  },
   { key: "offers", to: "/offers", resource: "offers", icon: Tag },
   { key: "orders", to: "/orders", resource: "orders", icon: ShoppingBag },
   { key: "payments", to: "/payments", resource: "payments", icon: BarChart3 },
   { key: "files", to: "/files", resource: "files", icon: FileAudio },
-  { key: "purchases", to: "/purchases", resource: "purchases", icon: ShoppingCart },
-  { key: "playlists", to: "/playlists", resource: "playlists", icon: ListMusic },
+  {
+    key: "purchases",
+    to: "/purchases",
+    resource: "purchases",
+    icon: ShoppingCart,
+  },
+  {
+    key: "playlists",
+    to: "/playlists",
+    resource: "playlists",
+    icon: ListMusic,
+  },
   { key: "rewards", to: "/rewards", resource: "rewards", icon: Trophy },
   { key: "rankings", to: "/rankings", resource: "rankings", icon: Medal },
+  { key: "codes", to: "/codes", resource: "subscriptionTickets", icon: Ticket },
 ];
 
 export function AppLayout() {
@@ -128,7 +147,18 @@ export function AppLayout() {
                 )}
               >
                 <Icon size={18} />
-                {t(key, key === "purchases" ? "Compras" : key === "playlists" ? "Playlists" : key === "rewards" ? "Recompensas" : key === "rankings" ? "Rankings" : resource)}
+                {t(
+                  key,
+                  key === "purchases"
+                    ? "Compras"
+                    : key === "playlists"
+                      ? "Playlists"
+                      : key === "rewards"
+                        ? "Recompensas"
+                        : key === "rankings"
+                          ? "Rankings"
+                          : resource,
+                )}
               </Link>
             ))}
           <p className="px-3 pb-2 pt-7 text-[11px] font-semibold uppercase tracking-wider text-white/35">
@@ -162,20 +192,21 @@ export function AppLayout() {
                     <UserRound size={16} />
                     {user.role === "buyer" ? "Perfil" : t("profile")}
                   </Link>
-                  {user.role === "producer" && canAccess(user.role, "landing") && (
-                    <Link
-                      to="/settings/landing"
-                      className={cn(
-                        "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium",
-                        location.pathname === "/settings/landing"
-                          ? "bg-[#d8fa6d] text-[#0b0d0b]"
-                          : "text-white/45 hover:bg-white/10 hover:text-white",
-                      )}
-                    >
-                      <Globe2 size={16} />
-                      Mi landing
-                    </Link>
-                  )}
+                  {user.role === "producer" &&
+                    canAccess(user.role, "landing") && (
+                      <Link
+                        to="/settings/landing"
+                        className={cn(
+                          "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium",
+                          location.pathname === "/settings/landing"
+                            ? "bg-[#d8fa6d] text-[#0b0d0b]"
+                            : "text-white/45 hover:bg-white/10 hover:text-white",
+                        )}
+                      >
+                        <Globe2 size={16} />
+                        Mi landing
+                      </Link>
+                    )}
                   {canAccess(user.role, "licenses") && (
                     <Link
                       to="/settings/licenses"
