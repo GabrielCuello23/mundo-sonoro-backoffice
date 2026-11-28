@@ -2423,6 +2423,35 @@ Object.assign(extra.it, { codeCopied: "Codice copiato", referralCodeTitle: "Il t
 Object.assign(extra.de, { codeCopied: "Code kopiert", referralCodeTitle: "Dein Einladungscode", referralCodeHint: "Teile ihn mit Käufern. Wenn ein genehmigter Kauf deinen Code verwendet, erhältst du 30 Punkte.", generating: "Wird erstellt…", copyCode: "Code kopieren", pointsHistory: "Punkteverlauf", noPointActivity: "Du hast noch keine Punktebewegungen.", points: "Punkte" });
 Object.assign(extra.fr, { codeCopied: "Code copié", referralCodeTitle: "Votre code de parrainage", referralCodeHint: "Partagez-le avec les acheteurs. Lorsqu’un achat approuvé utilise votre code, vous recevez 30 points.", generating: "Génération…", copyCode: "Copier le code", pointsHistory: "Historique des points", noPointActivity: "Vous n’avez pas encore d’activité de points.", points: "points" });
 
+const warnedMissingTranslations = new Set<string>();
+
+function resolveTranslation(language: Language, key: string, fallback?: string): string {
+  const translated =
+    featureTranslations[language][key] ??
+    freeAccessTranslations[language][key] ??
+    extra[language][key] ??
+    translations[language][key];
+  if (translated) return translated;
+
+  const spanish =
+    featureTranslations.es[key] ??
+    freeAccessTranslations.es[key] ??
+    extra.es[key] ??
+    translations.es[key];
+  if (spanish) {
+    if (language !== "es" && import.meta.env?.DEV) {
+      const warningKey = `${language}:${key}`;
+      if (!warnedMissingTranslations.has(warningKey)) {
+        warnedMissingTranslations.add(warningKey);
+        console.warn(`[i18n] Falta traducción ${warningKey}; se usa español como fallback.`);
+      }
+    }
+    return spanish;
+  }
+
+  return fallback ?? key;
+}
+
 type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
@@ -2450,17 +2479,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     () => ({
       language,
       setLanguage,
-      t: (key: string, fallback?: string) =>
-        featureTranslations[language][key] ??
-        freeAccessTranslations[language][key] ??
-        extra[language][key] ??
-        translations[language][key] ??
-        featureTranslations.es[key] ??
-        freeAccessTranslations.es[key] ??
-        extra.es[key] ??
-        translations.es[key] ??
-        fallback ??
-        key,
+      t: (key: string, fallback?: string) => resolveTranslation(language, key, fallback),
     }),
     [language],
   );

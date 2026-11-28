@@ -4,6 +4,7 @@ import {
   BarChart3,
   ChevronLeft,
   Disc3,
+  Globe2,
   FileAudio,
   LayoutDashboard,
   ListMusic,
@@ -161,6 +162,20 @@ export function AppLayout() {
                     <UserRound size={16} />
                     {user.role === "buyer" ? "Perfil" : t("profile")}
                   </Link>
+                  {user.role === "producer" && canAccess(user.role, "landing") && (
+                    <Link
+                      to="/settings/landing"
+                      className={cn(
+                        "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium",
+                        location.pathname === "/settings/landing"
+                          ? "bg-[#d8fa6d] text-[#0b0d0b]"
+                          : "text-white/45 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      <Globe2 size={16} />
+                      Mi landing
+                    </Link>
+                  )}
                   {canAccess(user.role, "licenses") && (
                     <Link
                       to="/settings/licenses"
