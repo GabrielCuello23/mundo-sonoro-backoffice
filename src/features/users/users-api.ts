@@ -13,8 +13,16 @@ export interface ManagedUser {
   createdAt: string;
 }
 
-export async function getUsers(): Promise<ManagedUser[]> {
-  const response = await apiClient.get<ManagedUser[]>('/users');
+export interface UsersResponse {
+  items: ManagedUser[];
+  pagination: { page: number; pageSize: number; total: number; totalPages: number };
+  summary: { total: number; producers: number; active: number };
+}
+
+export async function getUsers(page = 1, pageSize = 10, search = ''): Promise<UsersResponse> {
+  const response = await apiClient.get<UsersResponse>('/users', {
+    params: { page, pageSize, ...(search ? { q: search } : {}) },
+  });
   return response.data;
 }
 

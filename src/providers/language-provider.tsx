@@ -133,6 +133,11 @@ const es: TranslationMap = {
   usersList: "Listado de usuarios",
   usersListHint: "El cambio de rol o estado se aplica inmediatamente.",
   noUsers: "No hay usuarios para mostrar",
+  pagination: "Paginación",
+  previousPage: "Página anterior",
+  nextPage: "Página siguiente",
+  page: "Página",
+  showingRange: "Mostrando {from}–{to} de {total}",
   registered: "Registrado",
   type: "Tipo",
   buyer: "Comprador",
@@ -297,6 +302,11 @@ const en: TranslationMap = {
   usersList: "User list",
   usersListHint: "Role or status changes apply immediately.",
   noUsers: "No users to display",
+  pagination: "Pagination",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  page: "Page",
+  showingRange: "Showing {from}–{to} of {total}",
   registered: "Registered",
   type: "Type",
   buyer: "Buyer",
@@ -398,6 +408,11 @@ const pt: TranslationMap = {
   useAnotherEmail: "Usar outro email",
   continueGoogle: "Continuar com Google",
   noAccount: "Ainda não tem conta? Cadastre-se",
+  pagination: "Paginação",
+  previousPage: "Página anterior",
+  nextPage: "Próxima página",
+  page: "Página",
+  showingRange: "Mostrando {from}–{to} de {total}",
 };
 const it: TranslationMap = {
   ...en,
@@ -455,6 +470,11 @@ const it: TranslationMap = {
   useAnotherEmail: "Usa un’altra email",
   continueGoogle: "Continua con Google",
   noAccount: "Non hai un account? Registrati",
+  pagination: "Paginazione",
+  previousPage: "Pagina precedente",
+  nextPage: "Pagina successiva",
+  page: "Pagina",
+  showingRange: "Visualizzati {from}–{to} di {total}",
 };
 const de: TranslationMap = {
   ...en,
@@ -512,6 +532,11 @@ const de: TranslationMap = {
   useAnotherEmail: "Andere E-Mail verwenden",
   continueGoogle: "Mit Google fortfahren",
   noAccount: "Noch kein Konto? Registrieren",
+  pagination: "Seitennavigation",
+  previousPage: "Vorherige Seite",
+  nextPage: "Nächste Seite",
+  page: "Seite",
+  showingRange: "{from}–{to} von {total} werden angezeigt",
 };
 const fr: TranslationMap = {
   ...en,
@@ -569,6 +594,11 @@ const fr: TranslationMap = {
   useAnotherEmail: "Utiliser un autre e-mail",
   continueGoogle: "Continuer avec Google",
   noAccount: "Pas encore de compte ? Inscrivez-vous",
+  pagination: "Pagination",
+  previousPage: "Page précédente",
+  nextPage: "Page suivante",
+  page: "Page",
+  showingRange: "Affichage de {from} à {to} sur {total}",
 };
 
 es.offers = "Promociones";

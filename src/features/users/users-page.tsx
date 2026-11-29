@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Loader2,
@@ -25,6 +25,9 @@ import {
 import { useAuthStore } from "@/stores/auth-store";
 import { useLanguage } from "@/providers/language-provider";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import { PaginationControls } from "@/components/shared/pagination-controls";
+
+const PAGE_SIZE = 10;
 
 function formatDate(value: string, language: string): string {
   return new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(
@@ -36,16 +39,33 @@ export function UsersPage() {
   const { t, language } = useLanguage();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [page, setPage] = useState(1);
   const currentUser = useAuthStore((state) => state.user);
   const {
-    data: users = [],
+    data,
     isLoading,
     isError,
     error: usersError,
-  } = useQuery({ queryKey: ["users"], queryFn: getUsers });
+  } = useQuery({
+    queryKey: ["users", page, debouncedSearch],
+    queryFn: () => getUsers(page, PAGE_SIZE, debouncedSearch),
+  });
+  const users = data?.items ?? [];
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setPage(1);
+    }, 300);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
   useEffect(() => {
     if (usersError) toast.error(getApiErrorMessage(usersError));
   }, [usersError]);
+  useEffect(() => {
+    const totalPages = data?.pagination.totalPages ?? 0;
+    if (totalPages > 0 && page > totalPages) setPage(totalPages);
+  }, [data?.pagination.totalPages, page]);
   const roleMutation = useMutation({
     mutationFn: ({ id, role }: { id: string; role: ManagedUserRole }) =>
       updateUserRole(id, role),
@@ -66,15 +86,6 @@ export function UsersPage() {
     },
     onError: (mutationError) => toast.error(getApiErrorMessage(mutationError)),
   });
-  const filteredUsers = useMemo(
-    () =>
-      users.filter((user) =>
-        `${user.displayName} ${user.username ?? ""} ${user.email}`
-          .toLowerCase()
-          .includes(search.toLowerCase().trim()),
-      ),
-    [users, search],
-  );
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -100,17 +111,17 @@ export function UsersPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
           label={t("users")}
-          value={users.length}
+          value={data?.summary.total ?? 0}
           icon={<Users size={18} />}
         />
         <StatCard
           label={t("producers")}
-          value={users.filter((user) => user.role === "PRODUCER").length}
+          value={data?.summary.producers ?? 0}
           icon={<ShieldCheck size={18} />}
         />
         <StatCard
           label={t("active")}
-          value={users.filter((user) => user.isActive).length}
+          value={data?.summary.active ?? 0}
           icon={<UserRound size={18} />}
         />
       </div>
@@ -127,7 +138,7 @@ export function UsersPage() {
             <div className="flex justify-center py-10">
               <Loader2 className="animate-spin text-brand-600" />
             </div>
-          ) : isError ? null : filteredUsers.length === 0 ? (
+          ) : isError ? null : users.length === 0 ? (
             <div className="py-10 text-center">
               <UserRound className="mx-auto text-slate-300" size={30} />
               <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -136,7 +147,7 @@ export function UsersPage() {
             </div>
           ) : (
             <div className="space-y-3">
-              {filteredUsers.map((user) => (
+              {users.map((user) => (
                 <UserRow
                   key={user.id}
                   user={user}
@@ -153,6 +164,17 @@ export function UsersPage() {
                 />
               ))}
             </div>
+          )}
+          {!isLoading && !isError && data && (
+            <PaginationControls
+              page={data.pagination.page}
+              pageSize={data.pagination.pageSize}
+              total={data.pagination.total}
+              totalPages={data.pagination.totalPages}
+              language={language}
+              t={t}
+              onPageChange={setPage}
+            />
           )}
         </CardContent>
       </Card>

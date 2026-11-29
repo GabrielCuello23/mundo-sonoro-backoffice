@@ -11,8 +11,15 @@ export interface ProducerSummary {
   createdAt: string;
 }
 
-export async function getProducers(): Promise<ProducerSummary[]> {
-  const response = await apiClient.get<ProducerSummary[]>('/users/producers');
+export interface ProducersResponse {
+  items: ProducerSummary[];
+  pagination: { page: number; pageSize: number; total: number; totalPages: number };
+}
+
+export async function getProducers(page = 1, pageSize = 10, search = ''): Promise<ProducersResponse> {
+  const response = await apiClient.get<ProducersResponse>('/users/producers', {
+    params: { page, pageSize, ...(search ? { q: search } : {}) },
+  });
   return response.data;
 }
 
