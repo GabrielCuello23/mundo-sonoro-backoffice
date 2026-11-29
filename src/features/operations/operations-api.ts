@@ -1,4 +1,4 @@
-import { apiClient } from '@/lib/api-client';
+import { apiClient } from "@/lib/api-client";
 
 export interface OperationOrder {
   id: string;
@@ -7,10 +7,22 @@ export interface OperationOrder {
   totalCents: number;
   subtotalCents: number;
   discountCents: number;
-  status: 'PENDING' | 'PAID' | 'REJECTED' | 'CANCELLED' | 'REFUNDED';
+  status: "PENDING" | "PAID" | "REJECTED" | "CANCELLED" | "REFUNDED";
   createdAt: string;
-  items: Array<{ id: string; title: string; licenseName: string; priceCents: number; producer: { id: string; displayName: string; username: string | null } }>;
-  payment: { status: string; statusDetail: string | null; amountCents: number; provider: string; updatedAt: string } | null;
+  items: Array<{
+    id: string;
+    title: string;
+    licenseName: string;
+    priceCents: number;
+    producer: { id: string; displayName: string; username: string | null };
+  }>;
+  payment: {
+    status: string;
+    statusDetail: string | null;
+    amountCents: number;
+    provider: string;
+    updatedAt: string;
+  } | null;
 }
 
 export interface OperationPayment {
@@ -22,16 +34,53 @@ export interface OperationPayment {
   amountCents: number;
   marketplaceFeeCents: number;
   updatedAt: string;
-  order: { id: string; buyerEmail: string; currency: string; totalCents: number };
+  order: {
+    id: string;
+    buyerEmail: string;
+    currency: string;
+    totalCents: number;
+  };
 }
 
-export async function getOperationOrders() {
-  const response = await apiClient.get<OperationOrder[]>('/admin/operations/orders');
+export interface PaginatedOperationOrders {
+  items: OperationOrder[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export async function getOperationOrders(
+  page = 1,
+  pageSize = 10,
+): Promise<PaginatedOperationOrders> {
+  const response = await apiClient.get<PaginatedOperationOrders>(
+    "/admin/operations/orders",
+    { params: { page, pageSize } },
+  );
   return response.data;
 }
 
-export async function getOperationPayments() {
-  const response = await apiClient.get<OperationPayment[]>('/admin/operations/payments');
+export interface PaginatedOperationPayments {
+  items: OperationPayment[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export async function getOperationPayments(
+  page = 1,
+  pageSize = 10,
+): Promise<PaginatedOperationPayments> {
+  const response = await apiClient.get<PaginatedOperationPayments>(
+    "/admin/operations/payments",
+    { params: { page, pageSize } },
+  );
   return response.data;
 }
 
@@ -42,7 +91,16 @@ export async function getProducerOrderContracts(orderId: string) {
       orderItemId: string;
       title: string;
       licenseName: string;
-      contract: { id: string; status: string; version: number; installments: number; content: string; contentHash: string; acceptedAt: string | null; createdAt: string } | null;
+      contract: {
+        id: string;
+        status: string;
+        version: number;
+        installments: number;
+        content: string;
+        contentHash: string;
+        acceptedAt: string | null;
+        createdAt: string;
+      } | null;
     }>;
   }>(`/purchases/producer/orders/${orderId}/contracts`);
   return response.data.contracts;

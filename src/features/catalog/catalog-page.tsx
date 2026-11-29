@@ -42,11 +42,13 @@ import {
 import { getProducerSubscription } from "../settings/subscription-api";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLanguage } from "@/providers/language-provider";
+import { PaginationControls } from "@/components/shared/pagination-controls";
 
 const ACCEPTED_AUDIO_EXTENSIONS = ["mp3", "wav", "flac", "m4a"];
 const ACCEPTED_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 const MAX_AUDIO_SIZE = 500 * 1024 * 1024;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+const PAGE_SIZE = 10;
 
 type LicenseDraft = Omit<
   BeatLicense,
@@ -124,10 +126,12 @@ function parseLimit(value: string): number | null {
 }
 
 export function CatalogPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const inputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const user = useAuthStore((state) => state.user);
+  const [beatsPage, setBeatsPage] = useState(1);
+  const [assetsPage, setAssetsPage] = useState(1);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
   const [showBeatForm, setShowBeatForm] = useState(false);
@@ -135,14 +139,16 @@ export function CatalogPage() {
     null,
   );
   const [editingBeat, setEditingBeat] = useState<Beat | null>(null);
-  const { data: assets = [], isLoading: loadingAssets } = useQuery({
-    queryKey: ["audio-assets"],
-    queryFn: getAudioAssets,
+  const { data: assetsResponse, isLoading: loadingAssets } = useQuery({
+    queryKey: ["audio-assets", assetsPage],
+    queryFn: () => getAudioAssets(assetsPage, PAGE_SIZE),
   });
-  const { data: beats = [], isLoading: loadingBeats } = useQuery({
-    queryKey: ["beats"],
-    queryFn: getBeats,
+  const { data: beatsResponse, isLoading: loadingBeats } = useQuery({
+    queryKey: ["beats", beatsPage],
+    queryFn: () => getBeats(beatsPage, PAGE_SIZE),
   });
+  const assets = assetsResponse?.items ?? [];
+  const beats = beatsResponse?.items ?? [];
   const subscriptionQuery = useQuery({
     queryKey: ["producer-subscription"],
     queryFn: getProducerSubscription,
@@ -340,6 +346,17 @@ export function CatalogPage() {
               ))}
             </div>
           )}
+          {!loadingBeats && beatsResponse && (
+            <PaginationControls
+              page={beatsResponse.pagination.page}
+              pageSize={beatsResponse.pagination.pageSize}
+              total={beatsResponse.pagination.total}
+              totalPages={beatsResponse.pagination.totalPages}
+              language={language}
+              t={t}
+              onPageChange={setBeatsPage}
+            />
+          )}
         </CardContent>
       </Card>
       <Card>
@@ -463,6 +480,17 @@ export function CatalogPage() {
                 />
               ))}
             </div>
+          )}
+          {!loadingAssets && assetsResponse && (
+            <PaginationControls
+              page={assetsResponse.pagination.page}
+              pageSize={assetsResponse.pagination.pageSize}
+              total={assetsResponse.pagination.total}
+              totalPages={assetsResponse.pagination.totalPages}
+              language={language}
+              t={t}
+              onPageChange={setAssetsPage}
+            />
           )}
         </CardContent>
       </Card>

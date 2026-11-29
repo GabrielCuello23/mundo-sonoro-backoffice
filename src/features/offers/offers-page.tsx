@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getApiErrorMessage } from "@/lib/auth";
-import { getBeats, type Beat } from "../catalog/catalog-api";
+import { getBeatItems, type Beat } from "../catalog/catalog-api";
 import {
   createBundle,
   createCoupon,
@@ -58,7 +58,7 @@ export function OffersPage() {
   >(null);
   const { data: beats = [] } = useQuery({
     queryKey: ["beats"],
-    queryFn: getBeats,
+    queryFn: () => getBeatItems(1, 50),
     enabled: canManagePromotions,
   });
   const { data: bundles = [] } = useQuery({
@@ -118,178 +118,188 @@ export function OffersPage() {
         <p className="mt-2 text-sm text-slate-500">{t("offersDescription")}</p>
       </div>
       <NegotiationsPanel />
-      {canManagePromotions && <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>{t("beatBundles")}</CardTitle>
-                <p className="mt-1 text-xs text-slate-500">
-                  {t("bundlesHint")}
-                </p>
-              </div>
-              <PackagePlus className="text-brand-600" size={21} />
-            </div>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <div className="max-h-[34rem] space-y-3 overflow-y-auto pr-2">
-              {bundles.map((bundle) => (
-                <div
-                  key={bundle.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
-                >
-                  <div className="min-w-0">
-                    <p className="font-semibold text-slate-800 dark:text-slate-100">
-                      {bundle.name}
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      {bundle.items.length} beats · {bundle.licenseType} ·{" "}
-                      {money(bundle.priceCents)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={t("detail")}
-                      aria-label={`${t("detail")} ${bundle.name}`}
-                      onClick={() =>
-                        setDetail({ kind: "bundle", value: bundle })
-                      }
-                    >
-                      <Eye size={16} />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={bundle.active ? t("pause") : t("activate")}
-                      aria-label={
-                        bundle.active
-                          ? `${t("pause")} ${bundle.name}`
-                          : `${t("activate")} ${bundle.name}`
-                      }
-                      onClick={() =>
-                        toggleBundle.mutate({
-                          id: bundle.id,
-                          active: !bundle.active,
-                        })
-                      }
-                    >
-                      {bundle.active ? <Pause size={16} /> : <Play size={16} />}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={t("deleteAction")}
-                      aria-label={`${t("deleteAction")} ${bundle.name}`}
-                      className="text-red-500 hover:text-red-600"
-                      onClick={() => confirmDelete("bundle", bundle.id)}
-                    >
-                      <Trash2 size={16} />
-                    </Button>
-                  </div>
+      {canManagePromotions && (
+        <div className="grid gap-6 xl:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>{t("beatBundles")}</CardTitle>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {t("bundlesHint")}
+                  </p>
                 </div>
-              ))}
-              {bundles.length === 0 && (
-                <p className="text-sm text-slate-500">{t("noBundles")}</p>
-              )}
-            </div>
-            <Button className="shrink-0" onClick={() => setShowBundle(true)}>
-              <Plus size={16} /> {t("newBundle")}
-            </Button>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>{t("coupons")}</CardTitle>
-                <p className="mt-1 text-xs text-slate-500">
-                  {t("couponsHint")}
-                </p>
+                <PackagePlus className="text-brand-600" size={21} />
               </div>
-              <BadgePercent className="text-brand-600" size={21} />
-            </div>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <div className="max-h-[34rem] space-y-3 overflow-y-auto pr-2">
-              {coupons.map((coupon) => (
-                <div
-                  key={coupon.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
-                >
-                  <div className="min-w-0">
-                    <p className="font-semibold text-slate-800 dark:text-slate-100">
-                      {coupon.code} ·{" "}
-                      {coupon.discountType === "PERCENTAGE"
-                        ? `${coupon.discountValue}%`
-                        : money(coupon.discountValue)}{" "}
-                      off
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      {coupon.usedCount}
-                      {coupon.maxRedemptions
-                        ? `/${coupon.maxRedemptions}`
-                        : ""}{" "}
-                      {t("usesLabel")} ·{" "}
-                      {coupon.beats.length
-                        ? `${coupon.beats.length} beats`
-                        : t("allCatalog")}
-                    </p>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <div className="max-h-[34rem] space-y-3 overflow-y-auto pr-2">
+                {bundles.map((bundle) => (
+                  <div
+                    key={bundle.id}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-800 dark:text-slate-100">
+                        {bundle.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {bundle.items.length} beats · {bundle.licenseType} ·{" "}
+                        {money(bundle.priceCents)}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={t("detail")}
+                        aria-label={`${t("detail")} ${bundle.name}`}
+                        onClick={() =>
+                          setDetail({ kind: "bundle", value: bundle })
+                        }
+                      >
+                        <Eye size={16} />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={bundle.active ? t("pause") : t("activate")}
+                        aria-label={
+                          bundle.active
+                            ? `${t("pause")} ${bundle.name}`
+                            : `${t("activate")} ${bundle.name}`
+                        }
+                        onClick={() =>
+                          toggleBundle.mutate({
+                            id: bundle.id,
+                            active: !bundle.active,
+                          })
+                        }
+                      >
+                        {bundle.active ? (
+                          <Pause size={16} />
+                        ) : (
+                          <Play size={16} />
+                        )}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={t("deleteAction")}
+                        aria-label={`${t("deleteAction")} ${bundle.name}`}
+                        className="text-red-500 hover:text-red-600"
+                        onClick={() => confirmDelete("bundle", bundle.id)}
+                      >
+                        <Trash2 size={16} />
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={t("detail")}
-                      aria-label={`${t("detail")} ${coupon.code}`}
-                      onClick={() =>
-                        setDetail({ kind: "coupon", value: coupon })
-                      }
-                    >
-                      <Eye size={16} />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={coupon.active ? t("pause") : t("activate")}
-                      aria-label={
-                        coupon.active
-                          ? `${t("pause")} ${coupon.code}`
-                          : `${t("activate")} ${coupon.code}`
-                      }
-                      onClick={() =>
-                        toggleCoupon.mutate({
-                          id: coupon.id,
-                          active: !coupon.active,
-                        })
-                      }
-                    >
-                      {coupon.active ? <Pause size={16} /> : <Play size={16} />}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      title={t("deleteAction")}
-                      aria-label={`${t("deleteAction")} ${coupon.code}`}
-                      className="text-red-500 hover:text-red-600"
-                      onClick={() => confirmDelete("coupon", coupon.id)}
-                    >
-                      <Trash2 size={16} />
-                    </Button>
-                  </div>
+                ))}
+                {bundles.length === 0 && (
+                  <p className="text-sm text-slate-500">{t("noBundles")}</p>
+                )}
+              </div>
+              <Button className="shrink-0" onClick={() => setShowBundle(true)}>
+                <Plus size={16} /> {t("newBundle")}
+              </Button>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>{t("coupons")}</CardTitle>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {t("couponsHint")}
+                  </p>
                 </div>
-              ))}
-              {coupons.length === 0 && (
-                <p className="text-sm text-slate-500">{t("noCoupons")}</p>
-              )}
-            </div>
-            <Button className="shrink-0" onClick={() => setShowCoupon(true)}>
-              <Plus size={16} /> {t("newCoupon")}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>}
+                <BadgePercent className="text-brand-600" size={21} />
+              </div>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <div className="max-h-[34rem] space-y-3 overflow-y-auto pr-2">
+                {coupons.map((coupon) => (
+                  <div
+                    key={coupon.id}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-800 dark:text-slate-100">
+                        {coupon.code} ·{" "}
+                        {coupon.discountType === "PERCENTAGE"
+                          ? `${coupon.discountValue}%`
+                          : money(coupon.discountValue)}{" "}
+                        off
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {coupon.usedCount}
+                        {coupon.maxRedemptions
+                          ? `/${coupon.maxRedemptions}`
+                          : ""}{" "}
+                        {t("usesLabel")} ·{" "}
+                        {coupon.beats.length
+                          ? `${coupon.beats.length} beats`
+                          : t("allCatalog")}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={t("detail")}
+                        aria-label={`${t("detail")} ${coupon.code}`}
+                        onClick={() =>
+                          setDetail({ kind: "coupon", value: coupon })
+                        }
+                      >
+                        <Eye size={16} />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={coupon.active ? t("pause") : t("activate")}
+                        aria-label={
+                          coupon.active
+                            ? `${t("pause")} ${coupon.code}`
+                            : `${t("activate")} ${coupon.code}`
+                        }
+                        onClick={() =>
+                          toggleCoupon.mutate({
+                            id: coupon.id,
+                            active: !coupon.active,
+                          })
+                        }
+                      >
+                        {coupon.active ? (
+                          <Pause size={16} />
+                        ) : (
+                          <Play size={16} />
+                        )}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        title={t("deleteAction")}
+                        aria-label={`${t("deleteAction")} ${coupon.code}`}
+                        className="text-red-500 hover:text-red-600"
+                        onClick={() => confirmDelete("coupon", coupon.id)}
+                      >
+                        <Trash2 size={16} />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+                {coupons.length === 0 && (
+                  <p className="text-sm text-slate-500">{t("noCoupons")}</p>
+                )}
+              </div>
+              <Button className="shrink-0" onClick={() => setShowCoupon(true)}>
+                <Plus size={16} /> {t("newCoupon")}
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
       {showBundle && (
         <BundleForm
           beats={beats}
@@ -348,27 +358,252 @@ function NegotiationsPanel() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [counter, setCounter] = useState("");
   const [message, setMessage] = useState("");
-  const query = useQuery({ queryKey: ["negotiations"], queryFn: getNegotiations, enabled: isParticipant });
+  const query = useQuery({
+    queryKey: ["negotiations"],
+    queryFn: getNegotiations,
+    enabled: isParticipant,
+  });
   const respond = useMutation({
-    mutationFn: ({ id, action, amountCents, message }: { id: string; action: "ACCEPT" | "REJECT" | "COUNTER"; amountCents?: number; message?: string }) => respondToNegotiation(id, { action, amountCents, message }),
-    onSuccess: (updated) => { queryClient.setQueryData<NegotiationOffer[]>(["negotiations"], (current) => current?.map((item) => item.id === updated.id ? updated : item)); setCounter(""); },
+    mutationFn: ({
+      id,
+      action,
+      amountCents,
+      message,
+    }: {
+      id: string;
+      action: "ACCEPT" | "REJECT" | "COUNTER";
+      amountCents?: number;
+      message?: string;
+    }) => respondToNegotiation(id, { action, amountCents, message }),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<NegotiationOffer[]>(
+        ["negotiations"],
+        (current) =>
+          current?.map((item) => (item.id === updated.id ? updated : item)),
+      );
+      setCounter("");
+    },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
   const sendMessage = useMutation({
-    mutationFn: ({ id, message }: { id: string; message: string }) => sendNegotiationMessage(id, message),
-    onSuccess: (updated) => { queryClient.setQueryData<NegotiationOffer[]>(["negotiations"], (current) => current?.map((item) => item.id === updated.id ? updated : item)); setMessage(""); },
+    mutationFn: ({ id, message }: { id: string; message: string }) =>
+      sendNegotiationMessage(id, message),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<NegotiationOffer[]>(
+        ["negotiations"],
+        (current) =>
+          current?.map((item) => (item.id === updated.id ? updated : item)),
+      );
+      setMessage("");
+    },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
   if (!isParticipant) return null;
   const selected = query.data?.find((item) => item.id === selectedId) ?? null;
-  const frontendUrl = import.meta.env.VITE_FRONTEND_URL ?? "http://localhost:3000";
-  return <Card>
-    <CardHeader><div><CardTitle>Negociaciones</CardTitle><p className="mt-1 text-xs text-slate-500">Ofertas, contraofertas y conversaciones vinculadas a cada beat.</p></div><MessageCircle className="text-brand-600" size={21} /></CardHeader>
-    <CardContent><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-      <div className="max-h-[28rem] space-y-2 overflow-y-auto pr-1">{query.isLoading ? <p className="py-8 text-center text-sm text-slate-500">Cargando ofertas…</p> : query.data?.length ? query.data.map((offer) => <button type="button" key={offer.id} onClick={() => setSelectedId(offer.id)} className={`w-full rounded-xl border p-3 text-left transition ${selectedId === offer.id ? "border-brand-500 bg-brand-50 dark:bg-brand-950/30" : "border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"}`}><div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate font-semibold text-slate-800 dark:text-white">{offer.beat.title}</p><p className="mt-1 text-xs text-slate-500">{role === "producer" ? `De ${offer.buyer.displayName}` : `Para ${offer.producer.displayName}`}</p></div><span className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{formatOfferStatus(offer.status)}</span></div><p className="mt-2 text-sm font-bold text-slate-900 dark:text-white">{money(offer.amountCents)} <span className="text-xs font-normal text-slate-500">· {offer.license.name}</span></p></button>) : <p className="py-8 text-center text-sm text-slate-500">Todavía no hay ofertas.</p>}</div>
-      <div className="min-h-64 rounded-xl border border-slate-200 p-4 dark:border-slate-700">{selected ? <><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-semibold text-slate-900 dark:text-white">{selected.beat.title}</p><p className="text-xs text-slate-500">Licencia {selected.license.name} · Precio publicado {money(selected.originalPriceCents)}</p></div><span className="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800 dark:bg-brand-950 dark:text-brand-200">{formatOfferStatus(selected.status)}</span></div><div className="mt-4 max-h-52 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3 dark:bg-slate-950">{selected.messages.map((item) => <div key={item.id} className={`rounded-lg p-3 text-sm ${item.sender.id === selected.buyer.id ? "bg-white dark:bg-slate-900" : "bg-brand-50 dark:bg-brand-950/30"}`}><div className="flex items-center justify-between gap-2"><span className="font-semibold text-slate-800 dark:text-white">{item.sender.displayName}</span><span className="text-[10px] text-slate-400">{new Date(item.createdAt).toLocaleString("es-AR")}</span></div><p className="mt-1 text-slate-600 dark:text-slate-300">{item.message}</p>{item.proposedAmountCents !== null && <p className="mt-1 text-xs font-bold text-brand-700 dark:text-brand-300">Precio propuesto: {money(item.proposedAmountCents)}</p>}</div>)}</div>{(selected.status === "PENDING" || selected.status === "COUNTERED") && <><div className="mt-4 flex flex-wrap gap-2">{(role === "producer" || selected.status === "COUNTERED") && <Button size="sm" onClick={() => respond.mutate({ id: selected.id, action: "ACCEPT" })} disabled={respond.isPending}>Aceptar</Button>}<Button size="sm" variant="outline" onClick={() => respond.mutate({ id: selected.id, action: "REJECT" })} disabled={respond.isPending}>Rechazar</Button><div className="flex min-w-[14rem] flex-1 gap-2"><Input type="number" min="1" placeholder="Contraoferta ARS" value={counter} onChange={(event) => setCounter(event.target.value)} /><Button size="sm" variant="outline" onClick={() => respond.mutate({ id: selected.id, action: "COUNTER", amountCents: Math.round(Number(counter) * 100) })} disabled={respond.isPending || !counter}><Send size={14} />Contraofertar</Button></div></div><div className="mt-3 flex gap-2"><Input placeholder="Escribí un mensaje…" value={message} onChange={(event) => setMessage(event.target.value)} /><Button size="icon" onClick={() => sendMessage.mutate({ id: selected.id, message })} disabled={sendMessage.isPending || !message.trim()} aria-label="Enviar mensaje"><Send size={15} /></Button></div></>}{selected.status === "ACCEPTED" && role === "buyer" && !selected.order && <Button className="mt-4" onClick={() => window.open(`${frontendUrl}/offer/${selected.id}`, "_blank", "noopener,noreferrer")}>Pagar oferta aceptada</Button>}{selected.status === "ACCEPTED" && selected.order && <p className="mt-4 text-sm text-emerald-700">Esta oferta ya tiene una orden vinculada.</p>}</> : <div className="flex h-full min-h-56 items-center justify-center text-center text-sm text-slate-500">Seleccioná una oferta para ver la conversación.</div>}</div>
-    </div></CardContent>
-  </Card>;
+  const frontendUrl =
+    import.meta.env.VITE_FRONTEND_URL ?? "http://localhost:3000";
+  return (
+    <Card>
+      <CardHeader>
+        <div>
+          <CardTitle>Negociaciones</CardTitle>
+          <p className="mt-1 text-xs text-slate-500">
+            Ofertas, contraofertas y conversaciones vinculadas a cada beat.
+          </p>
+        </div>
+        <MessageCircle className="text-brand-600" size={21} />
+      </CardHeader>
+      <CardContent>
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div className="max-h-[28rem] space-y-2 overflow-y-auto pr-1">
+            {query.isLoading ? (
+              <p className="py-8 text-center text-sm text-slate-500">
+                Cargando ofertas…
+              </p>
+            ) : query.data?.length ? (
+              query.data.map((offer) => (
+                <button
+                  type="button"
+                  key={offer.id}
+                  onClick={() => setSelectedId(offer.id)}
+                  className={`w-full rounded-xl border p-3 text-left transition ${selectedId === offer.id ? "border-brand-500 bg-brand-50 dark:bg-brand-950/30" : "border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"}`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-slate-800 dark:text-white">
+                        {offer.beat.title}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {role === "producer"
+                          ? `De ${offer.buyer.displayName}`
+                          : `Para ${offer.producer.displayName}`}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      {formatOfferStatus(offer.status)}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
+                    {money(offer.amountCents)}{" "}
+                    <span className="text-xs font-normal text-slate-500">
+                      · {offer.license.name}
+                    </span>
+                  </p>
+                </button>
+              ))
+            ) : (
+              <p className="py-8 text-center text-sm text-slate-500">
+                Todavía no hay ofertas.
+              </p>
+            )}
+          </div>
+          <div className="min-h-64 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+            {selected ? (
+              <>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-slate-900 dark:text-white">
+                      {selected.beat.title}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Licencia {selected.license.name} · Precio publicado{" "}
+                      {money(selected.originalPriceCents)}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800 dark:bg-brand-950 dark:text-brand-200">
+                    {formatOfferStatus(selected.status)}
+                  </span>
+                </div>
+                <div className="mt-4 max-h-52 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3 dark:bg-slate-950">
+                  {selected.messages.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`rounded-lg p-3 text-sm ${item.sender.id === selected.buyer.id ? "bg-white dark:bg-slate-900" : "bg-brand-50 dark:bg-brand-950/30"}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-800 dark:text-white">
+                          {item.sender.displayName}
+                        </span>
+                        <span className="text-[10px] text-slate-400">
+                          {new Date(item.createdAt).toLocaleString("es-AR")}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-slate-600 dark:text-slate-300">
+                        {item.message}
+                      </p>
+                      {item.proposedAmountCents !== null && (
+                        <p className="mt-1 text-xs font-bold text-brand-700 dark:text-brand-300">
+                          Precio propuesto: {money(item.proposedAmountCents)}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {(selected.status === "PENDING" ||
+                  selected.status === "COUNTERED") && (
+                  <>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {(role === "producer" ||
+                        selected.status === "COUNTERED") && (
+                        <Button
+                          size="sm"
+                          onClick={() =>
+                            respond.mutate({
+                              id: selected.id,
+                              action: "ACCEPT",
+                            })
+                          }
+                          disabled={respond.isPending}
+                        >
+                          Aceptar
+                        </Button>
+                      )}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          respond.mutate({ id: selected.id, action: "REJECT" })
+                        }
+                        disabled={respond.isPending}
+                      >
+                        Rechazar
+                      </Button>
+                      <div className="flex min-w-[14rem] flex-1 gap-2">
+                        <Input
+                          type="number"
+                          min="1"
+                          placeholder="Contraoferta ARS"
+                          value={counter}
+                          onChange={(event) => setCounter(event.target.value)}
+                        />
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            respond.mutate({
+                              id: selected.id,
+                              action: "COUNTER",
+                              amountCents: Math.round(Number(counter) * 100),
+                            })
+                          }
+                          disabled={respond.isPending || !counter}
+                        >
+                          <Send size={14} />
+                          Contraofertar
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <Input
+                        placeholder="Escribí un mensaje…"
+                        value={message}
+                        onChange={(event) => setMessage(event.target.value)}
+                      />
+                      <Button
+                        size="icon"
+                        onClick={() =>
+                          sendMessage.mutate({ id: selected.id, message })
+                        }
+                        disabled={sendMessage.isPending || !message.trim()}
+                        aria-label="Enviar mensaje"
+                      >
+                        <Send size={15} />
+                      </Button>
+                    </div>
+                  </>
+                )}
+                {selected.status === "ACCEPTED" &&
+                  role === "buyer" &&
+                  !selected.order && (
+                    <Button
+                      className="mt-4"
+                      onClick={() =>
+                        window.open(
+                          `${frontendUrl}/offer/${selected.id}`,
+                          "_blank",
+                          "noopener,noreferrer",
+                        )
+                      }
+                    >
+                      Pagar oferta aceptada
+                    </Button>
+                  )}
+                {selected.status === "ACCEPTED" && selected.order && (
+                  <p className="mt-4 text-sm text-emerald-700">
+                    Esta oferta ya tiene una orden vinculada.
+                  </p>
+                )}
+              </>
+            ) : (
+              <div className="flex h-full min-h-56 items-center justify-center text-center text-sm text-slate-500">
+                Seleccioná una oferta para ver la conversación.
+              </div>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
 }
 
 function Modal({

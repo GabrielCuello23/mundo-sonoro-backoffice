@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CheckCircle2,
@@ -24,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PaginationControls } from "@/components/shared/pagination-controls";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { useLanguage } from "@/providers/language-provider";
 import {
@@ -55,12 +50,22 @@ export function CodesPage() {
   const { t, language } = useLanguage();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [filter, setFilter] = useState<TicketFilter>("all");
+  const [page, setPage] = useState(1);
   const [quantity, setQuantity] = useState("10");
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["subscription-tickets"],
-    queryFn: getSubscriptionTickets,
+    queryKey: ["subscription-tickets", page, debouncedSearch, filter],
+    queryFn: () => getSubscriptionTickets(page, 10, debouncedSearch, filter),
   });
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setPage(1);
+    }, 300);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
 
   const createMutation = useMutation({
     mutationFn: () => createSubscriptionTickets(Number(quantity)),
@@ -85,22 +90,7 @@ export function CodesPage() {
     if (isError) toast.error(t("codesLoadError"));
   }, [isError, t]);
 
-  const filteredTickets = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase();
-    return (data?.tickets ?? []).filter((ticket) => {
-      const matchesFilter =
-        filter === "all" ||
-        (filter === "available"
-          ? ticket.status === "AVAILABLE"
-          : ticket.status === "USED");
-      const searchable =
-        `${ticket.code} ${ticket.usedBy?.displayName ?? ""} ${ticket.usedBy?.email ?? ""}`.toLowerCase();
-      return (
-        matchesFilter &&
-        (!normalizedSearch || searchable.includes(normalizedSearch))
-      );
-    });
-  }, [data?.tickets, filter, search]);
+  const filteredTickets = data?.tickets ?? [];
 
   async function copyCode(code: string) {
     await navigator.clipboard.writeText(code);
@@ -202,9 +192,10 @@ export function CodesPage() {
             </div>
             <select
               value={filter}
-              onChange={(event) =>
-                setFilter(event.target.value as TicketFilter)
-              }
+              onChange={(event) => {
+                setFilter(event.target.value as TicketFilter);
+                setPage(1);
+              }}
               aria-label={t("filterCodes")}
               className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
@@ -273,6 +264,17 @@ export function CodesPage() {
                 ))}
               </TBody>
             </Table>
+          )}
+          {!isLoading && !isError && data && (
+            <PaginationControls
+              page={data.pagination.page}
+              pageSize={data.pagination.pageSize}
+              total={data.pagination.total}
+              totalPages={data.pagination.totalPages}
+              language={language}
+              t={t}
+              onPageChange={setPage}
+            />
           )}
         </CardContent>
       </Card>

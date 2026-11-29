@@ -23,11 +23,30 @@ export interface SubscriptionTicketsResponse {
     used: number;
   };
   tickets: SubscriptionTicket[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
 }
 
-export async function getSubscriptionTickets() {
+export async function getSubscriptionTickets(
+  page = 1,
+  pageSize = 10,
+  search = "",
+  status = "all",
+) {
   const response = await apiClient.get<SubscriptionTicketsResponse>(
     "/admin/subscription-tickets",
+    {
+      params: {
+        page,
+        pageSize,
+        ...(search ? { q: search } : {}),
+        ...(status !== "all" ? { status } : {}),
+      },
+    },
   );
   return response.data;
 }
