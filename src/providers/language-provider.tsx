@@ -162,7 +162,7 @@ const es: TranslationMap = {
   unlimitedUpload: "Podés subir beats ilimitados.",
   trialRemaining: "Te quedan",
   trialBeats: "beats de prueba.",
-  activatePlan: "Activá el plan mensual de USD 3,70 para continuar.",
+    activatePlan: "Activá el plan mensual de ARS 1 para continuar.",
   myBeats: "Mis beats",
   draftsOnlyYou:
     "Los borradores solo los ves vos. Al publicar, quedarán listos para la tienda.",
@@ -1543,13 +1543,13 @@ Object.assign(featureTranslations.es, {
   paypalPaymentEmail: "Email de la cuenta PayPal donde recibís pagos.",
   producerPlan: "Plan de productor",
   planHint:
-    "7 días de prueba y hasta 10 beats. Después, acceso ilimitado por USD 3,70 al mes.",
+    "7 días de prueba y hasta 10 beats. Después, acceso ilimitado por ARS 1 al mes.",
   loadingPlan: "Cargando estado del plan…",
   freePassActive: "Pase gratuito activo",
   monthlyPlanActive: "Plan mensual activo",
   trialActive: "Prueba gratuita activa",
   trialEnded: "Prueba finalizada",
-  activatePlanPrice: "Activar plan por USD 3,70",
+    activatePlanPrice: "Activar plan por ARS 1",
   account: "Cuenta",
   accountHint: "Datos de acceso de esta cuenta.",
   verified: "Verificado",
@@ -1655,13 +1655,13 @@ Object.assign(featureTranslations.en, {
   paypalPaymentEmail: "PayPal account email where you receive payments.",
   producerPlan: "Producer plan",
   planHint:
-    "7-day trial and up to 10 beats. Then unlimited access for USD 3.70 per month.",
+    "7-day trial and up to 10 beats. Then unlimited access for ARS 1 per month.",
   loadingPlan: "Loading plan status…",
   freePassActive: "Free pass active",
   monthlyPlanActive: "Monthly plan active",
   trialActive: "Free trial active",
   trialEnded: "Trial ended",
-  activatePlanPrice: "Activate plan for USD 3.70",
+    activatePlanPrice: "Activate plan for ARS 1",
   account: "Account",
   accountHint: "Access details for this account.",
   verified: "Verified",
@@ -1771,13 +1771,13 @@ Object.assign(featureTranslations.pt, {
   paypalPaymentEmail: "Email da conta PayPal onde você recebe pagamentos.",
   producerPlan: "Plano de produtor",
   planHint:
-    "7 dias de teste e até 10 beats. Depois, acesso ilimitado por USD 3,70 ao mês.",
+    "7 dias de teste e até 10 beats. Depois, acesso ilimitado por ARS 1 ao mês.",
   loadingPlan: "Carregando status do plano…",
   freePassActive: "Passe gratuito ativo",
   monthlyPlanActive: "Plano mensal ativo",
   trialActive: "Teste gratuito ativo",
   trialEnded: "Teste encerrado",
-  activatePlanPrice: "Ativar plano por USD 3,70",
+    activatePlanPrice: "Ativar plano por ARS 1",
   account: "Conta",
   accountHint: "Dados de acesso desta conta.",
   verified: "Verificado",
@@ -1887,13 +1887,13 @@ Object.assign(featureTranslations.it, {
   paypalPaymentEmail: "Email dell’account PayPal dove ricevi i pagamenti.",
   producerPlan: "Piano produttore",
   planHint:
-    "7 giorni di prova e fino a 10 beat. Poi accesso illimitato per USD 3,70 al mese.",
+    "7 giorni di prova e fino a 10 beat. Poi accesso illimitato per 1 ARS al mese.",
   loadingPlan: "Caricamento stato del piano…",
   freePassActive: "Pass gratuito attivo",
   monthlyPlanActive: "Piano mensile attivo",
   trialActive: "Prova gratuita attiva",
   trialEnded: "Prova terminata",
-  activatePlanPrice: "Attiva piano a USD 3,70",
+    activatePlanPrice: "Attiva piano a 1 ARS",
   account: "Account",
   accountHint: "Dati di accesso dell’account.",
   verified: "Verificato",
@@ -2004,13 +2004,13 @@ Object.assign(featureTranslations.de, {
   paypalPaymentEmail: "E-Mail des PayPal-Kontos für Zahlungseingänge.",
   producerPlan: "Producer-Tarif",
   planHint:
-    "7 Tage Testphase und bis zu 10 Beats. Danach unbegrenzter Zugriff für USD 3,70 pro Monat.",
+    "7 Tage Testphase und bis zu 10 Beats. Danach unbegrenzter Zugriff für 1 ARS pro Monat.",
   loadingPlan: "Tarifstatus wird geladen…",
   freePassActive: "Kostenloser Pass aktiv",
   monthlyPlanActive: "Monatlicher Tarif aktiv",
   trialActive: "Kostenlose Testphase aktiv",
   trialEnded: "Testphase beendet",
-  activatePlanPrice: "Tarif für USD 3,70 aktivieren",
+    activatePlanPrice: "Tarif für 1 ARS aktivieren",
   account: "Konto",
   accountHint: "Zugangsdaten dieses Kontos.",
   verified: "Bestätigt",
@@ -2122,13 +2122,13 @@ Object.assign(featureTranslations.fr, {
   paypalPaymentEmail: "E-mail du compte PayPal qui reçoit vos paiements.",
   producerPlan: "Forfait producteur",
   planHint:
-    "7 jours d’essai et jusqu’à 10 beats. Puis accès illimité pour 3,70 USD par mois.",
+    "7 jours d’essai et jusqu’à 10 beats. Puis accès illimité pour 1 ARS par mois.",
   loadingPlan: "Chargement du forfait…",
   freePassActive: "Pass gratuit actif",
   monthlyPlanActive: "Forfait mensuel actif",
   trialActive: "Essai gratuit actif",
   trialEnded: "Essai terminé",
-  activatePlanPrice: "Activer le forfait à 3,70 USD",
+    activatePlanPrice: "Activer le forfait à 1 ARS",
   account: "Compte",
   accountHint: "Informations d’accès de ce compte.",
   verified: "Vérifié",
@@ -3395,12 +3395,12 @@ Object.assign(extra.it, { landingBuilderTitle: "Builder visuale", landingBuilder
 Object.assign(extra.de, { landingBuilderTitle: "Visueller Builder", landingBuilderHint: "Stelle deine Landingpage aus Blöcken zusammen. Ziehe sie zum Sortieren und bearbeite jede Sektion im Inspektor.", landingStructure: "Struktur", landingAddBlock: "Block hinzufügen", landingInspector: "Inspektor", landingSelectBlock: "Block auswählen", landingBuilderFooter: "Blöcke werden als versioniertes Dokument gespeichert und sicher gerendert.", saveLanding: "Landing speichern", landingBlockhero: "Hero", landingBlockrichText: "Text", landingBlockimage: "Bild", landingBlockcatalog: "Katalog", landingBlockstats: "Statistiken", landingBlockcta: "Call-to-Action", landingBlockspacer: "Abstand", landingEyebrow: "Übertitel", landingAlignment: "Ausrichtung", landingAlignLeft: "Links", landingAlignCenter: "Mitte", landingSectionTitle: "Titel", landingSectionDescription: "Beschreibung", landingBackgroundImage: "Hintergrundbild", landingButtonLabel: "Buttontext", landingButtonUrl: "Buttonziel", landingImageUrl: "Bild-URL", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Alternativtext", landingImageAltPlaceholder: "Bild beschreiben", landingImageCaption: "Bildunterschrift", landingStatValue: "Wert", landingStatLabel: "Bezeichnung", landingSpacerHeight: "Höhe", landingSpacerSmall: "Klein", landingSpacerMedium: "Mittel", landingSpacerLarge: "Groß", duplicateBlock: "Block duplizieren", deleteBlock: "Block löschen" });
 Object.assign(extra.fr, { landingBuilderTitle: "Constructeur visuel", landingBuilderHint: "Composez votre landing avec des blocs. Faites-les glisser pour les réordonner et modifiez chaque section dans l’inspecteur.", landingStructure: "Structure", landingAddBlock: "Ajouter un bloc", landingInspector: "Inspecteur", landingSelectBlock: "Sélectionnez un bloc", landingBuilderFooter: "Les blocs sont enregistrés dans un document versionné et rendus en toute sécurité.", saveLanding: "Enregistrer la landing", landingBlockhero: "Hero", landingBlockrichText: "Texte", landingBlockimage: "Image", landingBlockcatalog: "Catalogue", landingBlockstats: "Statistiques", landingBlockcta: "Appel à l’action", landingBlockspacer: "Espace", landingEyebrow: "Surtitre", landingAlignment: "Alignement", landingAlignLeft: "Gauche", landingAlignCenter: "Centre", landingSectionTitle: "Titre", landingSectionDescription: "Description", landingBackgroundImage: "Image d’arrière-plan", landingButtonLabel: "Libellé du bouton", landingButtonUrl: "Destination du bouton", landingImageUrl: "URL de l’image", landingImageUrlPlaceholder: "https://…", landingImageAlt: "Texte alternatif", landingImageAltPlaceholder: "Décrivez l’image", landingImageCaption: "Légende de l’image", landingStatValue: "Valeur", landingStatLabel: "Libellé", landingSpacerHeight: "Hauteur", landingSpacerSmall: "Petite", landingSpacerMedium: "Moyenne", landingSpacerLarge: "Grande", duplicateBlock: "Dupliquer le bloc", deleteBlock: "Supprimer le bloc" });
 
-Object.assign(extra.es, { landingSaved: "Landing guardada.", landingPlanLabel: "Plan Pro", myLanding: "Mi landing", landingDescription: "Diseñá una web propia para presentar tus beats, kits y servicios con libertad total.", landingProActive: "Landing Pro activa", landingProRequired: "Disponible con el Plan Pro", landingProRequiredDescription: "Activá la landing propia por ARS 20.000 mensuales y usá una URL como", activatePro: "Activar Plan Pro", landingBuilderSection: "Composición visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidad y publicación", landingPrimaryColor: "Color principal", landingSecondaryColor: "Color secundario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL de portada", landingSeoTitle: "Título SEO", landingSeoDescription: "Descripción SEO", publishLanding: "Publicar mi landing Pro", saving: "Guardando…", moveUp: "Mover arriba", moveDown: "Mover abajo" });
-Object.assign(extra.en, { landingSaved: "Landing saved.", landingPlanLabel: "Pro plan", myLanding: "My landing", landingDescription: "Design your own website to present beats, kits and services with total freedom.", landingProActive: "Pro landing active", landingProRequired: "Available with the Pro plan", landingProRequiredDescription: "Activate your own landing for ARS 20,000 per month and use a URL such as", activatePro: "Activate Pro plan", landingBuilderSection: "Visual composition", landingBuilderMode: "Editor mode", landingAdvancedSettings: "Identity and publishing", landingPrimaryColor: "Primary color", landingSecondaryColor: "Secondary color", landingLogoUrl: "Logo URL", landingCoverUrl: "Cover URL", landingSeoTitle: "SEO title", landingSeoDescription: "SEO description", publishLanding: "Publish my Pro landing", saving: "Saving…", moveUp: "Move up", moveDown: "Move down" });
-Object.assign(extra.pt, { landingSaved: "Landing salva.", landingPlanLabel: "Plano Pro", myLanding: "Minha landing", landingDescription: "Crie um site próprio para apresentar beats, kits e serviços com total liberdade.", landingProActive: "Landing Pro ativa", landingProRequired: "Disponível com o Plano Pro", landingProRequiredDescription: "Ative sua landing por ARS 20.000 mensais e use uma URL como", activatePro: "Ativar Plano Pro", landingBuilderSection: "Composição visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidade e publicação", landingPrimaryColor: "Cor principal", landingSecondaryColor: "Cor secundária", landingLogoUrl: "URL do logo", landingCoverUrl: "URL da capa", landingSeoTitle: "Título SEO", landingSeoDescription: "Descrição SEO", publishLanding: "Publicar minha landing Pro", saving: "Salvando…", moveUp: "Mover para cima", moveDown: "Mover para baixo" });
-Object.assign(extra.it, { landingSaved: "Landing salvata.", landingPlanLabel: "Piano Pro", myLanding: "La mia landing", landingDescription: "Crea un sito per presentare beat, kit e servizi con totale libertà.", landingProActive: "Landing Pro attiva", landingProRequired: "Disponibile con il Piano Pro", landingProRequiredDescription: "Attiva la tua landing per ARS 20.000 al mese e usa un URL come", activatePro: "Attiva Piano Pro", landingBuilderSection: "Composizione visuale", landingBuilderMode: "Modalità editor", landingAdvancedSettings: "Identità e pubblicazione", landingPrimaryColor: "Colore principale", landingSecondaryColor: "Colore secondario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL della copertina", landingSeoTitle: "Titolo SEO", landingSeoDescription: "Descrizione SEO", publishLanding: "Pubblica la mia landing Pro", saving: "Salvataggio…", moveUp: "Sposta su", moveDown: "Sposta giù" });
-Object.assign(extra.de, { landingSaved: "Landing gespeichert.", landingPlanLabel: "Pro-Tarif", myLanding: "Meine Landingpage", landingDescription: "Gestalte eine eigene Website, um Beats, Kits und Services völlig frei zu präsentieren.", landingProActive: "Pro-Landing aktiv", landingProRequired: "Mit dem Pro-Tarif verfügbar", landingProRequiredDescription: "Aktiviere deine Landingpage für ARS 20.000 monatlich und nutze eine URL wie", activatePro: "Pro-Tarif aktivieren", landingBuilderSection: "Visuelle Komposition", landingBuilderMode: "Editor-Modus", landingAdvancedSettings: "Identität und Veröffentlichung", landingPrimaryColor: "Primärfarbe", landingSecondaryColor: "Sekundärfarbe", landingLogoUrl: "Logo-URL", landingCoverUrl: "Cover-URL", landingSeoTitle: "SEO-Titel", landingSeoDescription: "SEO-Beschreibung", publishLanding: "Meine Pro-Landingpage veröffentlichen", saving: "Wird gespeichert…", moveUp: "Nach oben", moveDown: "Nach unten" });
-Object.assign(extra.fr, { landingSaved: "Landing enregistrée.", landingPlanLabel: "Formule Pro", myLanding: "Ma landing", landingDescription: "Concevez votre propre site pour présenter vos beats, kits et services en toute liberté.", landingProActive: "Landing Pro active", landingProRequired: "Disponible avec la formule Pro", landingProRequiredDescription: "Activez votre landing pour 20 000 ARS par mois et utilisez une URL comme", activatePro: "Activer la formule Pro", landingBuilderSection: "Composition visuelle", landingBuilderMode: "Mode éditeur", landingAdvancedSettings: "Identité et publication", landingPrimaryColor: "Couleur principale", landingSecondaryColor: "Couleur secondaire", landingLogoUrl: "URL du logo", landingCoverUrl: "URL de couverture", landingSeoTitle: "Titre SEO", landingSeoDescription: "Description SEO", publishLanding: "Publier ma landing Pro", saving: "Enregistrement…", moveUp: "Monter", moveDown: "Descendre" });
+Object.assign(extra.es, { landingSaved: "Landing guardada.", landingPlanLabel: "Plan Pro", myLanding: "Mi landing", landingDescription: "Diseñá una web propia para presentar tus beats, kits y servicios con libertad total.", landingProActive: "Landing Pro activa", landingProRequired: "Disponible con el Plan Pro", landingProRequiredDescription: "Activá la landing propia por ARS 1 mensual y usá una URL como", activatePro: "Activar Plan Pro", landingBuilderSection: "Composición visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidad y publicación", landingPrimaryColor: "Color principal", landingSecondaryColor: "Color secundario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL de portada", landingSeoTitle: "Título SEO", landingSeoDescription: "Descripción SEO", publishLanding: "Publicar mi landing Pro", saving: "Guardando…", moveUp: "Mover arriba", moveDown: "Mover abajo" });
+Object.assign(extra.en, { landingSaved: "Landing saved.", landingPlanLabel: "Pro plan", myLanding: "My landing", landingDescription: "Design your own website to present beats, kits and services with total freedom.", landingProActive: "Pro landing active", landingProRequired: "Available with the Pro plan", landingProRequiredDescription: "Activate your own landing for ARS 1 per month and use a URL such as", activatePro: "Activate Pro plan", landingBuilderSection: "Visual composition", landingBuilderMode: "Editor mode", landingAdvancedSettings: "Identity and publishing", landingPrimaryColor: "Primary color", landingSecondaryColor: "Secondary color", landingLogoUrl: "Logo URL", landingCoverUrl: "Cover URL", landingSeoTitle: "SEO title", landingSeoDescription: "SEO description", publishLanding: "Publish my Pro landing", saving: "Saving…", moveUp: "Move up", moveDown: "Move down" });
+Object.assign(extra.pt, { landingSaved: "Landing salva.", landingPlanLabel: "Plano Pro", myLanding: "Minha landing", landingDescription: "Crie um site próprio para apresentar beats, kits e serviços com total liberdade.", landingProActive: "Landing Pro ativa", landingProRequired: "Disponível com o Plano Pro", landingProRequiredDescription: "Ative sua landing por ARS 1 ao mês e use uma URL como", activatePro: "Ativar Plano Pro", landingBuilderSection: "Composição visual", landingBuilderMode: "Modo editor", landingAdvancedSettings: "Identidade e publicação", landingPrimaryColor: "Cor principal", landingSecondaryColor: "Cor secundária", landingLogoUrl: "URL do logo", landingCoverUrl: "URL da capa", landingSeoTitle: "Título SEO", landingSeoDescription: "Descrição SEO", publishLanding: "Publicar minha landing Pro", saving: "Salvando…", moveUp: "Mover para cima", moveDown: "Mover para baixo" });
+Object.assign(extra.it, { landingSaved: "Landing salvata.", landingPlanLabel: "Piano Pro", myLanding: "La mia landing", landingDescription: "Crea un sito per presentare beat, kit e servizi con totale libertà.", landingProActive: "Landing Pro attiva", landingProRequired: "Disponibile con il Piano Pro", landingProRequiredDescription: "Attiva la tua landing per 1 ARS al mese e usa un URL come", activatePro: "Attiva Piano Pro", landingBuilderSection: "Composizione visuale", landingBuilderMode: "Modalità editor", landingAdvancedSettings: "Identità e pubblicazione", landingPrimaryColor: "Colore principale", landingSecondaryColor: "Colore secondario", landingLogoUrl: "URL del logo", landingCoverUrl: "URL della copertina", landingSeoTitle: "Titolo SEO", landingSeoDescription: "Descrizione SEO", publishLanding: "Pubblica la mia landing Pro", saving: "Salvataggio…", moveUp: "Sposta su", moveDown: "Sposta giù" });
+Object.assign(extra.de, { landingSaved: "Landing gespeichert.", landingPlanLabel: "Pro-Tarif", myLanding: "Meine Landingpage", landingDescription: "Gestalte eine eigene Website, um Beats, Kits und Services völlig frei zu präsentieren.", landingProActive: "Pro-Landing aktiv", landingProRequired: "Mit dem Pro-Tarif verfügbar", landingProRequiredDescription: "Aktiviere deine Landingpage für 1 ARS pro Monat und nutze eine URL wie", activatePro: "Pro-Tarif aktivieren", landingBuilderSection: "Visuelle Komposition", landingBuilderMode: "Editor-Modus", landingAdvancedSettings: "Identität und Veröffentlichung", landingPrimaryColor: "Primärfarbe", landingSecondaryColor: "Sekundärfarbe", landingLogoUrl: "Logo-URL", landingCoverUrl: "Cover-URL", landingSeoTitle: "SEO-Titel", landingSeoDescription: "SEO-Beschreibung", publishLanding: "Meine Pro-Landingpage veröffentlichen", saving: "Wird gespeichert…", moveUp: "Nach oben", moveDown: "Nach unten" });
+Object.assign(extra.fr, { landingSaved: "Landing enregistrée.", landingPlanLabel: "Formule Pro", myLanding: "Ma landing", landingDescription: "Concevez votre propre site pour présenter vos beats, kits et services en toute liberté.", landingProActive: "Landing Pro active", landingProRequired: "Disponible avec la formule Pro", landingProRequiredDescription: "Activez votre landing pour 1 ARS par mois et utilisez une URL comme", activatePro: "Activer la formule Pro", landingBuilderSection: "Composition visuelle", landingBuilderMode: "Mode éditeur", landingAdvancedSettings: "Identité et publication", landingPrimaryColor: "Couleur principale", landingSecondaryColor: "Couleur secondaire", landingLogoUrl: "URL du logo", landingCoverUrl: "URL de couverture", landingSeoTitle: "Titre SEO", landingSeoDescription: "Description SEO", publishLanding: "Publier ma landing Pro", saving: "Enregistrement…", moveUp: "Monter", moveDown: "Descendre" });
 
 const warnedMissingTranslations = new Set<string>();
 

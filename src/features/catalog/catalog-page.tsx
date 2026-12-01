@@ -273,7 +273,7 @@ export function CatalogPage() {
                     ? `Te quedan ${Math.max(0, (subscriptionQuery.data.beatLimit ?? 10) - subscriptionQuery.data.beatCount)} beats de prueba.`
                     : t(
                         "activatePlanHint",
-                        "Activate the USD 3.70 monthly plan to continue.",
+                        "Activate the ARS 1 monthly plan to continue.",
                       )}
             </p>
           </div>
