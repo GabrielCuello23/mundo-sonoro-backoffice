@@ -7,6 +7,9 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  base: process.env.VITE_BASE_PATH
+    ? `${process.env.VITE_BASE_PATH.replace(/\/$/, '')}/`
+    : '/',
   resolve: {
     alias: { '@': path.resolve(rootDir, 'src') },
   },
