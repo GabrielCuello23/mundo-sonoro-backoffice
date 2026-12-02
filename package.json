@@ -7,7 +7,16 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run start:develop",
+    "start:develop": "vite --mode development",
+    "dev:staging": "vite --mode staging",
+    "build:develop": "vite build --mode development",
+    "build:staging": "vite build --mode staging",
+    "serve:staging": "vite preview --mode staging --host 0.0.0.0 --port 5173",
+    "start:staging": "npm run build:staging && npm run serve:staging",
+    "start:prod": "npm run build:prod && npm run serve:prod",
+    "build:prod": "vite build --mode production",
+    "serve:prod": "vite preview --mode production --host 0.0.0.0 --port 5173",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",

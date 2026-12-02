@@ -12,15 +12,19 @@ Backoffice administrativo de Mundo Sonoro construido con React, TypeScript y Vit
 
 ```bash
 npm install
-cp .env.example .env
-npm run dev
+yarn start:develop
 ```
 
 El backoffice queda disponible en `http://localhost:5173`.
 
 ## Scripts
 
-- `npm run dev`: servidor de desarrollo
+- `yarn start:develop`: servidor de desarrollo con `.env.development`
+- `yarn dev:staging`: servidor de desarrollo con hot reload y `.env.staging`
+- `yarn start:staging`: compila y sirve el preview con `.env.staging`
+- `yarn build:staging` / `yarn serve:staging`: build y preview local de staging
+- `yarn start:prod`: compila y sirve el preview con `.env.production`
+- `yarn build:prod` / `yarn serve:prod`: separa compilación y preview de producción
 - `npm run build`: chequeo de TypeScript y build de producción
 - `npm run preview`: sirve el build localmente
 - `npm run lint`: ejecuta ESLint
@@ -36,3 +40,5 @@ El backoffice queda disponible en `http://localhost:5173`.
 - `src/lib/api-client.ts`: instancia Axios centralizada.
 
 El dashboard utiliza datos mock hasta que estén disponibles los endpoints administrativos del backend. La sesión está preparada para migrar a cookies `HttpOnly` sin acoplar las páginas a un mecanismo de autenticación concreto.
+
+Vite carga automáticamente `.env`, `.env.local` y el archivo asociado al modo indicado por el script. Las variables `VITE_*` quedan incorporadas al bundle, por lo que deben definirse antes de ejecutar el build.

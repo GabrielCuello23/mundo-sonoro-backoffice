@@ -36,6 +36,7 @@ import { apiClient } from "@/lib/api-client";
 import { canAccess } from "@/lib/permissions";
 import { LanguageSwitcher, useLanguage } from "@/providers/language-provider";
 import { NotificationsBell } from "@/features/notifications/notifications-bell";
+import { AssistantPanel } from "@/features/assistant/assistant-panel";
 
 const navigation = [
   { key: "dashboard", to: "/", resource: "dashboard", icon: LayoutDashboard },
@@ -308,6 +309,7 @@ export function AppLayout() {
           onClick={closeSidebar}
         />
       )}
+      <AssistantPanel />
     </div>
   );
 }
