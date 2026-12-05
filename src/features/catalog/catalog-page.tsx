@@ -34,6 +34,7 @@ import {
   getBeats,
   uploadAudioAsset,
   uploadFileAsset,
+  isAudioNotPlayableError,
   updateBeatStatus,
   type AudioAsset,
   type Beat,
@@ -165,7 +166,7 @@ export function CatalogPage() {
     },
     onError: (uploadError) => {
       setProgress(0);
-      toast.error(getApiErrorMessage(uploadError));
+      toast.error(isAudioNotPlayableError(uploadError) ? t("audioNotPlayable") : getApiErrorMessage(uploadError));
     },
   });
   const deleteMutation = useMutation({
@@ -507,6 +508,7 @@ function BeatUploadForm({
   onCancel: () => void;
   onCreated: (status: "DRAFT" | "PUBLISHED") => void;
 }) {
+  const { t } = useLanguage();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState("");
@@ -605,7 +607,7 @@ function BeatUploadForm({
       });
       onCreated(status);
     } catch (saveError) {
-      toast.error(getApiErrorMessage(saveError));
+      toast.error(isAudioNotPlayableError(saveError) ? t("audioNotPlayable") : getApiErrorMessage(saveError));
     } finally {
       setIsSaving(false);
       setProgress(0);

@@ -93,6 +93,14 @@ export interface PaginatedAudioAssets {
   };
 }
 
+export function isAudioNotPlayableError(error: unknown): boolean {
+  const candidate = error as {
+    response?: { data?: { code?: string } };
+    message?: string;
+  };
+  return candidate.message === "AUDIO_NOT_PLAYABLE" || candidate.response?.data?.code === "AUDIO_NOT_PLAYABLE";
+}
+
 export async function getAudioAssets(
   page = 1,
   pageSize = 10,
@@ -122,6 +130,7 @@ export async function uploadFileAsset(
   kind: "AUDIO" | "IMAGE" | "STEMS" | "MIDI" | "DOCUMENT",
   onProgress: (progress: number) => void,
 ): Promise<AudioAsset & { imageUrl?: string }> {
+  if (kind === "AUDIO") await validatePlayableAudioFile(file);
   const intentResponse = await apiClient.post<{
     file: AudioAsset;
     uploadUrl: string;
@@ -164,6 +173,42 @@ export async function uploadFileAsset(
   }
   onProgress(100);
   return completed;
+}
+
+async function validatePlayableAudioFile(file: File): Promise<void> {
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (extension === "flac") return;
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const audio = new Audio();
+      const timeout = window.setTimeout(() => reject(new Error("AUDIO_NOT_PLAYABLE")), 15_000);
+      const cleanup = () => {
+        window.clearTimeout(timeout);
+        audio.removeAttribute("src");
+        audio.load();
+        URL.revokeObjectURL(objectUrl);
+      };
+      audio.preload = "metadata";
+      audio.onloadedmetadata = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          cleanup();
+          resolve();
+        } else {
+          cleanup();
+          reject(new Error("AUDIO_NOT_PLAYABLE"));
+        }
+      };
+      audio.onerror = () => {
+        cleanup();
+        reject(new Error("AUDIO_NOT_PLAYABLE"));
+      };
+      audio.src = objectUrl;
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "AUDIO_NOT_PLAYABLE") throw error;
+    throw new Error("AUDIO_NOT_PLAYABLE");
+  }
 }
 
 export interface PaginatedBeats {

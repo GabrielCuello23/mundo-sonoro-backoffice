@@ -29,6 +29,7 @@ import {
   getLicensePresets,
   updateBeat,
   uploadFileAsset,
+  isAudioNotPlayableError,
   type AudioAsset,
   type Beat,
   type BeatLicense,
@@ -430,7 +431,7 @@ export function BeatEditorModal({
         });
       onSaved(status, Boolean(beat), scheduledAtIso);
     } catch (saveError) {
-      toast.error(getApiErrorMessage(saveError));
+      toast.error(isAudioNotPlayableError(saveError) ? t("audioNotPlayable") : getApiErrorMessage(saveError));
     } finally {
       setIsSaving(false);
       setProgress(0);
