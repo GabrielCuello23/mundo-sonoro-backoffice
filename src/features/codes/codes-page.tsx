@@ -54,6 +54,8 @@ export function CodesPage() {
   const [filter, setFilter] = useState<TicketFilter>("all");
   const [page, setPage] = useState(1);
   const [quantity, setQuantity] = useState("10");
+  const [plan, setPlan] = useState<"MONTHLY" | "PRO">("MONTHLY");
+  const [accessDurationMonths, setAccessDurationMonths] = useState("1");
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["subscription-tickets", page, debouncedSearch, filter],
     queryFn: () => getSubscriptionTickets(page, 10, debouncedSearch, filter),
@@ -68,7 +70,7 @@ export function CodesPage() {
   }, [search]);
 
   const createMutation = useMutation({
-    mutationFn: () => createSubscriptionTickets(Number(quantity)),
+    mutationFn: () => createSubscriptionTickets(Number(quantity), plan, Number(accessDurationMonths)),
     onSuccess: (result) => {
       toast.success(
         `${t("codesGenerated")}: ${formatNumber(result.created, language)}`,
@@ -100,12 +102,17 @@ export function CodesPage() {
   function submitCreation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsedQuantity = Number(quantity);
+    const parsedMonths = Number(accessDurationMonths);
     if (
       !Number.isInteger(parsedQuantity) ||
       parsedQuantity < 1 ||
       parsedQuantity > 500
     ) {
       toast.error(t("codesQuantityError"));
+      return;
+    }
+    if (!Number.isInteger(parsedMonths) || parsedMonths < 1 || parsedMonths > 120) {
+      toast.error(t("codesDurationError"));
       return;
     }
     createMutation.mutate();
@@ -139,6 +146,30 @@ export function CodesPage() {
               value={quantity}
               onChange={(event) => setQuantity(event.target.value)}
               aria-label={t("codesQuantity")}
+              className="w-full sm:w-28"
+            />
+          </label>
+          <label className="text-xs font-medium text-slate-500">
+            <span className="mb-1 block">{t("codesPlan")}</span>
+            <select
+              value={plan}
+              onChange={(event) => setPlan(event.target.value as "MONTHLY" | "PRO")}
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:w-36"
+              aria-label={t("codesPlan")}
+            >
+              <option value="MONTHLY">{t("monthlyPlan")}</option>
+              <option value="PRO">{t("proPlan")}</option>
+            </select>
+          </label>
+          <label className="text-xs font-medium text-slate-500">
+            <span className="mb-1 block">{t("codesDurationMonths")}</span>
+            <Input
+              type="number"
+              min={1}
+              max={120}
+              value={accessDurationMonths}
+              onChange={(event) => setAccessDurationMonths(event.target.value)}
+              aria-label={t("codesDurationMonths")}
               className="w-full sm:w-28"
             />
           </label>
@@ -241,6 +272,8 @@ export function CodesPage() {
               <THead>
                 <TR>
                   <TH>{t("code")}</TH>
+                  <TH>{t("codesPlan")}</TH>
+                  <TH>{t("codesDuration")}</TH>
                   <TH>{t("status")}</TH>
                   <TH>{t("usedBy")}</TH>
                   <TH>{t("usedAt")}</TH>
@@ -332,6 +365,8 @@ function CodeRow({
           {ticket.code}
         </span>
       </TD>
+      <TD>{ticket.plan === "PRO" ? t("proPlan") : t("monthlyPlan")}</TD>
+      <TD>{formatNumber(ticket.accessDurationMonths, language)} {ticket.accessDurationMonths === 1 ? t("monthUnit") : t("monthsUnit")}</TD>
       <TD>
         <Badge
           className={

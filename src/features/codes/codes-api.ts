@@ -10,6 +10,8 @@ export interface SubscriptionTicketUser {
 export interface SubscriptionTicket {
   id: string;
   code: string;
+  plan: "MONTHLY" | "PRO";
+  accessDurationMonths: number;
   status: "AVAILABLE" | "USED";
   createdAt: string;
   usedAt: string | null;
@@ -51,11 +53,17 @@ export async function getSubscriptionTickets(
   return response.data;
 }
 
-export async function createSubscriptionTickets(quantity: number) {
+export async function createSubscriptionTickets(
+  quantity: number,
+  plan: SubscriptionTicket["plan"],
+  accessDurationMonths: number,
+) {
   const response = await apiClient.post<{ created: number }>(
     "/admin/subscription-tickets",
     {
       quantity,
+      plan,
+      accessDurationMonths,
     },
   );
   return response.data;
