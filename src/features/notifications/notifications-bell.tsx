@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck, Heart, Loader2 } from "lucide-react";
@@ -7,11 +7,12 @@ import {
   getNotifications,
   markAllNotificationsRead,
   markNotificationRead,
+  openNotificationsStream,
 } from "./notifications-api";
-import { useLanguage } from '@/providers/language-provider';
+import { useLanguage } from "@/providers/language-provider";
 
 function formatNotificationDate(value: string, language: string) {
-  return new Intl.DateTimeFormat(language === 'es' ? "es-AR" : language, {
+  return new Intl.DateTimeFormat(language === "es" ? "es-AR" : language, {
     dateStyle: "short",
     timeStyle: "short",
   }).format(new Date(value));
@@ -25,8 +26,19 @@ export function NotificationsBell() {
   const notificationsQuery = useQuery({
     queryKey: ["notifications"],
     queryFn: getNotifications,
-    refetchInterval: 30_000,
   });
+  useEffect(() => {
+    const stream = openNotificationsStream();
+    const refreshNotifications = () => {
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    };
+    stream.onopen = refreshNotifications;
+    stream.addEventListener("notification", refreshNotifications);
+    return () => {
+      stream.removeEventListener("notification", refreshNotifications);
+      stream.close();
+    };
+  }, [queryClient]);
   const readMutation = useMutation({
     mutationFn: markNotificationRead,
     onSuccess: () =>
@@ -45,7 +57,7 @@ export function NotificationsBell() {
         variant="ghost"
         size="icon"
         onClick={() => setOpen((current) => !current)}
-        aria-label={t('notifications')}
+        aria-label={t("notifications")}
       >
         <Bell size={18} />
         {unreadCount > 0 && (
@@ -59,11 +71,9 @@ export function NotificationsBell() {
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
             <div>
               <p className="text-sm font-bold text-slate-900 dark:text-white">
-                {t('notifications')}
+                {t("notifications")}
               </p>
-              <p className="text-xs text-slate-500">
-                {t('likesActivity')}
-              </p>
+              <p className="text-xs text-slate-500">{t("likesActivity")}</p>
             </div>
             <button
               type="button"
@@ -71,7 +81,7 @@ export function NotificationsBell() {
               disabled={readAllMutation.isPending || unreadCount === 0}
               className="flex items-center gap-1 text-xs font-semibold text-brand-700 disabled:opacity-40 dark:text-brand-300"
             >
-              <CheckCheck size={14} /> {t('readAll')}
+              <CheckCheck size={14} /> {t("readAll")}
             </button>
           </div>
           <div className="max-h-96 overflow-y-auto">
@@ -88,7 +98,9 @@ export function NotificationsBell() {
                     if (!item.read) readMutation.mutate(item.id);
                     if (item.type.startsWith("OFFER_") && item.entityId) {
                       setOpen(false);
-                      navigate(`/offers?offerId=${encodeURIComponent(item.entityId)}`);
+                      navigate(
+                        `/offers?offerId=${encodeURIComponent(item.entityId)}`,
+                      );
                     }
                   }}
                   className={`flex w-full gap-3 border-b border-slate-100 px-4 py-3 text-left transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60 ${item.read ? "opacity-60" : "bg-brand-50/40 dark:bg-brand-950/20"}`}
@@ -114,7 +126,7 @@ export function NotificationsBell() {
               ))
             ) : (
               <div className="p-8 text-center text-sm text-slate-500">
-                {t('noNewNotifications')}
+                {t("noNewNotifications")}
               </div>
             )}
           </div>
