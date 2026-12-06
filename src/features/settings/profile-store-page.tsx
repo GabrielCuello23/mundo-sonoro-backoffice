@@ -86,6 +86,26 @@ function replaceOtherSocialLinks(
   return { ...common, ...others };
 }
 
+function comparableProfileDraft(draft: ProfileDraft, isBuyer: boolean) {
+  const fields = isBuyer
+    ? {
+        displayName: draft.displayName,
+        musicPreferences: draft.musicPreferences,
+        surpriseMe: draft.surpriseMe,
+      }
+    : draft;
+
+  return JSON.stringify({
+    ...fields,
+    ...( "socialLinks" in fields
+      ? { socialLinks: Object.fromEntries(Object.entries(fields.socialLinks ?? {}).sort(([a], [b]) => a.localeCompare(b))) }
+      : {}),
+    ...( "musicPreferences" in fields
+      ? { musicPreferences: [...fields.musicPreferences].sort() }
+      : {}),
+  });
+}
+
 export function ProfileStorePage() {
   const queryClient = useQueryClient();
   const { t } = useLanguage();
@@ -222,6 +242,23 @@ export function ProfileStorePage() {
   const publicUrl = `${import.meta.env.VITE_PUBLIC_APP_URL || "http://localhost:3000"}/${publicHandle}`;
   const update = (patch: Partial<ProfileDraft>) =>
     setDraft((current) => ({ ...current, ...patch }));
+  const hasProfileChanges = profile
+    ? comparableProfileDraft(draft, isBuyer) !==
+      comparableProfileDraft(
+        {
+          displayName: profile.displayName,
+          username: profile.username ?? "",
+          storeName: profile.storeName ?? "",
+          bio: profile.bio ?? "",
+          socialLinks: profile.socialLinks ?? {},
+          publicContactEmail: profile.publicContactEmail ?? "",
+          paypalEmail: profile.paypalEmail ?? "",
+          musicPreferences: profile.musicPreferences ?? [],
+          surpriseMe: profile.surpriseMe ?? false,
+        },
+        isBuyer,
+      )
+    : false;
 
   if (isLoading)
     return (
@@ -538,6 +575,7 @@ export function ProfileStorePage() {
                 }
                 disabled={
                   saveMutation.isPending ||
+                  !hasProfileChanges ||
                   !draft.displayName.trim() ||
                   (!isBuyer && !draft.username?.trim())
                 }
