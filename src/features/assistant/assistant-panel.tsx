@@ -54,6 +54,14 @@ export function AssistantPanel() {
       });
       setConversationId(response.conversationId);
       setMessages((current) => [...current, response.message]);
+      if (
+        response.message.action?.type === "navigate" &&
+        response.message.metadata?.autoNavigate === true &&
+        response.message.action.path
+      ) {
+        navigate(response.message.action.path);
+        setOpen(false);
+      }
       if (response.message.action?.type === "navigate") {
         apiClient
           .get("/auth/me")
@@ -126,6 +134,7 @@ export function AssistantPanel() {
                 >
                   {message.content}
                   {message.action?.type === "navigate" &&
+                    message.metadata?.autoNavigate !== true &&
                     message.action.path && (
                       <button
                         type="button"
