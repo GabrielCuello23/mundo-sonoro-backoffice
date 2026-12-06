@@ -36,18 +36,18 @@ export function OrdersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Órdenes
+          {t("ordersTitle")}
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Consultá compras, licencias, descuentos y estados de entrega.
+          {t("ordersDescription")}
         </p>
       </div>
       <Card>
         <CardHeader>
           <div>
-            <CardTitle>Últimas órdenes</CardTitle>
+            <CardTitle>{t("latestOrders")}</CardTitle>
             <p className="mt-1 text-xs text-slate-500">
-              Se muestran hasta 100 órdenes recientes.
+              {t("latestOrdersHint")}
             </p>
           </div>
           <ClipboardList className="text-brand-600" size={21} />
@@ -55,22 +55,22 @@ export function OrdersPage() {
         <CardContent>
           {isLoading ? (
             <p className="py-10 text-center text-sm text-slate-500">
-              Cargando órdenes…
+              {t("loadingOrders")}
             </p>
           ) : isError ? (
             <div className="flex flex-col items-center gap-4 py-12 text-center">
               <XCircle className="text-red-500" size={30} />
               <p className="text-sm text-red-600">
-                No se pudieron cargar las órdenes.
+                {t("ordersLoadError")}
               </p>
               <Button variant="outline" onClick={() => void refetch()}>
                 <RefreshCw size={16} />
-                Reintentar
+                {t("retry")}
               </Button>
             </div>
           ) : data.length === 0 ? (
             <p className="py-12 text-center text-sm text-slate-500">
-              Todavía no hay órdenes.
+              {t("noOrders")}
             </p>
           ) : (
             <>
@@ -116,7 +116,7 @@ export function OrdersPage() {
                     </div>
                     {order.discountCents > 0 && (
                       <p className="mt-3 text-xs text-emerald-600">
-                        Descuento aplicado:{" "}
+                        {t("discountApplied")}{" "}
                         {formatCurrency(order.discountCents / 100)}
                       </p>
                     )}
@@ -143,6 +143,7 @@ export function OrdersPage() {
 }
 
 function ProducerContractButton({ orderId }: { orderId: string }) {
+  const { t } = useLanguage();
   const [contracts, setContracts] = useState<Array<{
     title: string;
     licenseName: string;
@@ -167,7 +168,7 @@ function ProducerContractButton({ orderId }: { orderId: string }) {
         disabled={loading}
       >
         <FileText size={14} />
-        {loading ? "Cargando…" : "Ver contratos"}
+        {loading ? t("loading") : t("viewContracts")}
       </Button>
       {contracts && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -175,10 +176,10 @@ function ProducerContractButton({ orderId }: { orderId: string }) {
             <div className="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-800">
               <div>
                 <h2 className="font-semibold text-slate-900 dark:text-white">
-                  Contratos de la orden
+                  {t("orderContracts")}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  Solo se muestran los beats de tu catálogo.
+                  {t("catalogBeatsOnly")}
                 </p>
               </div>
               <button
@@ -213,7 +214,7 @@ function ProducerContractButton({ orderId }: { orderId: string }) {
                               : "bg-amber-100 text-amber-700"
                           }
                         >
-                          {item.contract.acceptedAt ? "Aceptado" : "Pendiente"}
+                          {item.contract.acceptedAt ? t("contractAccepted") : t("contractPending")}
                         </Badge>
                       </div>
                       <pre className="mt-4 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600 dark:bg-slate-900 dark:text-slate-300">

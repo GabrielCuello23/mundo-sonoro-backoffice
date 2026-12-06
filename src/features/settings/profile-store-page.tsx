@@ -257,19 +257,18 @@ export function ProfileStorePage() {
             ? t("profileBuyerDescription")
             : t(
                 "profileDescription",
-                "Personalizá la identidad que van a ver los artistas en tu perfil público.",
-              )}
+               )}
         </p>
       </div>
       <Card>
-        <CardHeader><div><CardTitle>Preferencias musicales</CardTitle><p className="mt-1 text-xs text-slate-500">Estas preferencias alimentan tus recomendaciones y playlists.</p></div><Sparkles className="text-brand-600" size={21} /></CardHeader>
+        <CardHeader><div><CardTitle>{t("musicPreferencesTitle")}</CardTitle><p className="mt-1 text-xs text-slate-500">{t("musicPreferencesHint")}</p></div><Sparkles className="text-brand-600" size={21} /></CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
             {musicPreferenceOptions.map((option) => {
               const selected = draft.musicPreferences.includes(option);
               return <button key={option} type="button" onClick={() => update({ surpriseMe: false, musicPreferences: selected ? draft.musicPreferences.filter((item) => item !== option) : [...draft.musicPreferences, option] })} className={`rounded-full border px-3 py-2 text-xs font-semibold transition ${selected ? "border-brand-500 bg-brand-100 text-brand-800 dark:bg-brand-500/20 dark:text-brand-200" : "border-slate-200 text-slate-500 hover:border-brand-400 dark:border-slate-700"}`}>{option}</button>;
             })}
-            <button type="button" onClick={() => update({ surpriseMe: true, musicPreferences: [] })} className={`rounded-full border px-3 py-2 text-xs font-bold ${draft.surpriseMe ? "border-orange-500 bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-200" : "border-orange-300 text-orange-600"}`}>✦ Sorprendeme</button>
+            <button type="button" onClick={() => update({ surpriseMe: true, musicPreferences: [] })} className={`rounded-full border px-3 py-2 text-xs font-bold ${draft.surpriseMe ? "border-orange-500 bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-200" : "border-orange-300 text-orange-600"}`}>✦ {t("surpriseMe")}</button>
           </div>
         </CardContent>
       </Card>
@@ -355,7 +354,7 @@ export function ProfileStorePage() {
                             .replace(/[^a-z0-9-]/g, ""),
                         })
                       }
-                      placeholder="mi-tienda"
+                      placeholder={t("storeSlugExample")}
                     />
                   </div>
                   <p className="mt-1 text-xs text-slate-400">
@@ -422,7 +421,7 @@ export function ProfileStorePage() {
                     onChange={(event) =>
                       update({ publicContactEmail: event.target.value })
                     }
-                    placeholder="contacto@tudominio.com"
+                    placeholder={t("contactEmailExample")}
                   />
                   <p className="mt-1 text-xs text-slate-400">
                     {t("publicContactHint")} {profile.email}
@@ -764,7 +763,7 @@ export function ProfileStorePage() {
             <CardContent className="space-y-4 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-slate-500">Email</p>
+                  <p className="text-slate-500">{t("email")}</p>
                   <p className="font-medium text-slate-800 dark:text-white">
                     {profile.email}
                   </p>

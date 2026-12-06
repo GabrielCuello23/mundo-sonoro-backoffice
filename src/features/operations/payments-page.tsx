@@ -27,18 +27,18 @@ export function PaymentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Pagos
+          {t("paymentsTitle")}
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Supervisá cobros, comisiones y estados del proveedor de pagos.
+          {t("paymentsDescription")}
         </p>
       </div>
       <Card>
         <CardHeader>
           <div>
-            <CardTitle>Actividad de pagos</CardTitle>
+            <CardTitle>{t("paymentActivity")}</CardTitle>
             <p className="mt-1 text-xs text-slate-500">
-              Últimos pagos sincronizados con Mercado Pago.
+              {t("latestPaymentsHint")}
             </p>
           </div>
           <CreditCard className="text-brand-600" size={21} />
@@ -46,22 +46,22 @@ export function PaymentsPage() {
         <CardContent>
           {isLoading ? (
             <p className="py-10 text-center text-sm text-slate-500">
-              Cargando pagos…
+              {t("loadingPayments")}
             </p>
           ) : isError ? (
             <div className="flex flex-col items-center gap-4 py-12 text-center">
               <XCircle className="text-red-500" size={30} />
               <p className="text-sm text-red-600">
-                No se pudieron cargar los pagos.
+                {t("paymentsLoadError")}
               </p>
               <Button variant="outline" onClick={() => void refetch()}>
                 <RefreshCw size={16} />
-                Reintentar
+                {t("retry")}
               </Button>
             </div>
           ) : data.length === 0 ? (
             <p className="py-12 text-center text-sm text-slate-500">
-              Todavía no hay pagos.
+              {t("noPayments")}
             </p>
           ) : (
             <>
@@ -76,7 +76,7 @@ export function PaymentsPage() {
                         {payment.order.buyerEmail}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
-                        Orden #{payment.orderId.slice(0, 8).toUpperCase()} ·{" "}
+                        {t("orderLabel")} #{payment.orderId.slice(0, 8).toUpperCase()} ·{" "}
                         {payment.provider} ·{" "}
                         {new Date(payment.updatedAt).toLocaleString("es-AR")}
                       </p>
@@ -95,7 +95,7 @@ export function PaymentsPage() {
                         {formatCurrency(payment.amountCents / 100)}
                       </span>
                       <span className="text-xs text-slate-500">
-                        Fee {formatCurrency(payment.marketplaceFeeCents / 100)}
+                        {t("fee")} {formatCurrency(payment.marketplaceFeeCents / 100)}
                       </span>
                     </div>
                   </div>

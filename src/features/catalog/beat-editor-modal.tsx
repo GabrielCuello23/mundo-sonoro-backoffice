@@ -500,7 +500,7 @@ export function BeatEditorModal({
                     id="editor-beat-title"
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
-                    placeholder="Ej. Midnight Drive"
+                    placeholder={t("beatTitleExample")}
                   />
                 </div>
                 <div>
@@ -509,7 +509,7 @@ export function BeatEditorModal({
                     id="editor-beat-genre"
                     value={genre}
                     onChange={(event) => setGenre(event.target.value)}
-                    placeholder="Trap"
+                    placeholder={t("genreExample")}
                   />
                 </div>
               </div>
@@ -686,7 +686,7 @@ export function BeatEditorModal({
                     id="editor-beat-mood"
                     value={mood}
                     onChange={(event) => setMood(event.target.value)}
-                    placeholder="Dark"
+                    placeholder={t("moodExample")}
                   />
                 </div>
                 <div>
@@ -997,7 +997,7 @@ function LicenseEditor({
           />
         </div>
         <div>
-          <Label>Streams</Label>
+          <Label>{t("streams")}</Label>
           <Input
             value={license.maxStreams}
             onChange={(event) => onChange({ maxStreams: event.target.value })}

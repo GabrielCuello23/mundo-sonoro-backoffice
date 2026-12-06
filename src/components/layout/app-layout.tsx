@@ -191,7 +191,7 @@ export function AppLayout() {
                     )}
                   >
                     <UserRound size={16} />
-                    {user.role === "buyer" ? "Perfil" : t("profile")}
+                    {t("profile")}
                   </Link>
                   {user.role === "producer" &&
                     canAccess(user.role, "landing") && (
@@ -205,7 +205,7 @@ export function AppLayout() {
                         )}
                       >
                         <Globe2 size={16} />
-                        Mi landing
+                        {t("myLanding")}
                       </Link>
                     )}
                   {canAccess(user.role, "licenses") && (

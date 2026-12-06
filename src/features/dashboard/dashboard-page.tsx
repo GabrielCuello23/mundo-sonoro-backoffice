@@ -230,21 +230,21 @@ function AdminDashboardPage() {
       <Card>
         <CardHeader>
           <div>
-            <CardTitle className="flex items-center gap-2"><Trophy className="text-amber-500" size={20} /> Top 30 de Recompensas</CardTitle>
-            <p className="mt-1 text-xs text-slate-500">Productores ordenados por puntos acumulados de referidos y ruleta diaria.</p>
+            <CardTitle className="flex items-center gap-2"><Trophy className="text-amber-500" size={20} /> {t("rewardTopTitle")}</CardTitle>
+            <p className="mt-1 text-xs text-slate-500">{t("rewardTopDescription")}</p>
           </div>
         </CardHeader>
         <Table>
           <THead>
             <TR>
               <TH>#</TH>
-              <TH>Productor</TH>
-              <TH>Código</TH>
-              <TH>Puntos</TH>
+              <TH>{t("producer")}</TH>
+              <TH>{t("code")}</TH>
+              <TH>{t("points")}</TH>
             </TR>
           </THead>
           <TBody>
-            {data.rewardsTop.length === 0 ? <TR><TD colSpan={4} className="py-10 text-center">Todavía no hay productores con puntos.</TD></TR> : data.rewardsTop.map((producer) => <TR key={producer.id}><TD className="font-bold text-slate-500">{producer.rank}</TD><TD><div className="font-medium text-slate-900 dark:text-white">{capitalizeFirstLetter(producer.displayName)}</div><div className="text-xs text-slate-500">{producer.username ? `@${producer.username}` : 'Sin usuario público'}</div></TD><TD><Badge className="bg-brand-50 font-mono text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{producer.referralCode ?? '—'}</Badge></TD><TD className="font-bold text-slate-900 dark:text-white">{formatNumber(producer.points)}</TD></TR>)}
+            {data.rewardsTop.length === 0 ? <TR><TD colSpan={4} className="py-10 text-center">{t("noRewardProducers")}</TD></TR> : data.rewardsTop.map((producer) => <TR key={producer.id}><TD className="font-bold text-slate-500">{producer.rank}</TD><TD><div className="font-medium text-slate-900 dark:text-white">{capitalizeFirstLetter(producer.displayName)}</div><div className="text-xs text-slate-500">{producer.username ? `@${producer.username}` : t("noPublicUsername")}</div></TD><TD><Badge className="bg-brand-50 font-mono text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{producer.referralCode ?? '—'}</Badge></TD><TD className="font-bold text-slate-900 dark:text-white">{formatNumber(producer.points)}</TD></TR>)}
           </TBody>
         </Table>
       </Card>

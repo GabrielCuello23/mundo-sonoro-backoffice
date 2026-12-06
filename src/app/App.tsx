@@ -77,6 +77,11 @@ function defaultRoute(role: string) {
   return "/settings/profile";
 }
 
+function NotFoundPage() {
+  const { t } = useLanguage();
+  return <PlaceholderPage title={t("notFoundTitle")} description={t("notFoundDescription")} />;
+}
+
 function AccessRoute({
   resource,
   children,
@@ -255,12 +260,7 @@ export function App() {
             />
             <Route
               path="*"
-              element={
-                <PlaceholderPage
-                  title="Página no encontrada"
-                  description="La ruta que buscás no existe."
-                />
-              }
+              element={<NotFoundPage />}
             />
           </Route>
         </Route>

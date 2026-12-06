@@ -166,11 +166,11 @@ export function ProducerDashboardPage() {
         </Card>
         <Card>
           <CardContent className="pt-5">
-            <p className="text-sm text-slate-500">Conversión a venta</p>
+            <p className="text-sm text-slate-500">{t("dashboardSalesConversion")}</p>
             <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
               {data.stats.conversionRate.toLocaleString(language === "es" ? "es-AR" : language)}%
             </p>
-            <p className="mt-3 text-xs text-slate-400">Ventas sobre reproducciones registradas</p>
+            <p className="mt-3 text-xs text-slate-400">{t("salesOverPlays")}</p>
           </CardContent>
         </Card>
       </div>
@@ -238,7 +238,7 @@ export function ProducerDashboardPage() {
             <div>
               <CardTitle>{t("mostLikedBeats")}</CardTitle>
               <p className="mt-1 text-xs text-slate-500">
-                Qué está conectando con tu audiencia.
+                {t("audienceConnection")}
               </p>
             </div>
             <Heart className="text-pink-600" size={20} />
@@ -254,7 +254,7 @@ export function ProducerDashboardPage() {
               {data.topLikedBeats.length === 0 ? (
                 <TR>
                   <TD colSpan={2} className="py-10 text-center">
-                    Todavía no tenés likes.
+                    {t("noLikesYet")}
                   </TD>
                 </TR>
               ) : (

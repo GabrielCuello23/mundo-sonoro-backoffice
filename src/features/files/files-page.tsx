@@ -81,11 +81,11 @@ export function FilesPage() {
                 onChange={(event) => setKind(event.target.value as typeof kind)}
                 className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900"
               >
-                <option value="STEMS">Stems / ZIP</option>
+                <option value="STEMS">{t("stemsZipOption")}</option>
                 <option value="MIDI">MIDI</option>
                 <option value="DOCUMENT">PDF</option>
-                <option value="AUDIO">Audio master</option>
-                <option value="IMAGE">Cover</option>
+                <option value="AUDIO">{t("audioMasterOption")}</option>
+                <option value="IMAGE">{t("coverOption")}</option>
               </select>
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
                 <Upload size={16} />

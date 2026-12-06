@@ -201,7 +201,7 @@ export function BeatDetailPage() {
                     className="text-pink-600"
                     fill="currentColor"
                   />{" "}
-                  {beat.likeCount} likes
+                  {beat.likeCount.toLocaleString(language)} {t("likes")}
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <FileAudio size={16} /> {beat.audio.originalName} ·{" "}
@@ -222,8 +222,7 @@ export function BeatDetailPage() {
             >
               {t(
                 "audioUnsupported",
-                "Your browser does not support audio playback.",
-              )}
+               )}
             </audio>
           </div>
         </Card>
@@ -284,26 +283,26 @@ export function BeatDetailPage() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <InfoCell label={t("genre", "Genre")} value={beat.genre || "—"} />
+              <InfoCell label={t("genre",)} value={beat.genre || "—"} />
               <InfoCell label="Mood" value={beat.mood || "—"} />
               <InfoCell label="BPM" value={beat.bpm ? String(beat.bpm) : "—"} />
               <InfoCell
-                label={t("key", "Key")}
+                label={t("key",)}
                 value={beat.musicalKey || "—"}
               />
               <InfoCell
-                label={t("format", "Format")}
+                label={t("format",)}
                 value={beat.audio.extension.toUpperCase()}
               />
               <InfoCell
-                label={t("size", "Size")}
+                label={t("size",)}
                 value={formatBytes(beat.audio.sizeBytes)}
               />
             </div>
             {beat.tags.length > 0 && (
               <div className="mt-6">
                 <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  <Tag size={14} /> {t("tags", "Tags")}
+                  <Tag size={14} /> {t("tags",)}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {beat.tags.map((tag) => (
@@ -344,7 +343,7 @@ export function BeatDetailPage() {
             ))}
             <div className="mt-4 rounded-xl border border-dashed border-brand-300 bg-brand-50/30 p-4 dark:border-brand-700 dark:bg-brand-500/5">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                Agregar archivo de entrega
+                {t("addDeliveryFile")}
               </p>
               <div className="mt-3 grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)_auto]">
                 <select
@@ -356,17 +355,17 @@ export function BeatDetailPage() {
                   }}
                   className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900"
                 >
-                  <option value="STEMS">Stems</option>
-                  <option value="MIDI">MIDI</option>
-                  <option value="LICENSE">Licencia PDF</option>
-                  <option value="OTHER">Otro</option>
+                  <option value="STEMS">{t("stemsOption")}</option>
+                  <option value="MIDI">{t("midiOption")}</option>
+                  <option value="LICENSE">{t("licensePdfOption")}</option>
+                  <option value="OTHER">{t("otherOption")}</option>
                 </select>
                 <select
                   value={assetId}
                   onChange={(event) => setAssetId(event.target.value)}
                   className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900"
                 >
-                  <option value="">Elegí un archivo</option>
+                  <option value="">{t("chooseFile")}</option>
                   {(assetsQuery.data ?? [])
                     .filter(
                       (asset) =>

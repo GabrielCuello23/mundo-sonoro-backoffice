@@ -40,12 +40,12 @@ import { useLanguage } from "@/providers/language-provider";
 import { useAuthStore } from "@/stores/auth-store";
 
 const money = (cents: number) =>
-  new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" }).format(
+  new Intl.NumberFormat(document.documentElement.lang === "es" ? "es-AR" : document.documentElement.lang, { style: "currency", currency: "ARS" }).format(
     cents / 100,
   );
 
 export function OffersPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const role = useAuthStore((state) => state.user?.role);
   const canManagePromotions = role === "producer" || role === "superadmin";
   const queryClient = useQueryClient();
@@ -144,7 +144,7 @@ export function OffersPage() {
                         {bundle.name}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {bundle.items.length} beats · {bundle.licenseType} ·{" "}
+                        {bundle.items.length.toLocaleString(language)} {t("beatsUnit")} · {bundle.licenseType} ·{" "}
                         {money(bundle.priceCents)}
                       </p>
                     </div>
@@ -229,7 +229,7 @@ export function OffersPage() {
                         {coupon.discountType === "PERCENTAGE"
                           ? `${coupon.discountValue}%`
                           : money(coupon.discountValue)}{" "}
-                        off
+                        {t("discountSuffix")}
                       </p>
                       <p className="text-xs text-slate-500">
                         {coupon.usedCount}
@@ -340,18 +340,12 @@ export function OffersPage() {
   );
 }
 
-function formatOfferStatus(status: NegotiationOffer["status"]) {
-  return {
-    PENDING: "Pendiente",
-    COUNTERED: "Contraoferta",
-    ACCEPTED: "Aceptada",
-    REJECTED: "Rechazada",
-    EXPIRED: "Vencida",
-    CANCELLED: "Cancelada",
-  }[status];
+function formatOfferStatus(status: NegotiationOffer["status"], t: (key: string) => string) {
+  return t(`offerStatus${status[0] + status.slice(1).toLowerCase()}`);
 }
 
 function NegotiationsPanel() {
+  const { t, language } = useLanguage();
   const role = useAuthStore((state) => state.user?.role);
   const isParticipant = role === "buyer" || role === "producer";
   const queryClient = useQueryClient();
@@ -413,9 +407,9 @@ function NegotiationsPanel() {
     <Card>
       <CardHeader>
         <div>
-          <CardTitle>Negociaciones</CardTitle>
+          <CardTitle>{t("negotiationsTitle")}</CardTitle>
           <p className="mt-1 text-xs text-slate-500">
-            Ofertas, contraofertas y conversaciones vinculadas a cada beat.
+            {t("negotiationsDescription")}
           </p>
         </div>
         <MessageCircle className="text-brand-600" size={21} />
@@ -425,7 +419,7 @@ function NegotiationsPanel() {
           <div className="max-h-[28rem] space-y-2 overflow-y-auto pr-1">
             {query.isLoading ? (
               <p className="py-8 text-center text-sm text-slate-500">
-                Cargando ofertas…
+                {t("loadingOffers")}
               </p>
             ) : query.data?.length ? (
               query.data.map((offer) => (
@@ -442,12 +436,12 @@ function NegotiationsPanel() {
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
                         {role === "producer"
-                          ? `De ${offer.buyer.displayName}`
-                          : `Para ${offer.producer.displayName}`}
+                          ? `${t("fromBuyer")} ${offer.buyer.displayName}`
+                          : `${t("toProducer")} ${offer.producer.displayName}`}
                       </p>
                     </div>
                     <span className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      {formatOfferStatus(offer.status)}
+                      {formatOfferStatus(offer.status, t)}
                     </span>
                   </div>
                   <p className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
@@ -460,7 +454,7 @@ function NegotiationsPanel() {
               ))
             ) : (
               <p className="py-8 text-center text-sm text-slate-500">
-                Todavía no hay ofertas.
+                {t("noOffers")}
               </p>
             )}
           </div>
@@ -473,12 +467,12 @@ function NegotiationsPanel() {
                       {selected.beat.title}
                     </p>
                     <p className="text-xs text-slate-500">
-                      Licencia {selected.license.name} · Precio publicado{" "}
+                      {t("licensePrefix")} {selected.license.name} · {t("publishedPrice")}{" "}
                       {money(selected.originalPriceCents)}
                     </p>
                   </div>
                   <span className="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800 dark:bg-brand-950 dark:text-brand-200">
-                    {formatOfferStatus(selected.status)}
+                    {formatOfferStatus(selected.status, t)}
                   </span>
                 </div>
                 <div className="mt-4 max-h-52 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3 dark:bg-slate-950">
@@ -514,7 +508,7 @@ function NegotiationsPanel() {
                           </span>
                         </div>
                         <span className="text-[10px] text-slate-400">
-                          {new Date(item.createdAt).toLocaleString("es-AR")}
+                          {new Date(item.createdAt).toLocaleString(language === "es" ? "es-AR" : language)}
                         </span>
                       </div>
                       <p className="mt-1 text-slate-600 dark:text-slate-300">
@@ -522,7 +516,7 @@ function NegotiationsPanel() {
                       </p>
                       {item.proposedAmountCents !== null && (
                         <p className="mt-1 text-xs font-bold text-brand-700 dark:text-brand-300">
-                          Precio propuesto: {money(item.proposedAmountCents)}
+                          {t("proposedPrice")} {money(item.proposedAmountCents)}
                         </p>
                       )}
                     </div>
@@ -544,7 +538,7 @@ function NegotiationsPanel() {
                           }
                           disabled={respond.isPending}
                         >
-                          Aceptar
+                          {t("acceptOffer")}
                         </Button>
                       )}
                       <Button
@@ -555,13 +549,13 @@ function NegotiationsPanel() {
                         }
                         disabled={respond.isPending}
                       >
-                        Rechazar
+                        {t("rejectOffer")}
                       </Button>
                       <div className="flex min-w-[14rem] flex-1 gap-2">
                         <Input
                           type="number"
                           min="1"
-                          placeholder="Contraoferta ARS"
+                          placeholder={t("counterOfferPlaceholder")}
                           value={counter}
                           onChange={(event) => setCounter(event.target.value)}
                         />
@@ -578,13 +572,13 @@ function NegotiationsPanel() {
                           disabled={respond.isPending || !counter}
                         >
                           <Send size={14} />
-                          Contraofertar
+                          {t("counterOffer")}
                         </Button>
                       </div>
                     </div>
                     <div className="mt-3 flex gap-2">
                       <Input
-                        placeholder="Escribí un mensaje…"
+                        placeholder={t("messagePlaceholder")}
                         value={message}
                         onChange={(event) => setMessage(event.target.value)}
                       />
@@ -594,7 +588,7 @@ function NegotiationsPanel() {
                           sendMessage.mutate({ id: selected.id, message })
                         }
                         disabled={sendMessage.isPending || !message.trim()}
-                        aria-label="Enviar mensaje"
+                        aria-label={t("sendMessage")}
                       >
                         <Send size={15} />
                       </Button>
@@ -614,18 +608,18 @@ function NegotiationsPanel() {
                         )
                       }
                     >
-                      Pagar oferta aceptada
+                      {t("payAcceptedOffer")}
                     </Button>
                   )}
                 {selected.status === "ACCEPTED" && selected.order && (
                   <p className="mt-4 text-sm text-emerald-700">
-                    Esta oferta ya tiene una orden vinculada.
+                    {t("offerHasOrder")}
                   </p>
                 )}
               </>
             ) : (
               <div className="flex h-full min-h-56 items-center justify-center text-center text-sm text-slate-500">
-                Seleccioná una oferta para ver la conversación.
+                {t("selectOfferConversation")}
               </div>
             )}
           </div>
@@ -922,7 +916,7 @@ function BundleForm({
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Night pack"
+            placeholder={t("offerTitleExample")}
           />
         </Label>
         <Label>
@@ -930,7 +924,7 @@ function BundleForm({
           <Input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="4 beats for your next EP"
+            placeholder={t("offerDescriptionExample")}
           />
         </Label>
         <div className="grid grid-cols-2 gap-3">
@@ -941,10 +935,10 @@ function BundleForm({
               onChange={(e) => setLicenseType(e.target.value)}
               className="mt-2 h-10 w-full rounded-md border border-slate-300 bg-transparent px-3 text-sm dark:border-slate-700"
             >
-              <option>BASIC</option>
-              <option>PREMIUM</option>
-              <option>UNLIMITED</option>
-              <option>EXCLUSIVE</option>
+              <option value="BASIC">{t("basicLicense")}</option>
+              <option value="PREMIUM">{t("premiumLicense")}</option>
+              <option value="UNLIMITED">{t("unlimitedLicense")}</option>
+              <option value="EXCLUSIVE">{t("exclusiveLicense")}</option>
             </select>
           </Label>
           <Label>
@@ -1012,11 +1006,11 @@ function CouponForm({
     <Modal title={t("newCoupon")}>
       <div className="mt-5 space-y-4">
         <Label>
-          {t("code", "Code")}
+          {t("code",)}
           <Input
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="SUMMER20"
+            placeholder={t("couponExample")}
           />
         </Label>
         <div className="grid grid-cols-3 gap-3">
@@ -1032,7 +1026,7 @@ function CouponForm({
             </select>
           </Label>
           <Label>
-            {t("discount", "Discount")}
+            {t("discount",)}
             <Input
               type="number"
               min="1"
@@ -1041,7 +1035,7 @@ function CouponForm({
             />
           </Label>
           <Label>
-            {t("maxUses", "Max uses")}
+            {t("maxUses",)}
             <Input
               type="number"
               min="1"

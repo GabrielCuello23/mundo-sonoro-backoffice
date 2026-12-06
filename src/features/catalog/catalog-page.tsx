@@ -258,24 +258,23 @@ export function CatalogPage() {
           <div>
             <p className="font-semibold text-slate-800 dark:text-white">
               {subscriptionQuery.data.isFree
-                ? t("freePassActive", "Free access active")
+                ? t("freePassActive",)
                 : subscriptionQuery.data.isActive
                   ? t("monthlyPlanActive")
                   : subscriptionQuery.data.isTrial
                     ? `${t("freeTrial")} : ${subscriptionQuery.data.beatCount} / ${subscriptionQuery.data.beatLimit} ${t("usedBeats")}`
-                    : t("freeTrialEnded", "Your free trial ended")}
+                    : t("freeTrialEnded",)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               {subscriptionQuery.data.isFree
-                ? `${t("unlimitedUntil", "You can upload unlimited beats until")} ${new Intl.DateTimeFormat("es-AR").format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
+                ? `${t("unlimitedUntil",)} ${new Intl.DateTimeFormat("es-AR").format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
                 : subscriptionQuery.data.isActive
                   ? t("unlimitedUpload")
                   : subscriptionQuery.data.canUpload
                     ? `Te quedan ${Math.max(0, (subscriptionQuery.data.beatLimit ?? 10) - subscriptionQuery.data.beatCount)} beats de prueba.`
                     : t(
                         "activatePlanHint",
-                        "Activate the ARS 1 monthly plan to continue.",
-                      )}
+                       )}
             </p>
           </div>
           {!subscriptionQuery.data.isActive && (
@@ -617,10 +616,9 @@ function BeatUploadForm({
     <Card className="border-brand-200 dark:border-brand-900">
       <CardHeader>
         <div>
-          <CardTitle>Nuevo beat</CardTitle>
+          <CardTitle>{t("newBeatTitle")}</CardTitle>
           <p className="mt-1 text-xs text-slate-500">
-            Cargá la información que verá el comprador y definí tus opciones de
-            licencia.
+            {t("newBeatDescription")}
           </p>
         </div>
         <Button
@@ -628,7 +626,7 @@ function BeatUploadForm({
           variant="ghost"
           size="icon"
           onClick={onCancel}
-          aria-label="Cerrar"
+          aria-label={t("close")}
         >
           <X size={18} />
         </Button>
@@ -637,27 +635,27 @@ function BeatUploadForm({
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-4">
             <div>
-              <Label htmlFor="beat-title">Título *</Label>
+              <Label htmlFor="beat-title">{t("titleField")} *</Label>
               <Input
                 id="beat-title"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Ej. Midnight Drive"
+                placeholder={t("beatTitleExample")}
               />
             </div>
             <div>
-              <Label htmlFor="beat-description">Descripción</Label>
+              <Label htmlFor="beat-description">{t("descriptionField")}</Label>
               <textarea
                 id="beat-description"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={4}
-                placeholder="Contale al artista qué puede esperar de este beat…"
+                placeholder={t("beatDescriptionPlaceholder")}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               />
             </div>
             <div>
-              <Label htmlFor="beat-tags">Tags</Label>
+              <Label htmlFor="beat-tags">{t("tags")}</Label>
               <div className="relative">
                 <Tag
                   className="absolute left-3 top-2.5 text-slate-400"
@@ -668,14 +666,14 @@ function BeatUploadForm({
                   className="pl-9"
                   value={tags}
                   onChange={(event) => setTags(event.target.value)}
-                  placeholder="trap, oscuro, piano, 808 (separados por coma)"
+                  placeholder={t("tagsPlaceholder")}
                 />
               </div>
             </div>
           </div>
           <div className="space-y-4">
             <div>
-              <Label>Audio del beat *</Label>
+              <Label>{t("beatAudio")} *</Label>
               <input
                 ref={audioInputRef}
                 className="hidden"
@@ -691,16 +689,16 @@ function BeatUploadForm({
                 <FileAudio className="shrink-0 text-brand-600" size={22} />
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    {audioFile?.name ?? "Elegir MP3, WAV, FLAC o M4A"}
+                    {audioFile?.name ?? t("chooseAudio")}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {audioFile ? formatBytes(audioFile.size) : "Máximo 500 MB"}
+                    {audioFile ? formatBytes(audioFile.size) : t("max500Mb")}
                   </span>
                 </span>
               </button>
             </div>
             <div>
-              <Label>Portada (opcional)</Label>
+              <Label>{t("optionalCover")}</Label>
               <input
                 ref={coverInputRef}
                 className="hidden"
@@ -716,7 +714,7 @@ function BeatUploadForm({
                 {coverFile ? (
                   <img
                     src={URL.createObjectURL(coverFile)}
-                    alt="Vista previa de portada"
+                    alt={t("coverPreview")}
                     className="h-12 w-12 rounded-lg object-cover"
                   />
                 ) : (
@@ -724,10 +722,10 @@ function BeatUploadForm({
                 )}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    {coverFile?.name ?? "Agregar portada"}
+                    {coverFile?.name ?? t("addCover")}
                   </span>
                   <span className="text-xs text-slate-500">
-                    JPG, PNG o WEBP · máximo 10 MB
+                    {t("imageTypesMaxSize")}
                   </span>
                 </span>
               </button>
@@ -736,26 +734,26 @@ function BeatUploadForm({
         </div>
         <div>
           <p className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-            Datos de búsqueda{" "}
-            <span className="font-normal text-slate-500">(opcionales)</span>
+            {t("searchData")}{" "}
+            <span className="font-normal text-slate-500">{t("optionalParenthetical")}</span>
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <Label htmlFor="beat-genre">Género</Label>
+              <Label htmlFor="beat-genre">{t("genreField")}</Label>
               <Input
                 id="beat-genre"
                 value={genre}
                 onChange={(event) => setGenre(event.target.value)}
-                placeholder="Trap"
+                placeholder={t("genreExample")}
               />
             </div>
             <div>
-              <Label htmlFor="beat-mood">Mood</Label>
+              <Label htmlFor="beat-mood">{t("moodField")}</Label>
               <Input
                 id="beat-mood"
                 value={mood}
                 onChange={(event) => setMood(event.target.value)}
-                placeholder="Dark"
+                placeholder={t("moodExample")}
               />
             </div>
             <div>
@@ -767,16 +765,16 @@ function BeatUploadForm({
                 max="300"
                 value={bpm}
                 onChange={(event) => setBpm(event.target.value)}
-                placeholder="140"
+                placeholder={t("bpmExample")}
               />
             </div>
             <div>
-              <Label htmlFor="beat-key">Tonalidad</Label>
+              <Label htmlFor="beat-key">{t("keyField")}</Label>
               <Input
                 id="beat-key"
                 value={musicalKey}
                 onChange={(event) => setMusicalKey(event.target.value)}
-                placeholder="C#m"
+                placeholder={t("keyExample")}
               />
             </div>
           </div>
@@ -785,16 +783,14 @@ function BeatUploadForm({
           <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                Licencias y precios
+                {t("licensesAndPrices")}
               </p>
               <p className="text-xs text-slate-500">
-                Son valores sugeridos en USD y podés editarlos antes de
-                publicar.
+                {t("suggestedUsdPrices")}
               </p>
             </div>
             <p className="text-xs text-slate-400">
-              Las condiciones comerciales deben quedar reflejadas en el contrato
-              de venta.
+              {t("contractTermsHint")}
             </p>
           </div>
           <div className="grid gap-3 xl:grid-cols-2">
@@ -810,7 +806,7 @@ function BeatUploadForm({
         {isSaving && (
           <div>
             <div className="mb-1 flex justify-between text-xs text-slate-500">
-              <span>Guardando beat y archivos…</span>
+              <span>{t("savingBeatFiles")}</span>
               <span>{progress}%</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -829,7 +825,7 @@ function BeatUploadForm({
             onClick={onCancel}
             disabled={isSaving}
           >
-            Cancelar
+            {t("cancel")}
           </Button>
           <Button
             type="button"
@@ -842,7 +838,7 @@ function BeatUploadForm({
             ) : (
               <PauseCircle size={16} />
             )}
-            Guardar borrador
+            {t("saveDraft")}
           </Button>
           <Button
             type="button"
@@ -850,7 +846,7 @@ function BeatUploadForm({
             disabled={isSaving}
           >
             <Send size={16} />
-            Publicar beat
+            {t("publishBeat")}
           </Button>
         </div>
       </CardContent>
@@ -865,6 +861,7 @@ function LicenseEditor({
   license: LicenseDraft;
   onChange: (patch: Partial<LicenseDraft>) => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div
       className={`rounded-xl border p-4 ${license.enabled ? "border-brand-200 bg-brand-50/30 dark:border-brand-900 dark:bg-brand-950/20" : "border-slate-200 dark:border-slate-700"}`}
@@ -876,8 +873,8 @@ function LicenseEditor({
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
             {license.exclusive
-              ? "Venta exclusiva"
-              : "No exclusiva · podés venderla varias veces"}
+              ? t("exclusiveSale")
+              : t("nonExclusiveSale")}
           </p>
         </div>
         <label className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -887,19 +884,19 @@ function LicenseEditor({
             onChange={(event) => onChange({ enabled: event.target.checked })}
             className="h-4 w-4 accent-brand-600"
           />
-          Ofrecer
+          {t("offerLicense")}
         </label>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
-          <Label>Nombre</Label>
+          <Label>{t("name")}</Label>
           <Input
             value={license.name}
             onChange={(event) => onChange({ name: event.target.value })}
           />
         </div>
         <div>
-          <Label>Precio (USD)</Label>
+          <Label>{t("priceUsd")}</Label>
           <Input
             type="number"
             min="0"
@@ -913,7 +910,7 @@ function LicenseEditor({
           />
         </div>
         <div>
-          <Label>Entrega</Label>
+          <Label>{t("deliveryFormat")}</Label>
           <Input
             value={license.deliveryFormat}
             onChange={(event) =>
@@ -922,27 +919,27 @@ function LicenseEditor({
           />
         </div>
         <div>
-          <Label>Streams máximos</Label>
+          <Label>{t("maxStreams")}</Label>
           <Input
             value={license.maxStreams}
             onChange={(event) => onChange({ maxStreams: event.target.value })}
-            placeholder="Sin límite"
+            placeholder={t("noLimit")}
           />
         </div>
         <div>
-          <Label>Descargas máximas</Label>
+          <Label>{t("maxDownloads")}</Label>
           <Input
             value={license.maxDownloads}
             onChange={(event) => onChange({ maxDownloads: event.target.value })}
-            placeholder="Sin límite"
+            placeholder={t("noLimit")}
           />
         </div>
         <div>
-          <Label>Videos monetizados</Label>
+          <Label>{t("monetizedVideos")}</Label>
           <Input
             value={license.maxVideos}
             onChange={(event) => onChange({ maxVideos: event.target.value })}
-            placeholder="Sin límite"
+            placeholder={t("noLimit")}
           />
         </div>
       </div>
@@ -961,7 +958,7 @@ function BeatRow({
   onEdit: () => void;
   publishing: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const isScheduled =
     beat.status === "PUBLISHED" &&
     beat.scheduledAt !== null &&
@@ -1023,7 +1020,7 @@ function BeatRow({
           <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1.5">
               <Heart size={14} className="text-pink-600" fill="currentColor" />
-              {beat.likeCount} likes
+              {beat.likeCount.toLocaleString(language)} {t("likes")}
             </span>
             {beat.freeDownloadEnabled && (
               <Badge className="bg-brand-50 text-brand-700">
@@ -1056,13 +1053,12 @@ function BeatRow({
         >
           {t(
             "audioUnsupported",
-            "Your browser does not support audio playback.",
-          )}
+           )}
         </audio>
         <div className="flex items-center justify-between gap-3 sm:justify-end">
           <span className="text-xs text-slate-500">
             {beat.licenses.filter((license) => license.enabled).length}{" "}
-            {t("licenses", "Licenses")}
+            {t("licenses",)}
           </span>
           <Link
             to={`/catalog/${beat.id}`}
@@ -1072,7 +1068,7 @@ function BeatRow({
           </Link>
           <Button type="button" variant="outline" size="sm" onClick={onEdit}>
             <Edit3 size={15} />
-            {t("edit", "Edit beat")}
+            {t("edit",)}
           </Button>
           {beat.status === "DRAFT" && (
             <Button
@@ -1086,7 +1082,7 @@ function BeatRow({
               ) : (
                 <Send size={15} />
               )}
-              {t("publish", "Publish")}
+              {t("publish",)}
             </Button>
           )}
         </div>
@@ -1144,8 +1140,7 @@ function AudioAssetRow({
           >
             {t(
               "audioUnsupported",
-              "Your browser does not support audio playback.",
-            )}
+             )}
           </audio>
         )}
         {!linkedBeat && (
@@ -1163,7 +1158,7 @@ function AudioAssetRow({
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={`${t("deleteAction", "Delete")} ${asset.originalName}`}
+          aria-label={`${t("deleteAction",)} ${asset.originalName}`}
           onClick={onDelete}
           disabled={deleting || Boolean(linkedBeat)}
         >
