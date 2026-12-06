@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck, Heart, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ function formatNotificationDate(value: string, language: string) {
 export function NotificationsBell() {
   const { t, language } = useLanguage();
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const notificationsQuery = useQuery({
     queryKey: ["notifications"],
@@ -84,6 +86,10 @@ export function NotificationsBell() {
                   type="button"
                   onClick={() => {
                     if (!item.read) readMutation.mutate(item.id);
+                    if (item.type.startsWith("OFFER_") && item.entityId) {
+                      setOpen(false);
+                      navigate(`/offers?offerId=${encodeURIComponent(item.entityId)}`);
+                    }
                   }}
                   className={`flex w-full gap-3 border-b border-slate-100 px-4 py-3 text-left transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60 ${item.read ? "opacity-60" : "bg-brand-50/40 dark:bg-brand-950/20"}`}
                 >

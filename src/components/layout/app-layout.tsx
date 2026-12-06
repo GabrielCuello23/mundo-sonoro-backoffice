@@ -279,7 +279,9 @@ export function AppLayout() {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            {user?.role === "producer" && <NotificationsBell />}
+            {(user?.role === "producer" || user?.role === "buyer") && (
+              <NotificationsBell />
+            )}
             <LanguageSwitcher />
             <Button
               variant="ghost"

@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BadgePercent,
@@ -354,6 +355,7 @@ function NegotiationsPanel() {
   const role = useAuthStore((state) => state.user?.role);
   const isParticipant = role === "buyer" || role === "producer";
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [counter, setCounter] = useState("");
   const [message, setMessage] = useState("");
@@ -362,6 +364,12 @@ function NegotiationsPanel() {
     queryFn: getNegotiations,
     enabled: isParticipant,
   });
+  const requestedOfferId = searchParams.get("offerId");
+  useEffect(() => {
+    if (requestedOfferId && query.data?.some((offer) => offer.id === requestedOfferId)) {
+      setSelectedId(requestedOfferId);
+    }
+  }, [requestedOfferId, query.data]);
   const respond = useMutation({
     mutationFn: ({
       id,
