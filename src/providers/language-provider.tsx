@@ -1487,6 +1487,9 @@ Object.assign(featureTranslations.es, {
   playlistNowPublic: 'La playlist ahora es pública.',
   playlistNowPrivate: 'La playlist ahora es privada.',
   createPlaylistFirst: 'Creá una playlist para agregar beats.',
+  removePlaylistBeatTitle: '¿Quitar este beat?',
+  removePlaylistBeatDescription: 'La canción se quitará de esta playlist, pero seguirá en el catálogo.',
+  removePlaylistBeatConfirm: 'Quitar beat',
 });
 Object.assign(featureTranslations.en, {
   addBeatToPlaylist: 'Add',
@@ -1500,6 +1503,9 @@ Object.assign(featureTranslations.en, {
   playlistNowPublic: 'The playlist is now public.',
   playlistNowPrivate: 'The playlist is now private.',
   createPlaylistFirst: 'Create a playlist to add beats.',
+  removePlaylistBeatTitle: 'Remove this beat?',
+  removePlaylistBeatDescription: 'This song will be removed from the playlist but remain in the catalog.',
+  removePlaylistBeatConfirm: 'Remove beat',
 });
 Object.assign(featureTranslations.pt, {
   addBeatToPlaylist: 'Adicionar',
@@ -1513,6 +1519,9 @@ Object.assign(featureTranslations.pt, {
   playlistNowPublic: 'A playlist agora é pública.',
   playlistNowPrivate: 'A playlist agora é privada.',
   createPlaylistFirst: 'Crie uma playlist para adicionar beats.',
+  removePlaylistBeatTitle: 'Remover este beat?',
+  removePlaylistBeatDescription: 'A música será removida desta playlist, mas continuará no catálogo.',
+  removePlaylistBeatConfirm: 'Remover beat',
 });
 Object.assign(featureTranslations.it, {
   addBeatToPlaylist: 'Aggiungi',
@@ -1526,6 +1535,9 @@ Object.assign(featureTranslations.it, {
   playlistNowPublic: 'La playlist è ora pubblica.',
   playlistNowPrivate: 'La playlist è ora privata.',
   createPlaylistFirst: 'Crea una playlist per aggiungere beat.',
+  removePlaylistBeatTitle: 'Rimuovere questo beat?',
+  removePlaylistBeatDescription: 'Il brano verrà rimosso da questa playlist, ma resterà nel catalogo.',
+  removePlaylistBeatConfirm: 'Rimuovi beat',
 });
 Object.assign(featureTranslations.de, {
   addBeatToPlaylist: 'Hinzufügen',
@@ -1539,6 +1551,9 @@ Object.assign(featureTranslations.de, {
   playlistNowPublic: 'Die Playlist ist jetzt öffentlich.',
   playlistNowPrivate: 'Die Playlist ist jetzt privat.',
   createPlaylistFirst: 'Erstelle eine Playlist, um Beats hinzuzufügen.',
+  removePlaylistBeatTitle: 'Diesen Beat entfernen?',
+  removePlaylistBeatDescription: 'Der Song wird aus dieser Playlist entfernt, bleibt aber im Katalog.',
+  removePlaylistBeatConfirm: 'Beat entfernen',
 });
 Object.assign(featureTranslations.fr, {
   addBeatToPlaylist: 'Ajouter',
@@ -1552,6 +1567,9 @@ Object.assign(featureTranslations.fr, {
   playlistNowPublic: 'La playlist est maintenant publique.',
   playlistNowPrivate: 'La playlist est maintenant privée.',
   createPlaylistFirst: 'Créez une playlist pour ajouter des beats.',
+  removePlaylistBeatTitle: 'Retirer ce beat ?',
+  removePlaylistBeatDescription: 'Ce morceau sera retiré de cette playlist, mais restera dans le catalogue.',
+  removePlaylistBeatConfirm: 'Retirer le beat',
 });
 Object.assign(featureTranslations.es, {
   scheduled: "Programado",

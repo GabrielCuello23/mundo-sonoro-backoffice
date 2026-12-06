@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type DragEventHandler } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Compass, GripVertical, ListMusic, Minus, Pause, Pencil, Play, Plus, Save, Sparkles, WandSparkles, X } from 'lucide-react';
+import { Compass, GripVertical, ListMusic, Pause, Pencil, Play, Plus, Save, Sparkles, Trash2, WandSparkles, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,7 @@ function BeatRow({ beat, active, onPlay, onAdd, actionLabel, actionDisabled = fa
       {active ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
     </button>
     <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{beat.title}</p><p className="mt-1 truncate text-xs text-slate-500">{capitalizeFirstLetter(beat.producer?.displayName ?? 'Mundo Sonoro')} · {beat.genre ?? 'Beat'}{beat.bpm ? ` · ${beat.bpm} BPM` : ''}</p></div>
-    {onAdd && <Button type="button" variant="outline" size="sm" disabled={actionDisabled} onClick={onAdd}>{isInPlaylist ? <Minus size={15} /> : <Plus size={15} />}{actionLabel}</Button>}
+    {onAdd && <Button type="button" variant="outline" size="icon" disabled={actionDisabled} onClick={onAdd} aria-label={actionLabel} title={actionLabel}>{isInPlaylist ? <Trash2 size={15} /> : <Plus size={15} />}</Button>}
   </div>;
 }
 
@@ -37,6 +37,7 @@ export function PlaylistsPage() {
   const [editingPlaylistName, setEditingPlaylistName] = useState('');
   const [editingPlaylistDescription, setEditingPlaylistDescription] = useState('');
   const [draggedPlaylistItemId, setDraggedPlaylistItemId] = useState<string | null>(null);
+  const [pendingRemoval, setPendingRemoval] = useState<{ playlistId: string; beatId: string; beatTitle: string } | null>(null);
   const playlistsQuery = useQuery({ queryKey: ['playlists'], queryFn: getPlaylists });
   const recommendationsQuery = useQuery({ queryKey: ['playlist-recommendations', genre, sort, surprise], queryFn: () => getRecommendations({ genre, sort, surprise }) });
   const playlists = useMemo(() => playlistsQuery.data ?? [], [playlistsQuery.data]);
@@ -60,9 +61,17 @@ export function PlaylistsPage() {
   });
   const removeMutation = useMutation({
     mutationFn: ({ playlistId, beatId }: { playlistId: string; beatId: string }) => removeBeatFromPlaylist(playlistId, beatId),
-    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => (item.id === playlist.id ? playlist : item))); toast.success(t('playlistBeatRemoved')); },
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => (item.id === playlist.id ? playlist : item))); setPendingRemoval(null); toast.success(t('playlistBeatRemoved')); },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
+  useEffect(() => {
+    if (!pendingRemoval) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !removeMutation.isPending) setPendingRemoval(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [pendingRemoval, removeMutation.isPending]);
   const visibilityMutation = useMutation({
     mutationFn: ({ playlistId, isPublic }: { playlistId: string; isPublic: boolean }) => updatePlaylist(playlistId, { isPublic }),
     onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => (item.id === playlist.id ? playlist : item))); toast.success(t(playlist.isPublic ? 'playlistNowPublic' : 'playlistNowPrivate')); },
@@ -104,7 +113,7 @@ export function PlaylistsPage() {
           {playlists.length === 0 ? <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">Todavía no tenés playlists. Creá la primera y agregá beats desde las recomendaciones.</div> : playlists.map((playlist) => <button key={playlist.id} type="button" onClick={() => setSelectedPlaylistId(playlist.id)} className={`w-full rounded-xl border p-4 text-left transition ${selectedPlaylist?.id === playlist.id ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}`}><div className="flex items-center justify-between gap-3"><span className="font-semibold text-slate-900 dark:text-white">{playlist.name}</span><div className="flex items-center gap-2"><Badge>{playlist.items.length} beats</Badge><Badge>{t(playlist.isPublic ? 'playlistPublic' : 'playlistPrivate')}</Badge></div></div></button>)}
           {selectedPlaylist && <div className="border-t border-slate-200 pt-4 dark:border-slate-700">
             {editingPlaylistId === selectedPlaylist.id ? <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-3 dark:border-brand-500/30 dark:bg-brand-500/10"><div className="space-y-2"><Input value={editingPlaylistName} onChange={(event) => setEditingPlaylistName(event.target.value)} placeholder="Nombre de la playlist" /><Input value={editingPlaylistDescription} onChange={(event) => setEditingPlaylistDescription(event.target.value)} placeholder="Descripción de la playlist" /></div><p className="mt-3 text-xs font-medium text-brand-700 dark:text-brand-300">Modo edición activo: arrastrá las canciones para cambiar su orden.</p><div className="mt-3 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => { setEditingPlaylistId(null); setDraggedPlaylistItemId(null); }}><X size={15} /> Cancelar</Button><Button type="button" disabled={!editingPlaylistName.trim() || updateMutation.isPending} onClick={() => updateMutation.mutate()}><Save size={15} /> Guardar</Button></div></div> : <div className="mb-3 flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{selectedPlaylist.name}</p><p className="mt-1 text-sm text-slate-500">{selectedPlaylist.description || 'Sin descripción'}</p></div><div className="flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" disabled={visibilityMutation.isPending} onClick={() => visibilityMutation.mutate({ playlistId: selectedPlaylist.id, isPublic: !selectedPlaylist.isPublic })}>{t(selectedPlaylist.isPublic ? 'makePlaylistPrivate' : 'makePlaylistPublic')}</Button><Button type="button" variant="ghost" size="sm" onClick={() => { setEditingPlaylistId(selectedPlaylist.id); setEditingPlaylistName(selectedPlaylist.name); setEditingPlaylistDescription(selectedPlaylist.description ?? ''); }}><Pencil size={15} /> Editar</Button></div></div>}
-            <div className="space-y-2">{selectedPlaylist.items.length === 0 ? <p className="text-sm text-slate-500">Playlist vacía.</p> : selectedPlaylist.items.map((item) => <BeatRow key={item.id} beat={item.beat} active={activeBeatId === item.beat.id} onPlay={() => playBeat(item.beat)} onAdd={() => removeMutation.mutate({ playlistId: selectedPlaylist.id, beatId: item.beat.id })} actionLabel={t('removeBeatFromPlaylist')} actionDisabled={removeMutation.isPending} isInPlaylist dragEnabled={editingPlaylistId === selectedPlaylist.id} isDragged={draggedPlaylistItemId === item.id} onDragStart={() => setDraggedPlaylistItemId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); handlePlaylistItemDrop(selectedPlaylist.id, item.id); }} onDragEnd={() => setDraggedPlaylistItemId(null)} />)}</div>
+            <div className="space-y-2">{selectedPlaylist.items.length === 0 ? <p className="text-sm text-slate-500">Playlist vacía.</p> : selectedPlaylist.items.map((item) => <BeatRow key={item.id} beat={item.beat} active={activeBeatId === item.beat.id} onPlay={() => playBeat(item.beat)} onAdd={() => setPendingRemoval({ playlistId: selectedPlaylist.id, beatId: item.beat.id, beatTitle: item.beat.title })} actionLabel={t('removeBeatFromPlaylist')} actionDisabled={removeMutation.isPending} isInPlaylist dragEnabled={editingPlaylistId === selectedPlaylist.id} isDragged={draggedPlaylistItemId === item.id} onDragStart={() => setDraggedPlaylistItemId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); handlePlaylistItemDrop(selectedPlaylist.id, item.id); }} onDragEnd={() => setDraggedPlaylistItemId(null)} />)}</div>
           </div>}
         </CardContent>
       </Card>
@@ -119,7 +128,7 @@ export function PlaylistsPage() {
               return <BeatRow key={beat.id} beat={beat} active={activeBeatId === beat.id} onPlay={() => playBeat(beat)} actionDisabled={addMutation.isPending || removeMutation.isPending} onAdd={canToggle ? () => {
                 if (!selectedPlaylist) return;
                 const payload = { playlistId: selectedPlaylist.id, beatId: beat.id };
-                if (isInPlaylist) removeMutation.mutate(payload);
+                if (isInPlaylist) setPendingRemoval({ ...payload, beatTitle: beat.title });
                 else addMutation.mutate(payload);
               } : undefined} actionLabel={t(isInPlaylist ? 'removeBeatFromPlaylist' : 'addBeatToPlaylist')} isInPlaylist={isInPlaylist} />;
             }) : <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No encontramos beats con ese filtro. Probá “Sorprendeme” o cambiá el género.</div>}
@@ -129,5 +138,16 @@ export function PlaylistsPage() {
         </CardContent>
       </Card>
     </div>
+    {pendingRemoval && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4" onClick={() => { if (!removeMutation.isPending) setPendingRemoval(null); }}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="remove-playlist-beat-title" aria-describedby="remove-playlist-beat-description" className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900" onClick={(event) => event.stopPropagation()}>
+        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-300"><Trash2 size={20} /></div>
+        <h2 id="remove-playlist-beat-title" className="text-lg font-semibold text-slate-900 dark:text-white">{t('removePlaylistBeatTitle')}</h2>
+        <p id="remove-playlist-beat-description" className="mt-2 text-sm leading-6 text-slate-500">{t('removePlaylistBeatDescription')} <span className="font-semibold text-slate-700 dark:text-slate-200">{pendingRemoval.beatTitle}</span></p>
+        <div className="mt-6 flex justify-end gap-2">
+          <Button type="button" variant="outline" autoFocus disabled={removeMutation.isPending} onClick={() => setPendingRemoval(null)}>{t('cancel')}</Button>
+          <Button type="button" variant="danger" disabled={removeMutation.isPending} onClick={() => removeMutation.mutate({ playlistId: pendingRemoval.playlistId, beatId: pendingRemoval.beatId })}><Trash2 size={15} />{t('removePlaylistBeatConfirm')}</Button>
+        </div>
+      </div>
+    </div>}
   </div>;
 }
