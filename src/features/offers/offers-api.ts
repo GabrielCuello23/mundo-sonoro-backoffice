@@ -31,7 +31,7 @@ export type NegotiationMessage = {
   message: string;
   proposedAmountCents: number | null;
   createdAt: string;
-  sender: { id: string; displayName: string; role: string };
+  sender: { id: string; displayName: string; role: string; avatarUrl: string | null };
 };
 
 export type NegotiationOffer = {

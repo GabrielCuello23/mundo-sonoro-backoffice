@@ -9,7 +9,6 @@ import {
   Play,
   Plus,
   Send,
-  Tag,
   Trash2,
   X,
 } from "lucide-react";
@@ -481,9 +480,31 @@ function NegotiationsPanel() {
                       className={`rounded-lg p-3 text-sm ${item.sender.id === selected.buyer.id ? "bg-white dark:bg-slate-900" : "bg-brand-50 dark:bg-brand-950/30"}`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-slate-800 dark:text-white">
-                          {item.sender.displayName}
-                        </span>
+                        <div className="flex min-w-0 items-center gap-2">
+                          {item.sender.avatarUrl ? (
+                            <img
+                              src={item.sender.avatarUrl}
+                              alt=""
+                              className="h-8 w-8 shrink-0 rounded-full object-cover"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200"
+                            >
+                              {item.sender.displayName
+                                .trim()
+                                .split(/\s+/)
+                                .slice(0, 2)
+                                .map((part) => part[0])
+                                .join("")
+                                .toUpperCase()}
+                            </span>
+                          )}
+                          <span className="truncate font-semibold text-slate-800 dark:text-white">
+                            {item.sender.displayName}
+                          </span>
+                        </div>
                         <span className="text-[10px] text-slate-400">
                           {new Date(item.createdAt).toLocaleString("es-AR")}
                         </span>
