@@ -27,12 +27,16 @@ export async function createPlaylist(name: string, description?: string) {
   return (await apiClient.post<Playlist>('/playlists', { name, description: description || undefined })).data;
 }
 
-export async function updatePlaylist(playlistId: string, payload: { name?: string; description?: string | null }) {
+export async function updatePlaylist(playlistId: string, payload: { name?: string; description?: string | null; isPublic?: boolean }) {
   return (await apiClient.patch<Playlist>(`/playlists/${playlistId}`, payload)).data;
 }
 
 export async function addBeatToPlaylist(playlistId: string, beatId: string) {
   return (await apiClient.post<Playlist>(`/playlists/${playlistId}/items`, { beatId })).data;
+}
+
+export async function removeBeatFromPlaylist(playlistId: string, beatId: string) {
+  return (await apiClient.delete<Playlist>(`/playlists/${playlistId}/items/${beatId}`)).data;
 }
 
 export async function reorderPlaylist(playlistId: string, beatIds: string[]) {
