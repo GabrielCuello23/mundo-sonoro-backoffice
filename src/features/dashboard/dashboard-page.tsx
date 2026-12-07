@@ -49,7 +49,7 @@ function AdminDashboardPage() {
   const { t, language } = useLanguage();
   const [rewardPage, setRewardPage] = useState(1);
   const [showAllRewards, setShowAllRewards] = useState(false);
-  const rewardPageSize = 10;
+  const rewardPageSize = 5;
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard"],
     queryFn: getDashboard,
