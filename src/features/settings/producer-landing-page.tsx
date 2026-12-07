@@ -18,6 +18,17 @@ import { useAuthStore } from '@/stores/auth-store';
 const frontendUrl = import.meta.env.VITE_FRONTEND_URL || import.meta.env.VITE_PUBLIC_APP_URL || 'http://localhost:3000';
 const storeDomain = (import.meta.env.VITE_STORE_DOMAIN || new URL(frontendUrl).hostname).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+function stableSerialize(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, entry]) => entry !== undefined)
+      .sort(([left], [right]) => left.localeCompare(right));
+    return `{${entries.map(([key, entry]) => `${JSON.stringify(key)}:${stableSerialize(entry)}`).join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'undefined';
+}
+
 export function ProducerLandingPage() {
   const { t } = useLanguage();
   const user = useAuthStore((state) => state.user);
@@ -55,7 +66,7 @@ export function ProducerLandingPage() {
 
   const canCustomize = landingQuery.data?.canCustomize && subscriptionQuery.data?.canUseProStorefront;
   const document = normalizeLandingDocument(draft.document, draft.heroTitle ?? '');
-  const hasChanges = JSON.stringify(draft) !== JSON.stringify(landingQuery.data?.public);
+  const hasChanges = stableSerialize(draft) !== stableSerialize(landingQuery.data?.public);
   const copyPublicUrl = async () => {
     if (!publicUrl) return;
     await navigator.clipboard.writeText(publicUrl);

@@ -5947,6 +5947,13 @@ type LanguageContextValue = {
   setLanguage: (language: Language) => void;
   t: (key: string, fallback?: string) => string;
 };
+Object.assign(extra.es, { landingBlockvideo: "Video", landingBlockservices: "Servicios", landingBlockcontact: "Contacto", landingBlocklicenseInfo: "Licencias", landingVideoUrl: "Enlace de YouTube o Vimeo", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Diseño del catálogo", landingCatalogGrid: "Tarjetas", landingCatalogList: "Lista" });
+Object.assign(extra.en, { landingBlockvideo: "Video", landingBlockservices: "Services", landingBlockcontact: "Contact", landingBlocklicenseInfo: "Licenses", landingVideoUrl: "YouTube or Vimeo link", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Catalog layout", landingCatalogGrid: "Cards", landingCatalogList: "List" });
+Object.assign(extra.pt, { landingBlockvideo: "Vídeo", landingBlockservices: "Serviços", landingBlockcontact: "Contato", landingBlocklicenseInfo: "Licenças", landingVideoUrl: "Link do YouTube ou Vimeo", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Layout do catálogo", landingCatalogGrid: "Cards", landingCatalogList: "Lista" });
+Object.assign(extra.it, { landingBlockvideo: "Video", landingBlockservices: "Servizi", landingBlockcontact: "Contatti", landingBlocklicenseInfo: "Licenze", landingVideoUrl: "Link di YouTube o Vimeo", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Layout del catalogo", landingCatalogGrid: "Schede", landingCatalogList: "Elenco" });
+Object.assign(extra.de, { landingBlockvideo: "Video", landingBlockservices: "Services", landingBlockcontact: "Kontakt", landingBlocklicenseInfo: "Lizenzen", landingVideoUrl: "YouTube- oder Vimeo-Link", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Kataloglayout", landingCatalogGrid: "Karten", landingCatalogList: "Liste" });
+Object.assign(extra.fr, { landingBlockvideo: "Vidéo", landingBlockservices: "Services", landingBlockcontact: "Contact", landingBlocklicenseInfo: "Licences", landingVideoUrl: "Lien YouTube ou Vimeo", landingVideoUrlPlaceholder: "https://www.youtube.com/watch?v=…", landingCatalogLayout: "Présentation du catalogue", landingCatalogGrid: "Cartes", landingCatalogList: "Liste" });
+
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 function storedLanguage(): Language {
   const cookie = document.cookie

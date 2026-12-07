@@ -1,6 +1,6 @@
 import { apiClient } from '@/lib/api-client';
 
-export type LandingBlockType = 'hero' | 'richText' | 'image' | 'catalog' | 'stats' | 'cta' | 'spacer';
+export type LandingBlockType = 'hero' | 'richText' | 'image' | 'catalog' | 'stats' | 'cta' | 'spacer' | 'video' | 'services' | 'contact' | 'licenseInfo';
 
 export interface LandingBlock {
   id: string;
@@ -40,6 +40,20 @@ export async function getProducerLanding(): Promise<ProducerLandingResponse> {
 }
 
 export async function updateProducerLanding(payload: Partial<ProducerLanding>): Promise<ProducerLandingResponse> {
-  const response = await apiClient.patch<ProducerLandingResponse>('/settings/landing', payload);
+  // The GET response contains database metadata (id and timestamps). Only send
+  // fields accepted by UpdateProducerLandingDto; the API rejects unknown keys.
+  const editablePayload = {
+    enabled: payload.enabled,
+    heroTitle: payload.heroTitle,
+    heroSubtitle: payload.heroSubtitle,
+    logoUrl: payload.logoUrl,
+    coverUrl: payload.coverUrl,
+    primaryColor: payload.primaryColor,
+    secondaryColor: payload.secondaryColor,
+    seoTitle: payload.seoTitle,
+    seoDescription: payload.seoDescription,
+    document: payload.document,
+  };
+  const response = await apiClient.patch<ProducerLandingResponse>('/settings/landing', editablePayload);
   return response.data;
 }
