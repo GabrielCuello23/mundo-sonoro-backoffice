@@ -7,6 +7,7 @@ import { capitalizeFirstLetter, formatCurrency } from '@/lib/utils';
 import { acceptPurchaseContract, completeServiceOrder, downloadPurchaseContracts, getDigitalPurchaseDownloads, getDigitalPurchases, getPurchaseContracts, getPurchaseDownloads, getPurchases, getServiceOrders, requestServiceRevision, type BuyerServiceOrder, type Purchase } from './purchases-api';
 import { useState } from 'react';
 import { useLanguage } from '@/providers/language-provider';
+import { PaginationControls } from '@/components/shared/pagination-controls';
 
 function formatDate(value: string, language: string) {
   return new Intl.DateTimeFormat(language === 'es' ? 'es-AR' : language, { dateStyle: 'medium' }).format(new Date(value));
@@ -35,9 +36,11 @@ function statusClass(status: Purchase['status']) {
 export function PurchasesPage() {
   const { t, language } = useLanguage();
   const queryClient = useQueryClient();
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['purchases'],
-    queryFn: () => getPurchases(),
+    queryKey: ['purchases', page, pageSize],
+    queryFn: () => getPurchases(page, pageSize),
   });
   const serviceOrders = useQuery({ queryKey: ['buyer-service-orders'], queryFn: getServiceOrders });
   const digitalPurchases = useQuery({ queryKey: ['digital-purchases'], queryFn: getDigitalPurchases });
@@ -58,6 +61,7 @@ export function PurchasesPage() {
       <CardHeader><div><CardTitle>{t('purchaseHistory')}</CardTitle><p className="mt-1 text-xs text-slate-500">{data.pagination.total} {data.pagination.total === 1 ? t('registeredPurchase') : t('registeredPurchases')}</p></div><ShoppingCart className="text-brand-600" size={21} /></CardHeader>
       <CardContent>
         {data.items.length === 0 ? <div className="flex min-h-56 flex-col items-center justify-center text-center"><div className="mb-4 rounded-2xl bg-brand-50 p-4 text-brand-600 dark:bg-brand-500/10"><PackageOpen size={30} /></div><h2 className="font-semibold text-slate-900 dark:text-white">{t('noPurchases')}</h2><p className="mt-2 max-w-md text-sm text-slate-500">{t('noPurchasesHint')}</p></div> : <div className="space-y-3">{data.items.map((purchase) => <div key={purchase.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"><div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><p className="font-semibold text-slate-900 dark:text-white">{purchase.items.map((item) => item.title).join(', ')}</p><p className="mt-1 text-xs text-slate-500">{formatDate(purchase.createdAt, language)} · {t('order')} {purchase.id.slice(0, 8).toUpperCase()}</p></div><div className="flex items-center gap-3"><Badge className={statusClass(purchase.status)}>{statusIcon(purchase.status)}{statusLabel(purchase.status, t)}</Badge><span className="font-semibold text-slate-900 dark:text-white">{formatCurrency(purchase.totalCents / 100)}</span></div></div><div className="mt-3 flex flex-wrap items-center gap-2">{purchase.items.map((item) => <Badge key={item.id} className="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{item.licenseName} · {capitalizeFirstLetter(item.producer.displayName)}</Badge>)}{purchase.status === 'PAID' && <><DownloadButton orderId={purchase.id} /><ContractButton orderId={purchase.id} /></>}</div></div>)}</div>}
+        <PaginationControls page={data.pagination.page} pageSize={data.pagination.pageSize} total={data.pagination.total} totalPages={data.pagination.totalPages} language={language} t={t} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
       </CardContent>
     </Card>
     <Card><CardHeader><CardTitle className="flex items-center gap-2"><ClipboardList size={20} /> {t('myServices')}</CardTitle></CardHeader><CardContent className="space-y-4">{serviceOrders.isLoading ? <Loader2 className="mx-auto animate-spin" /> : serviceOrders.data?.length ? serviceOrders.data.map((order) => <ServiceOrderCard key={order.id} order={order} onRevision={(note) => revisionMutation.mutate({ id: order.id, note })} onComplete={() => completeMutation.mutate(order.id)} />) : <p className="text-sm text-slate-500">{t('noServiceOrdersYet')}</p>}</CardContent></Card>

@@ -35,7 +35,7 @@ export interface SubscriptionTicketsResponse {
 
 export async function getSubscriptionTickets(
   page = 1,
-  pageSize = 10,
+  pageSize = 5,
   search = "",
   status = "all",
 ) {

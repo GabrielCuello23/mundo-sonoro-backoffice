@@ -29,12 +29,13 @@ export function AdminRewardsPage() {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [selectedProducer, setSelectedProducer] = useState<AdminRewardTransaction['producer'] | null>(null);
   const [pointsDelta, setPointsDelta] = useState('');
   const [reason, setReason] = useState('');
   const query = useQuery({
-    queryKey: ['admin-reward-transactions', page, search, type, from, to],
-    queryFn: () => getAdminRewardTransactions({ page, q: search, type, from: from || undefined, to: to || undefined }),
+    queryKey: ['admin-reward-transactions', page, pageSize, search, type, from, to],
+    queryFn: () => getAdminRewardTransactions({ page, pageSize, q: search, type, from: from || undefined, to: to || undefined }),
   });
   const analytics = useQuery({
     queryKey: ['admin-reward-analytics', from, to],
@@ -138,7 +139,7 @@ export function AdminRewardsPage() {
                   </TBody>
                 </Table>
               </div>
-              <PaginationControls page={query.data.pagination.page} pageSize={query.data.pagination.pageSize} total={query.data.pagination.total} totalPages={query.data.pagination.totalPages} language={language} t={t} onPageChange={setPage} />
+              <PaginationControls page={query.data.pagination.page} pageSize={query.data.pagination.pageSize} total={query.data.pagination.total} totalPages={query.data.pagination.totalPages} language={language} t={t} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
             </>
           )}
         </CardContent>

@@ -53,12 +53,13 @@ export function CodesPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [filter, setFilter] = useState<TicketFilter>("all");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [quantity, setQuantity] = useState("10");
   const [plan, setPlan] = useState<"MONTHLY" | "PRO">("MONTHLY");
   const [accessDurationMonths, setAccessDurationMonths] = useState("1");
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["subscription-tickets", page, debouncedSearch, filter],
-    queryFn: () => getSubscriptionTickets(page, 10, debouncedSearch, filter),
+    queryKey: ["subscription-tickets", page, pageSize, debouncedSearch, filter],
+    queryFn: () => getSubscriptionTickets(page, pageSize, debouncedSearch, filter),
   });
 
   useEffect(() => {
@@ -307,6 +308,7 @@ export function CodesPage() {
               language={language}
               t={t}
               onPageChange={setPage}
+              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
             />
           )}
         </CardContent>

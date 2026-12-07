@@ -12,14 +12,15 @@ import { getOperationPayments } from "./operations-api";
 export function PaymentsPage() {
   const { language, t } = useLanguage();
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const {
     data: response,
     isLoading,
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["operation-payments", page],
-    queryFn: () => getOperationPayments(page, 10),
+    queryKey: ["operation-payments", page, pageSize],
+    queryFn: () => getOperationPayments(page, pageSize),
   });
   const data = response?.items ?? [];
 
@@ -110,6 +111,7 @@ export function PaymentsPage() {
                   language={language}
                   t={t}
                   onPageChange={setPage}
+                  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
                 />
               )}
             </>

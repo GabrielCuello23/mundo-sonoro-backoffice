@@ -19,7 +19,7 @@ export interface UsersResponse {
   summary: { total: number; producers: number; active: number };
 }
 
-export async function getUsers(page = 1, pageSize = 10, search = ''): Promise<UsersResponse> {
+export async function getUsers(page = 1, pageSize = 5, search = ''): Promise<UsersResponse> {
   const response = await apiClient.get<UsersResponse>('/users', {
     params: { page, pageSize, ...(search ? { q: search } : {}) },
   });

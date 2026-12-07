@@ -9,6 +9,7 @@ type PaginationControlsProps = {
   language: string;
   t: (key: string) => string;
   onPageChange: (page: number) => void;
+  onPageSizeChange: (pageSize: number) => void;
 };
 
 function pageRange(page: number, totalPages: number): Array<number | 'ellipsis-left' | 'ellipsis-right'> {
@@ -34,6 +35,7 @@ export function PaginationControls({
   language,
   t,
   onPageChange,
+  onPageSizeChange,
 }: PaginationControlsProps) {
   if (total === 0) return null;
   const numberFormat = new Intl.NumberFormat(language);
@@ -46,7 +48,20 @@ export function PaginationControls({
 
   return (
     <nav className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between" aria-label={t('pagination')}>
-      <p className="text-xs text-slate-500">{rangeLabel}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <p className="text-xs text-slate-500">{rangeLabel}</p>
+        <label className="flex items-center gap-2 text-xs text-slate-500">
+          <span>{t('rowsPerPage')}</span>
+          <select
+            value={pageSize}
+            onChange={(event) => onPageSizeChange(Number(event.target.value))}
+            aria-label={t('rowsPerPage')}
+            className="h-8 rounded-md border border-slate-200 bg-white px-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            {[5, 10, 20, 50].map((size) => <option key={size} value={size}>{size}</option>)}
+          </select>
+        </label>
+      </div>
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-1">
           <Button

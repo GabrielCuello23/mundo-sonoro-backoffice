@@ -33,7 +33,7 @@ export interface ProducerAnalytics {
   updatedAt: string;
 }
 
-export async function getProducers(page = 1, pageSize = 10, search = '', paymentSource = 'all', emailVerification = 'all'): Promise<ProducersResponse> {
+export async function getProducers(page = 1, pageSize = 5, search = '', paymentSource = 'all', emailVerification = 'all'): Promise<ProducersResponse> {
   const response = await apiClient.get<ProducersResponse>('/users/producers', {
     params: { page, pageSize, paymentSource, emailVerification, ...(search ? { q: search } : {}) },
   });

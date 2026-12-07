@@ -106,11 +106,11 @@ const statusLabel: Record<CaseStatus, string> = {
   REJECTED: "caseStatusRejected",
 };
 
-async function getCases(page: number, type: string, status: string, q: string) {
+async function getCases(page: number, pageSize: number, type: string, status: string, q: string) {
   const response = await apiClient.get<CaseList>("/admin/after-sales/cases", {
     params: {
       page,
-      pageSize: 10,
+      pageSize,
       ...(type ? { type } : {}),
       ...(status ? { status } : {}),
       ...(q ? { q } : {}),
@@ -123,6 +123,7 @@ export function AfterSalesPage() {
   const { t, language } = useLanguage();
   const client = useQueryClient();
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [type, setType] = useState("");
   const [status, setStatus] = useState("");
   const [search, setSearch] = useState("");
@@ -130,10 +131,10 @@ export function AfterSalesPage() {
   const [draft, setDraft] = useState<CaseDraft>(initialDraft);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [noteCaseId, setNoteCaseId] = useState<string | null>(null);
-  const queryKey = ["after-sales-cases", page, type, status, search];
+  const queryKey = ["after-sales-cases", page, pageSize, type, status, search];
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey,
-    queryFn: () => getCases(page, type, status, search),
+    queryFn: () => getCases(page, pageSize, type, status, search),
   });
   const invalidate = () =>
     client.invalidateQueries({ queryKey: ["after-sales-cases"] });
@@ -560,6 +561,7 @@ export function AfterSalesPage() {
                 language={language}
                 t={t}
                 onPageChange={setPage}
+                onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
               />
             </div>
           )}

@@ -22,14 +22,15 @@ export function OrdersPage() {
   const role = useAuthStore((state) => state.user?.role);
   const { language, t } = useLanguage();
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const {
     data: response,
     isLoading,
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["operation-orders", page],
-    queryFn: () => getOperationOrders(page, 10),
+    queryKey: ["operation-orders", page, pageSize],
+    queryFn: () => getOperationOrders(page, pageSize),
   });
   const data = response?.items ?? [];
   return (
@@ -132,6 +133,7 @@ export function OrdersPage() {
                   language={language}
                   t={t}
                   onPageChange={setPage}
+                  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
                 />
               )}
             </>

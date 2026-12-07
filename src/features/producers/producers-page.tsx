@@ -14,7 +14,7 @@ import { getApiErrorMessage } from '@/lib/auth';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-const PAGE_SIZE = 5;
+const DEFAULT_PAGE_SIZE = 5;
 const publicAppUrl = (import.meta.env.VITE_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 function formatDate(value: string, language: string): string {
@@ -26,13 +26,14 @@ export function ProducersPage() {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [paymentSource, setPaymentSource] = useState('all');
   const [emailVerification, setEmailVerification] = useState('all');
   const currentUser = useAuthStore((state) => state.user);
   const queryClient = useQueryClient();
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: ['producers', page, debouncedSearch, paymentSource, emailVerification],
-    queryFn: () => getProducers(page, PAGE_SIZE, debouncedSearch, paymentSource, emailVerification),
+    queryKey: ['producers', page, pageSize, debouncedSearch, paymentSource, emailVerification],
+    queryFn: () => getProducers(page, pageSize, debouncedSearch, paymentSource, emailVerification),
     refetchInterval: 30_000,
   });
   const analytics = useQuery({ queryKey: ['producer-analytics'], queryFn: getProducerAnalytics, refetchInterval: 30_000 });
@@ -170,6 +171,7 @@ export function ProducersPage() {
               language={language}
               t={t}
               onPageChange={setPage}
+              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
             />
           )}
         </CardContent>

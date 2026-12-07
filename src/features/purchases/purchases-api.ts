@@ -37,7 +37,7 @@ export interface PurchasesResponse {
   pagination: { page: number; pageSize: number; total: number; totalPages: number };
 }
 
-export async function getPurchases(page = 1, pageSize = 20): Promise<PurchasesResponse> {
+export async function getPurchases(page = 1, pageSize = 5): Promise<PurchasesResponse> {
   const response = await apiClient.get<PurchasesResponse>('/purchases', {
     params: { page, pageSize },
   });

@@ -54,7 +54,7 @@ export interface PaginatedOperationOrders {
 
 export async function getOperationOrders(
   page = 1,
-  pageSize = 10,
+  pageSize = 5,
 ): Promise<PaginatedOperationOrders> {
   const response = await apiClient.get<PaginatedOperationOrders>(
     "/admin/operations/orders",
@@ -75,7 +75,7 @@ export interface PaginatedOperationPayments {
 
 export async function getOperationPayments(
   page = 1,
-  pageSize = 10,
+  pageSize = 5,
 ): Promise<PaginatedOperationPayments> {
   const response = await apiClient.get<PaginatedOperationPayments>(
     "/admin/operations/payments",

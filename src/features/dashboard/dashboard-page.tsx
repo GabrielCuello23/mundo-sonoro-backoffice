@@ -61,8 +61,8 @@ function AdminDashboardPage() {
     return dateInputValue(date);
   });
   const [rewardPage, setRewardPage] = useState(1);
+  const [rewardPageSize, setRewardPageSize] = useState(5);
   const [showAllRewards, setShowAllRewards] = useState(false);
-  const rewardPageSize = 5;
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard"],
     queryFn: getDashboard,
@@ -347,6 +347,7 @@ function AdminDashboardPage() {
                 language={language}
                 t={t}
                 onPageChange={setRewardPage}
+                onPageSizeChange={(size) => { setRewardPageSize(size); setRewardPage(1); }}
               />
             )}
           </CardContent>

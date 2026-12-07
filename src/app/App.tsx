@@ -31,6 +31,7 @@ const MembershipsPage = lazy(() => import("@/features/memberships/memberships-pa
 const CodesPage = lazy(() => import("@/features/codes/codes-page").then((module) => ({ default: module.CodesPage })));
 const AdminRewardsPage = lazy(() => import("@/features/admin-tools/admin-rewards-page").then((module) => ({ default: module.AdminRewardsPage })));
 const ModerationPage = lazy(() => import("@/features/admin-tools/moderation-page").then((module) => ({ default: module.ModerationPage })));
+const RecommendationsPage = lazy(() => import("@/features/admin-tools/recommendations-page").then((module) => ({ default: module.RecommendationsPage })));
 const AuditPage = lazy(() => import("@/features/admin-tools/audit-page").then((module) => ({ default: module.AuditPage })));
 
 function AuthInitializer({ children }: { children: React.ReactNode }) {
@@ -246,6 +247,14 @@ export function App() {
               element={
                 <AccessRoute resource="moderation">
                   <ModerationPage />
+                </AccessRoute>
+              }
+            />
+            <Route
+              path="recommendations"
+              element={
+                <AccessRoute resource="recommendations">
+                  <RecommendationsPage />
                 </AccessRoute>
               }
             />

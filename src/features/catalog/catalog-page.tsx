@@ -49,7 +49,7 @@ const ACCEPTED_AUDIO_EXTENSIONS = ["mp3", "wav", "flac", "m4a"];
 const ACCEPTED_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 const MAX_AUDIO_SIZE = 500 * 1024 * 1024;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
-const PAGE_SIZE = 10;
+const DEFAULT_PAGE_SIZE = 5;
 
 type LicenseDraft = Omit<
   BeatLicense,
@@ -133,6 +133,8 @@ export function CatalogPage() {
   const user = useAuthStore((state) => state.user);
   const [beatsPage, setBeatsPage] = useState(1);
   const [assetsPage, setAssetsPage] = useState(1);
+  const [beatsPageSize, setBeatsPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [assetsPageSize, setAssetsPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
   const [showBeatForm, setShowBeatForm] = useState(false);
@@ -141,12 +143,12 @@ export function CatalogPage() {
   );
   const [editingBeat, setEditingBeat] = useState<Beat | null>(null);
   const { data: assetsResponse, isLoading: loadingAssets } = useQuery({
-    queryKey: ["audio-assets", assetsPage],
-    queryFn: () => getAudioAssets(assetsPage, PAGE_SIZE),
+    queryKey: ["audio-assets", assetsPage, assetsPageSize],
+    queryFn: () => getAudioAssets(assetsPage, assetsPageSize),
   });
   const { data: beatsResponse, isLoading: loadingBeats } = useQuery({
-    queryKey: ["beats", beatsPage],
-    queryFn: () => getBeats(beatsPage, PAGE_SIZE),
+    queryKey: ["beats", beatsPage, beatsPageSize],
+    queryFn: () => getBeats(beatsPage, beatsPageSize),
   });
   const assets = assetsResponse?.items ?? [];
   const beats = beatsResponse?.items ?? [];
@@ -355,6 +357,7 @@ export function CatalogPage() {
               language={language}
               t={t}
               onPageChange={setBeatsPage}
+              onPageSizeChange={(size) => { setBeatsPageSize(size); setBeatsPage(1); }}
             />
           )}
         </CardContent>
@@ -490,6 +493,7 @@ export function CatalogPage() {
               language={language}
               t={t}
               onPageChange={setAssetsPage}
+              onPageSizeChange={(size) => { setAssetsPageSize(size); setAssetsPage(1); }}
             />
           )}
         </CardContent>

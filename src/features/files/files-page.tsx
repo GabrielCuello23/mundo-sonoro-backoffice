@@ -29,6 +29,7 @@ export function FilesPage() {
   const { t, language } = useLanguage();
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [kind, setKind] = useState<
     "AUDIO" | "IMAGE" | "STEMS" | "MIDI" | "DOCUMENT"
   >("STEMS");
@@ -43,8 +44,8 @@ export function FilesPage() {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["audio-assets", page],
-    queryFn: () => getAudioAssets(page, 10),
+    queryKey: ["audio-assets", page, pageSize],
+    queryFn: () => getAudioAssets(page, pageSize),
   });
   const data = assetsResponse?.items ?? [];
   return (
@@ -165,6 +166,7 @@ export function FilesPage() {
                   language={language}
                   t={t}
                   onPageChange={setPage}
+                  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
                 />
               )}
             </>

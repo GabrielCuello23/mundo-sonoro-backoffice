@@ -27,7 +27,7 @@ import { useLanguage } from "@/providers/language-provider";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 
-const PAGE_SIZE = 10;
+const DEFAULT_PAGE_SIZE = 5;
 
 function formatDate(value: string, language: string): string {
   return new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(
@@ -41,6 +41,7 @@ export function UsersPage() {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const currentUser = useAuthStore((state) => state.user);
   const {
     data,
@@ -48,8 +49,8 @@ export function UsersPage() {
     isError,
     error: usersError,
   } = useQuery({
-    queryKey: ["users", page, debouncedSearch],
-    queryFn: () => getUsers(page, PAGE_SIZE, debouncedSearch),
+    queryKey: ["users", page, pageSize, debouncedSearch],
+    queryFn: () => getUsers(page, pageSize, debouncedSearch),
   });
   const users = data?.items ?? [];
   useEffect(() => {
@@ -174,6 +175,7 @@ export function UsersPage() {
               language={language}
               t={t}
               onPageChange={setPage}
+              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
             />
           )}
         </CardContent>

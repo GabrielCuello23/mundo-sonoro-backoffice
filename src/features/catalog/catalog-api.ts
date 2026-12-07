@@ -103,7 +103,7 @@ export function isAudioNotPlayableError(error: unknown): boolean {
 
 export async function getAudioAssets(
   page = 1,
-  pageSize = 10,
+  pageSize = 5,
 ): Promise<PaginatedAudioAssets> {
   const response = await apiClient.get<PaginatedAudioAssets>("/files", {
     params: { page, pageSize },
@@ -223,7 +223,7 @@ export interface PaginatedBeats {
 
 export async function getBeats(
   page = 1,
-  pageSize = 10,
+  pageSize = 5,
 ): Promise<PaginatedBeats> {
   const response = await apiClient.get<PaginatedBeats>("/beats/mine", {
     params: { page, pageSize },

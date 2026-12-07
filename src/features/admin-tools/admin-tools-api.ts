@@ -69,6 +69,47 @@ export interface AdminAuditLog {
   user: { id: string; displayName: string; email: string } | null;
 }
 
+export interface LandingRecommendation {
+  id: string;
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  rating: number;
+  enabled: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LandingRecommendationsResponse {
+  displayCount: number;
+  items: LandingRecommendation[];
+}
+
+export async function getLandingRecommendations() {
+  return (await apiClient.get<LandingRecommendationsResponse>('/admin/landing/recommendations')).data;
+}
+
+export async function updateLandingRecommendationCount(displayCount: number) {
+  return (await apiClient.patch('/admin/landing/recommendations/settings', { displayCount })).data;
+}
+
+export async function saveLandingRecommendation(
+  recommendation: Omit<LandingRecommendation, 'id' | 'createdAt' | 'updatedAt' | 'sortOrder'>,
+  id?: string,
+) {
+  const path = id ? `/admin/landing/recommendations/${id}` : '/admin/landing/recommendations';
+  return (await (id ? apiClient.patch(path, recommendation) : apiClient.post(path, recommendation))).data;
+}
+
+export async function deleteLandingRecommendation(id: string) {
+  return (await apiClient.delete(`/admin/landing/recommendations/${id}`)).data;
+}
+
+export async function reorderLandingRecommendations(ids: string[]) {
+  return (await apiClient.patch('/admin/landing/recommendations/order', { ids })).data as LandingRecommendationsResponse;
+}
+
 export async function getBusinessOverview(from: string, to: string) {
   const start = new Date(`${from}T00:00:00`);
   const end = new Date(`${to}T00:00:00`);
@@ -80,6 +121,7 @@ export async function getBusinessOverview(from: string, to: string) {
 
 export async function getAdminRewardTransactions(params: {
   page: number;
+  pageSize: number;
   q: string;
   type: string;
   from?: string;
@@ -107,9 +149,9 @@ export async function adjustAdminRewardPoints(
   return (await apiClient.post(`/admin/rewards/${producerId}/adjustment`, { pointsDelta, reason })).data;
 }
 
-export async function getModerationQueue(page: number, q: string) {
+export async function getModerationQueue(page: number, q: string, pageSize = 5) {
   return (await apiClient.get<PaginatedResponse<ModerationBeat>>('/admin/moderation/beats', {
-    params: { page, q },
+    params: { page, pageSize, q },
   })).data;
 }
 
@@ -121,14 +163,15 @@ export async function decideBeatModeration(
   return (await apiClient.post(`/admin/moderation/beats/${beatId}/decision`, { decision, reason })).data;
 }
 
-export async function getModerationDecisions(page: number) {
+export async function getModerationDecisions(page: number, pageSize = 5) {
   return (await apiClient.get<PaginatedResponse<AdminAuditLog>>('/admin/moderation/decisions', {
-    params: { page, pageSize: 10 },
+    params: { page, pageSize },
   })).data;
 }
 
 export async function getAdminAuditLogs(params: {
   page: number;
+  pageSize: number;
   q: string;
   entityType: string;
 }) {
