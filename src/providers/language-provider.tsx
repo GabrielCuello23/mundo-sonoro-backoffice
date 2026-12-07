@@ -3936,6 +3936,8 @@ Object.assign(extra.fr, {
 });
 
 Object.assign(extra.es, {
+  landingLivePreview: "Vista previa de tu web",
+  landingPreviewUnavailable: "La vista previa no está disponible.",
   landingBuilderTitle: "Constructor visual",
   landingBuilderHint:
     "Componé tu landing por bloques. Arrastrá para ordenar y editá cada sección desde el inspector.",
@@ -3977,6 +3979,8 @@ Object.assign(extra.es, {
   deleteBlock: "Eliminar bloque",
 });
 Object.assign(extra.en, {
+  landingLivePreview: "Website preview",
+  landingPreviewUnavailable: "Preview is unavailable.",
   landingBuilderTitle: "Visual builder",
   landingBuilderHint:
     "Compose your landing with blocks. Drag to reorder and edit each section in the inspector.",
@@ -4018,6 +4022,8 @@ Object.assign(extra.en, {
   deleteBlock: "Delete block",
 });
 Object.assign(extra.pt, {
+  landingLivePreview: "Prévia do seu site",
+  landingPreviewUnavailable: "A prévia não está disponível.",
   landingBuilderTitle: "Construtor visual",
   landingBuilderHint:
     "Monte sua landing com blocos. Arraste para ordenar e edite cada seção no inspetor.",
@@ -4059,6 +4065,8 @@ Object.assign(extra.pt, {
   deleteBlock: "Excluir bloco",
 });
 Object.assign(extra.it, {
+  landingLivePreview: "Anteprima del sito",
+  landingPreviewUnavailable: "Anteprima non disponibile.",
   landingBuilderTitle: "Builder visuale",
   landingBuilderHint:
     "Componi la landing con blocchi. Trascina per riordinare e modifica ogni sezione nell’ispettore.",
@@ -4100,6 +4108,8 @@ Object.assign(extra.it, {
   deleteBlock: "Elimina blocco",
 });
 Object.assign(extra.de, {
+  landingLivePreview: "Website-Vorschau",
+  landingPreviewUnavailable: "Die Vorschau ist nicht verfügbar.",
   landingBuilderTitle: "Visueller Builder",
   landingBuilderHint:
     "Stelle deine Landingpage aus Blöcken zusammen. Ziehe sie zum Sortieren und bearbeite jede Sektion im Inspektor.",
@@ -4141,6 +4151,8 @@ Object.assign(extra.de, {
   deleteBlock: "Block löschen",
 });
 Object.assign(extra.fr, {
+  landingLivePreview: "Aperçu de votre site",
+  landingPreviewUnavailable: "L’aperçu est indisponible.",
   landingBuilderTitle: "Constructeur visuel",
   landingBuilderHint:
     "Composez votre landing avec des blocs. Faites-les glisser pour les réordonner et modifiez chaque section dans l’inspecteur.",
