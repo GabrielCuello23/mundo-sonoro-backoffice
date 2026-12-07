@@ -14,7 +14,6 @@ import {
   Store,
   UserRound,
   Wallet,
-  X,
   XCircle,
   Zap,
 } from "lucide-react";
@@ -39,6 +38,7 @@ import {
 } from "./profile-api";
 import { getProducerSubscription } from "./subscription-api";
 import { useLanguage } from "@/providers/language-provider";
+import { PlanActivationModal } from "./plan-activation-modal";
 
 type ProfileDraft = Pick<
   Profile,
@@ -873,53 +873,12 @@ export function ProfileStorePage() {
           </Card>
         </div>
       </div>
-      {activatePlanModalOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="activate-plan-modal-title"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setActivatePlanModalOpen(false);
-          }}
-        >
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 id="activate-plan-modal-title" className="text-xl font-bold text-slate-900 dark:text-white">
-                  {t("activatePlan")}
-                </h2>
-                <p className="mt-2 text-sm text-slate-500">{t("choosePlanActivationMethod")}</p>
-              </div>
-              <Button type="button" variant="ghost" size="icon" onClick={() => setActivatePlanModalOpen(false)} aria-label={t("close")}>
-                <X size={18} />
-              </Button>
-            </div>
-            <div className="mt-6 grid gap-3">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  setActivatePlanModalOpen(false);
-                  window.open(`${import.meta.env.VITE_PUBLIC_APP_URL || "http://localhost:3000"}/subscribe?mode=code`, "_blank", "noopener,noreferrer");
-                }}
-              >
-                {t("useSubscriptionCode")}
-              </Button>
-              <Button
-                type="button"
-                onClick={() => {
-                  setActivatePlanModalOpen(false);
-                  window.open(`${import.meta.env.VITE_PUBLIC_APP_URL || "http://localhost:3000"}/subscribe`, "_blank", "noopener,noreferrer");
-                }}
-              >
-                <Zap size={16} />
-                {t("activatePlanPrice")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <PlanActivationModal
+        open={activatePlanModalOpen}
+        onClose={() => setActivatePlanModalOpen(false)}
+        plan="MONTHLY"
+        paymentLabel="activatePlanPrice"
+      />
     </div>
   );
 }
