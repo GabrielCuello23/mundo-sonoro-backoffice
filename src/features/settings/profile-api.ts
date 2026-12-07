@@ -23,6 +23,18 @@ export async function getProfile(): Promise<Profile> {
   return response.data;
 }
 
+export async function getPasswordStatus(): Promise<{ hasPassword: boolean }> {
+  const response = await apiClient.get<{ hasPassword: boolean }>("/auth/password/status");
+  return response.data;
+}
+
+export async function changePassword(payload: {
+  currentPassword?: string;
+  newPassword: string;
+}): Promise<void> {
+  await apiClient.post("/auth/password/change", payload);
+}
+
 export async function updateProfile(payload: Partial<Pick<Profile, 'displayName' | 'username' | 'storeName' | 'bio' | 'socialLinks' | 'publicContactEmail' | 'paypalEmail' | 'musicPreferences' | 'surpriseMe'>> & { avatarAssetId?: string | null }): Promise<Profile> {
   const response = await apiClient.patch<Profile>('/users/me', payload);
   return response.data;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
@@ -23,12 +23,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { getApiErrorMessage } from "@/lib/auth";
 import { useAuthStore } from "@/stores/auth-store";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import {
   disconnectMercadoPago,
+  changePassword,
   getMercadoPagoConnection,
+  getPasswordStatus,
   getProfile,
   requestEmailVerification,
   updateProfile,
@@ -105,6 +108,112 @@ function comparableProfileDraft(draft: ProfileDraft, isBuyer: boolean) {
       ? { musicPreferences: [...fields.musicPreferences].sort() }
       : {}),
   });
+}
+
+function PasswordSettingsCard() {
+  const { t } = useLanguage();
+  const queryClient = useQueryClient();
+  const statusQuery = useQuery({ queryKey: ["password-status"], queryFn: getPasswordStatus });
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const passwordMutation = useMutation({
+    mutationFn: changePassword,
+    onSuccess: () => {
+      const hadPassword = statusQuery.data?.hasPassword ?? false;
+      queryClient.setQueryData(["password-status"], { hasPassword: true });
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      toast.success(t(hadPassword ? "passwordChangeSuccess" : "passwordCreateSuccess"));
+    },
+    onError: () => toast.error(t("passwordChangeError")),
+  });
+
+  const submitPassword = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (newPassword !== confirmPassword) {
+      toast.error(t("passwordMismatch"));
+      return;
+    }
+    passwordMutation.mutate({
+      ...(statusQuery.data?.hasPassword ? { currentPassword } : {}),
+      newPassword,
+    });
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <div>
+          <CardTitle>{t("passwordSettings")}</CardTitle>
+          <p className="mt-1 text-xs text-slate-500">{t("passwordSettingsHint")}</p>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {statusQuery.isError ? (
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <p className="text-slate-500">{t("passwordStatusError")}</p>
+            <Button type="button" size="sm" variant="outline" onClick={() => void statusQuery.refetch()}>
+              {t("retry")}
+            </Button>
+          </div>
+        ) : statusQuery.isLoading ? (
+          <p className="text-sm text-slate-500">{t("loading")}</p>
+        ) : (
+          <form className="space-y-4" onSubmit={submitPassword}>
+            {!statusQuery.data?.hasPassword && (
+              <p className="text-sm text-slate-500">{t("passwordSetHint")}</p>
+            )}
+            {statusQuery.data?.hasPassword && (
+              <div className="space-y-2">
+                <Label htmlFor="current-password">{t("currentPassword")}</Label>
+                <PasswordInput
+                  id="current-password"
+                  autoComplete="current-password"
+                  minLength={8}
+                  maxLength={72}
+                  required
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                />
+              </div>
+            )}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="new-password">{t("newPassword")}</Label>
+                <PasswordInput
+                  id="new-password"
+                  autoComplete="new-password"
+                  minLength={8}
+                  maxLength={72}
+                  required
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="confirm-new-password">{t("confirmNewPassword")}</Label>
+                <PasswordInput
+                  id="confirm-new-password"
+                  autoComplete="new-password"
+                  minLength={8}
+                  maxLength={72}
+                  required
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                />
+              </div>
+            </div>
+            <Button type="submit" disabled={passwordMutation.isPending || statusQuery.isLoading}>
+              {passwordMutation.isPending ? <Loader2 className="animate-spin" size={15} /> : null}
+              {statusQuery.data?.hasPassword ? t("passwordChange") : t("passwordCreate")}
+            </Button>
+          </form>
+        )}
+      </CardContent>
+    </Card>
+  );
 }
 
 export function ProfileStorePage() {
@@ -871,6 +980,7 @@ export function ProfileStorePage() {
               </div>
             </CardContent>
           </Card>
+          <PasswordSettingsCard />
         </div>
       </div>
       <PlanActivationModal
