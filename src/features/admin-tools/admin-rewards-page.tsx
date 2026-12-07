@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, Loader2, Search, SlidersHorizontal } from 'lucide-react';
+import { AlertTriangle, BarChart3, Loader2, Search, SlidersHorizontal, Trophy } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,9 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { PaginationControls } from '@/components/shared/pagination-controls';
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/providers/language-provider';
 import {
   adjustAdminRewardPoints,
+  getAdminRewardAnalytics,
   getAdminRewardTransactions,
   type AdminRewardTransaction,
 } from './admin-tools-api';
@@ -24,13 +26,19 @@ export function AdminRewardsPage() {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
   const [type, setType] = useState('all');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [page, setPage] = useState(1);
   const [selectedProducer, setSelectedProducer] = useState<AdminRewardTransaction['producer'] | null>(null);
   const [pointsDelta, setPointsDelta] = useState('');
   const [reason, setReason] = useState('');
   const query = useQuery({
-    queryKey: ['admin-reward-transactions', page, search, type],
-    queryFn: () => getAdminRewardTransactions({ page, q: search, type }),
+    queryKey: ['admin-reward-transactions', page, search, type, from, to],
+    queryFn: () => getAdminRewardTransactions({ page, q: search, type, from: from || undefined, to: to || undefined }),
+  });
+  const analytics = useQuery({
+    queryKey: ['admin-reward-analytics', from, to],
+    queryFn: () => getAdminRewardAnalytics({ from: from || undefined, to: to || undefined }),
   });
   const adjustment = useMutation({
     mutationFn: () => adjustAdminRewardPoints(selectedProducer!.id, Number(pointsDelta), reason),
@@ -45,6 +53,8 @@ export function AdminRewardsPage() {
     },
     onError: () => toast.error(t('rewardAdjustmentError')),
   });
+  const numberFormatter = new Intl.NumberFormat(language);
+  const chartTooltip = (value: number | string) => `${numberFormatter.format(Number(value))} ${t('points')}`;
 
   return (
     <div className="space-y-6">
@@ -52,6 +62,44 @@ export function AdminRewardsPage() {
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{t('rewardManagement')}</h1>
         <p className="mt-1 text-sm text-slate-500">{t('rewardManagementHint')}</p>
       </div>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div><CardTitle>{t('rewardAnalytics')}</CardTitle><p className="mt-1 text-xs text-slate-500">{t('rewardAnalyticsHint')}</p></div>
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="grid gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">{t('dateFrom')}<Input type="date" value={from} max={to || undefined} onChange={(event) => { setFrom(event.target.value); setPage(1); }} /></label>
+              <label className="grid gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">{t('dateTo')}<Input type="date" value={to} min={from || undefined} onChange={(event) => { setTo(event.target.value); setPage(1); }} /></label>
+              {(from || to) && <Button type="button" variant="outline" onClick={() => { setFrom(''); setTo(''); setPage(1); }}>{t('clearDates')}</Button>}
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {analytics.isLoading ? <div className="grid gap-4 lg:grid-cols-2"><div className="h-80 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" /><div className="h-80 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" /></div> : analytics.isError ? <p className="py-10 text-center text-sm text-red-600">{t('rewardAnalyticsError')}</p> : <div className="grid gap-6 lg:grid-cols-2">
+            <section className="min-w-0 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><Trophy size={17} className="text-amber-500" />{t('topRewardBalances')}</h2>
+              <p className="mt-1 text-xs text-slate-500">{t('topRewardBalancesHint')}</p>
+              {!analytics.data?.topBalances.length ? <p className="py-16 text-center text-sm text-slate-500">{t('noRewardAnalytics')}</p> : <div className="mt-4 h-72" aria-label={t('topRewardBalances')}><ResponsiveContainer width="100%" height="100%"><BarChart data={analytics.data.topBalances} layout="vertical" margin={{ top: 4, right: 18, bottom: 4, left: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="currentColor" className="text-slate-200 dark:text-slate-700" />
+                <XAxis type="number" tickFormatter={(value: number) => numberFormatter.format(value)} tick={{ fontSize: 11 }} />
+                <YAxis type="category" dataKey="displayName" width={105} tick={{ fontSize: 11 }} />
+                <Tooltip formatter={(value) => chartTooltip(String(value ?? 0))} />
+                <Bar dataKey="points" name={t('points')} fill="#6d4aff" radius={[0, 5, 5, 0]} />
+              </BarChart></ResponsiveContainer></div>}
+            </section>
+            <section className="min-w-0 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><BarChart3 size={17} className="text-brand-600" />{t('topRewardEarners')}</h2>
+              <p className="mt-1 text-xs text-slate-500">{t('topRewardEarnersHint')}</p>
+              {!analytics.data?.topEarners.length ? <p className="py-16 text-center text-sm text-slate-500">{t('noRewardAnalytics')}</p> : <div className="mt-4 h-72" aria-label={t('topRewardEarners')}><ResponsiveContainer width="100%" height="100%"><BarChart data={analytics.data.topEarners} layout="vertical" margin={{ top: 4, right: 18, bottom: 4, left: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="currentColor" className="text-slate-200 dark:text-slate-700" />
+                <XAxis type="number" tickFormatter={(value: number) => numberFormatter.format(value)} tick={{ fontSize: 11 }} />
+                <YAxis type="category" dataKey="displayName" width={105} tick={{ fontSize: 11 }} />
+                <Tooltip formatter={(value) => chartTooltip(String(value ?? 0))} />
+                <Bar dataKey="points" name={t('points')} fill="#10a77a" radius={[0, 5, 5, 0]} />
+              </BarChart></ResponsiveContainer></div>}
+            </section>
+          </div>}
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader className="flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

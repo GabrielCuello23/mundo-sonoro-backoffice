@@ -82,10 +82,21 @@ export async function getAdminRewardTransactions(params: {
   page: number;
   q: string;
   type: string;
+  from?: string;
+  to?: string;
 }) {
   return (await apiClient.get<PaginatedResponse<AdminRewardTransaction> & { summary: Array<{type: string; count: number; pointsDelta: number}> }>(
     '/admin/rewards', { params },
   )).data;
+}
+
+export interface AdminRewardAnalytics {
+  topBalances: Array<{ id: string; displayName: string; username: string | null; points: number }>;
+  topEarners: Array<{ id: string; displayName: string; username: string | null; points: number }>;
+}
+
+export async function getAdminRewardAnalytics(params: { from?: string; to?: string }) {
+  return (await apiClient.get<AdminRewardAnalytics>('/admin/rewards/analytics', { params })).data;
 }
 
 export async function adjustAdminRewardPoints(

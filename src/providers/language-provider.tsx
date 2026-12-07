@@ -36,6 +36,7 @@ const es: TranslationMap = {
   files: "Archivos",
   settings: "Configuración",
   profile: "Perfil y tienda",
+  profileOnly: "Perfil",
   licenses: "Presets de licencias",
   adminPanel: "Panel administrativo",
   toggleMenu: "Alternar menú",
@@ -122,6 +123,28 @@ const es: TranslationMap = {
     "Revisá productores, sus tiendas y el catálogo publicado.",
   producerList: "Listado de productores",
   producerListHint: "El nombre abre su perfil público en una nueva pestaña.",
+  totalProducers: "Productores totales",
+  paidMonthProducers: "Meses activos con pago",
+  codeAccessProducers: "Accesos activos con código",
+  verifiedEmails: "Emails verificados",
+  unverifiedEmails: "Emails sin verificar",
+  producerGrowth: "Crecimiento de productores",
+  lastSixMonths: "Registros por mes, últimos 6 meses",
+  producerActivity: "Actividad de productores",
+  liveSummary: "Resumen actualizado automáticamente",
+  activeTrials: "Pruebas activas",
+  publishedProducers: "Con beats publicados",
+  monthlyPlan: "Plan mensual",
+  proPlan: "Plan Pro",
+  updatedAt: "Actualizado",
+  paymentStatus: "Estado del pago",
+  allPaymentStatuses: "Todos los estados de pago",
+  paidMonth: "Mes pagado",
+  paidWithCode: "Acceso con código",
+  withoutActivePayment: "Sin pago activo",
+  emailVerification: "Verificación de email",
+  allStatuses: "Todos los estados",
+  manualFreeAccess: "Acceso gratuito asignado",
   noProducers: "No hay productores para mostrar",
   publishedBeatsCount: "beats publicados",
   since: "Desde",
@@ -211,6 +234,7 @@ const en: TranslationMap = {
   files: "Files",
   settings: "Settings",
   profile: "Profile and store",
+  profileOnly: "Profile",
   licenses: "License presets",
   adminPanel: "Admin panel",
   toggleMenu: "Toggle menu",
@@ -295,6 +319,28 @@ const en: TranslationMap = {
   producersDescription: "Review producers, their stores and published catalog.",
   producerList: "Producer list",
   producerListHint: "The name opens the public profile in a new tab.",
+  totalProducers: "Total producers",
+  paidMonthProducers: "Active paid months",
+  codeAccessProducers: "Active code access",
+  verifiedEmails: "Verified emails",
+  unverifiedEmails: "Unverified emails",
+  producerGrowth: "Producer growth",
+  lastSixMonths: "Registrations per month, last 6 months",
+  producerActivity: "Producer activity",
+  liveSummary: "Automatically refreshed summary",
+  activeTrials: "Active trials",
+  publishedProducers: "With published beats",
+  monthlyPlan: "Monthly plan",
+  proPlan: "Pro plan",
+  updatedAt: "Updated",
+  paymentStatus: "Payment status",
+  allPaymentStatuses: "All payment statuses",
+  paidMonth: "Paid month",
+  paidWithCode: "Code access",
+  withoutActivePayment: "No active payment",
+  emailVerification: "Email verification",
+  allStatuses: "All statuses",
+  manualFreeAccess: "Granted free access",
   noProducers: "No producers to display",
   publishedBeatsCount: "published beats",
   since: "Since",
@@ -373,6 +419,29 @@ const pt: TranslationMap = {
   files: "Arquivos",
   settings: "Configurações",
   profile: "Perfil e loja",
+  profileOnly: "Perfil",
+  totalProducers: "Total de produtores",
+  paidMonthProducers: "Meses ativos pagos",
+  codeAccessProducers: "Acessos ativos por código",
+  verifiedEmails: "E-mails verificados",
+  unverifiedEmails: "E-mails não verificados",
+  producerGrowth: "Crescimento de produtores",
+  lastSixMonths: "Cadastros por mês, últimos 6 meses",
+  producerActivity: "Atividade dos produtores",
+  liveSummary: "Resumo atualizado automaticamente",
+  activeTrials: "Testes ativos",
+  publishedProducers: "Com beats publicados",
+  monthlyPlan: "Plano mensal",
+  proPlan: "Plano Pro",
+  updatedAt: "Atualizado",
+  paymentStatus: "Status do pagamento",
+  allPaymentStatuses: "Todos os status de pagamento",
+  paidMonth: "Mês pago",
+  paidWithCode: "Acesso por código",
+  withoutActivePayment: "Sem pagamento ativo",
+  emailVerification: "Verificação de e-mail",
+  allStatuses: "Todos os status",
+  manualFreeAccess: "Acesso gratuito concedido",
   licenses: "Predefinições de licença",
   adminPanel: "Painel administrativo",
   logout: "Sair",
@@ -439,6 +508,29 @@ const it: TranslationMap = {
   files: "File",
   settings: "Impostazioni",
   profile: "Profilo e store",
+  profileOnly: "Profilo",
+  totalProducers: "Produttori totali",
+  paidMonthProducers: "Mesi attivi pagati",
+  codeAccessProducers: "Accessi attivi con codice",
+  verifiedEmails: "Email verificate",
+  unverifiedEmails: "Email non verificate",
+  producerGrowth: "Crescita dei produttori",
+  lastSixMonths: "Registrazioni mensili, ultimi 6 mesi",
+  producerActivity: "Attività dei produttori",
+  liveSummary: "Riepilogo aggiornato automaticamente",
+  activeTrials: "Prove attive",
+  publishedProducers: "Con beat pubblicati",
+  monthlyPlan: "Piano mensile",
+  proPlan: "Piano Pro",
+  updatedAt: "Aggiornato",
+  paymentStatus: "Stato del pagamento",
+  allPaymentStatuses: "Tutti gli stati di pagamento",
+  paidMonth: "Mese pagato",
+  paidWithCode: "Accesso con codice",
+  withoutActivePayment: "Senza pagamento attivo",
+  emailVerification: "Verifica email",
+  allStatuses: "Tutti gli stati",
+  manualFreeAccess: "Accesso gratuito assegnato",
   licenses: "Preset licenze",
   adminPanel: "Pannello amministrativo",
   logout: "Esci",
@@ -505,6 +597,29 @@ const de: TranslationMap = {
   files: "Dateien",
   settings: "Einstellungen",
   profile: "Profil und Store",
+  profileOnly: "Profil",
+  totalProducers: "Produzenten gesamt",
+  paidMonthProducers: "Aktive bezahlte Monate",
+  codeAccessProducers: "Aktive Code-Zugänge",
+  verifiedEmails: "Bestätigte E-Mails",
+  unverifiedEmails: "Unbestätigte E-Mails",
+  producerGrowth: "Wachstum der Produzenten",
+  lastSixMonths: "Registrierungen pro Monat, letzte 6 Monate",
+  producerActivity: "Produzentenaktivität",
+  liveSummary: "Automatisch aktualisierte Übersicht",
+  activeTrials: "Aktive Testphasen",
+  publishedProducers: "Mit veröffentlichten Beats",
+  monthlyPlan: "Monatsplan",
+  proPlan: "Pro-Plan",
+  updatedAt: "Aktualisiert",
+  paymentStatus: "Zahlungsstatus",
+  allPaymentStatuses: "Alle Zahlungsstatus",
+  paidMonth: "Bezahlter Monat",
+  paidWithCode: "Code-Zugang",
+  withoutActivePayment: "Keine aktive Zahlung",
+  emailVerification: "E-Mail-Bestätigung",
+  allStatuses: "Alle Status",
+  manualFreeAccess: "Manuell gewährter Gratiszugang",
   licenses: "Lizenzvorlagen",
   adminPanel: "Admin-Panel",
   logout: "Abmelden",
@@ -571,6 +686,29 @@ const fr: TranslationMap = {
   files: "Fichiers",
   settings: "Paramètres",
   profile: "Profil et boutique",
+  profileOnly: "Profil",
+  totalProducers: "Producteurs au total",
+  paidMonthProducers: "Mois actifs payés",
+  codeAccessProducers: "Accès actifs par code",
+  verifiedEmails: "E-mails vérifiés",
+  unverifiedEmails: "E-mails non vérifiés",
+  producerGrowth: "Croissance des producteurs",
+  lastSixMonths: "Inscriptions par mois, 6 derniers mois",
+  producerActivity: "Activité des producteurs",
+  liveSummary: "Résumé actualisé automatiquement",
+  activeTrials: "Essais actifs",
+  publishedProducers: "Avec des beats publiés",
+  monthlyPlan: "Forfait mensuel",
+  proPlan: "Forfait Pro",
+  updatedAt: "Mis à jour",
+  paymentStatus: "Statut du paiement",
+  allPaymentStatuses: "Tous les statuts de paiement",
+  paidMonth: "Mois payé",
+  paidWithCode: "Accès par code",
+  withoutActivePayment: "Aucun paiement actif",
+  emailVerification: "Vérification de l’e-mail",
+  allStatuses: "Tous les statuts",
+  manualFreeAccess: "Accès gratuit accordé",
   licenses: "Préréglages de licences",
   adminPanel: "Panneau d’administration",
   logout: "Se déconnecter",
@@ -3017,6 +3155,84 @@ Object.assign(extra.fr, {
   points: "points",
 });
 Object.assign(extra.es, {
+  rewardAnalytics: "Análisis de puntos",
+  rewardAnalyticsHint: "Compará el saldo actual con los puntos ganados en el período seleccionado.",
+  dateFrom: "Desde",
+  dateTo: "Hasta",
+  clearDates: "Limpiar fechas",
+  topRewardBalances: "Top 10 con más puntos",
+  topRewardBalancesHint: "Saldo actual de puntos por productor.",
+  topRewardEarners: "Top 10 que más ganaron",
+  topRewardEarnersHint: "Puntos positivos obtenidos durante el período seleccionado.",
+  noRewardAnalytics: "No hay datos de puntos para este período.",
+  rewardAnalyticsError: "No pudimos cargar los gráficos de puntos.",
+});
+Object.assign(extra.en, {
+  rewardAnalytics: "Points analytics",
+  rewardAnalyticsHint: "Compare current balances with points earned during the selected period.",
+  dateFrom: "From",
+  dateTo: "To",
+  clearDates: "Clear dates",
+  topRewardBalances: "Top 10 point balances",
+  topRewardBalancesHint: "Current points balance by producer.",
+  topRewardEarners: "Top 10 points earned",
+  topRewardEarnersHint: "Positive points earned during the selected period.",
+  noRewardAnalytics: "There is no points data for this period.",
+  rewardAnalyticsError: "We could not load the points charts.",
+});
+Object.assign(extra.pt, {
+  rewardAnalytics: "Análise de pontos",
+  rewardAnalyticsHint: "Compare os saldos atuais com os pontos ganhos no período selecionado.",
+  dateFrom: "De",
+  dateTo: "Até",
+  clearDates: "Limpar datas",
+  topRewardBalances: "Top 10 saldos de pontos",
+  topRewardBalancesHint: "Saldo atual de pontos por produtor.",
+  topRewardEarners: "Top 10 que mais ganharam",
+  topRewardEarnersHint: "Pontos positivos obtidos durante o período selecionado.",
+  noRewardAnalytics: "Não há dados de pontos para este período.",
+  rewardAnalyticsError: "Não foi possível carregar os gráficos de pontos.",
+});
+Object.assign(extra.it, {
+  rewardAnalytics: "Analisi dei punti",
+  rewardAnalyticsHint: "Confronta i saldi attuali con i punti guadagnati nel periodo selezionato.",
+  dateFrom: "Da",
+  dateTo: "A",
+  clearDates: "Cancella date",
+  topRewardBalances: "I 10 maggiori saldi punti",
+  topRewardBalancesHint: "Saldo punti attuale per produttore.",
+  topRewardEarners: "I 10 che hanno guadagnato di più",
+  topRewardEarnersHint: "Punti positivi ottenuti nel periodo selezionato.",
+  noRewardAnalytics: "Non ci sono dati punti per questo periodo.",
+  rewardAnalyticsError: "Impossibile caricare i grafici dei punti.",
+});
+Object.assign(extra.de, {
+  rewardAnalytics: "Punkteanalyse",
+  rewardAnalyticsHint: "Vergleiche aktuelle Punktestände mit den Punkten im ausgewählten Zeitraum.",
+  dateFrom: "Von",
+  dateTo: "Bis",
+  clearDates: "Daten löschen",
+  topRewardBalances: "Top 10 Punktestände",
+  topRewardBalancesHint: "Aktueller Punktestand je Produzent.",
+  topRewardEarners: "Top 10 verdiente Punkte",
+  topRewardEarnersHint: "Im ausgewählten Zeitraum erhaltene positive Punkte.",
+  noRewardAnalytics: "Für diesen Zeitraum gibt es keine Punktedaten.",
+  rewardAnalyticsError: "Die Punkte-Diagramme konnten nicht geladen werden.",
+});
+Object.assign(extra.fr, {
+  rewardAnalytics: "Analyse des points",
+  rewardAnalyticsHint: "Comparez les soldes actuels aux points gagnés sur la période sélectionnée.",
+  dateFrom: "Du",
+  dateTo: "Au",
+  clearDates: "Effacer les dates",
+  topRewardBalances: "Top 10 des soldes de points",
+  topRewardBalancesHint: "Solde actuel de points par producteur.",
+  topRewardEarners: "Top 10 des gains de points",
+  topRewardEarnersHint: "Points positifs obtenus pendant la période sélectionnée.",
+  noRewardAnalytics: "Aucune donnée de points pour cette période.",
+  rewardAnalyticsError: "Impossible de charger les graphiques de points.",
+});
+Object.assign(extra.es, {
   memberships: "Membresías",
   membershipsDescription:
     "Creá planes recurrentes, beneficios por nivel y contenido exclusivo para tu comunidad.",
@@ -4283,105 +4499,539 @@ for (const language of ["es", "en", "pt", "it", "de", "fr"] as const) {
   Object.assign(extra[language], catalogCountCopy[language]);
 }
 
-const warnedMissingTranslations = new Set<string>();
-
-function resolveTranslation(
-  language: Language,
-  key: string,
-  fallback?: string,
-): string {
-  const translated =
-    featureTranslations[language][key] ??
-    freeAccessTranslations[language][key] ??
-    extra[language][key] ??
-    translations[language][key];
-  if (translated) return translated;
-
-  const spanish =
-    featureTranslations.es[key] ??
-    freeAccessTranslations.es[key] ??
-    extra.es[key] ??
-    translations.es[key];
-  if (spanish) {
-    if (language !== "es" && import.meta.env?.DEV) {
-      const warningKey = `${language}:${key}`;
-      if (!warnedMissingTranslations.has(warningKey)) {
-        warnedMissingTranslations.add(warningKey);
-        console.warn(
-          `[i18n] Falta traducción ${warningKey}; se usa español como fallback.`,
-        );
-      }
-    }
-    return spanish;
-  }
-
-  return fallback ?? key;
-}
-
-type LanguageContextValue = {
-  language: Language;
-  setLanguage: (language: Language) => void;
-  t: (key: string, fallback?: string) => string;
+const assistantEnhancements: Record<Language, TranslationMap> = {
+  es: {
+    assistantHistory: "Conversaciones",
+    assistantNewChat: "Nuevo chat",
+    assistantUntitledChat: "Conversación sin título",
+    assistantNoHistory: "Todavía no hay conversaciones guardadas.",
+    assistantExpand: "Ampliar asistente",
+    assistantMinimize: "Reducir asistente",
+    assistantDataSource: "Datos del panel",
+    assistantOpenSource: "Ver fuente",
+    assistantConfirm: "Confirmar y guardar",
+    assistantConfirmCommand: "Confirmar",
+    assistantCancelCommand: "Cancelar",
+    assistantConfirmationPending: "Hay una acción pendiente de confirmación.",
+    assistantSuggestionCatalog: "Ayudame con el catálogo",
+    assistantSuggestionReviews: "¿Cuántas revisiones están pendientes?",
+    assistantSuggestionHelp: "¿Qué puedo hacer desde acá?",
+    assistantSuggestionOrders: "Mostrame las órdenes pendientes",
+    assistantSuggestionActivity: "Resumí la actividad reciente",
+    assistantSuggestionRanking: "Mostrame el ranking actual",
+    assistantStatGrossRevenue: "Ingresos brutos",
+    assistantStatRevenueChange: "Cambio de ingresos",
+    assistantStatOrders: "Órdenes pagadas",
+    assistantStatOrdersChange: "Cambio de órdenes",
+    assistantStatPublishedBeats: "Beats publicados",
+    assistantStatPendingReviews: "Revisiones pendientes",
+    assistantStatPendingOrders: "Órdenes pendientes",
+    assistantStatSales: "Ventas",
+    assistantStatPlays: "Reproducciones",
+    assistantStatLikedBeats: "Beats guardados",
+    assistantStatFavoriteProducers: "Productores favoritos",
+    assistantStatValue: "Dato",
+    rewardAdjustmentSaved: "Ajuste de puntos guardado.",
+    rewardAdjustmentError: "No pudimos ajustar los puntos.",
+    rewardManagement: "Administración de recompensas",
+    rewardManagementHint: "Revisá el historial de puntos y corregí saldos con un motivo registrado.",
+    rewardLedger: "Historial de puntos",
+    rewardLedgerHint: "Movimientos con su productor, fecha y evidencia relacionada.",
+    searchRewardActivity: "Buscar productor o movimiento…",
+    filterRewardActivity: "Filtrar movimientos de puntos",
+    allActivity: "Todos los movimientos",
+    rewardActivityError: "No pudimos cargar los movimientos de puntos.",
+    noRewardActivity: "Todavía no hay movimientos de puntos.",
+    activity: "Actividad",
+    rewardEvidence: "Evidencia",
+    pointsBalance: "Saldo de puntos",
+    reviewRewardActivity: "Revisá este movimiento",
+    noOrderEvidence: "Sin orden asociada",
+    adjustPoints: "Ajustar puntos",
+    pointsDelta: "Cambio de puntos",
+    pointsDeltaHint: "Usá un valor positivo o negativo",
+    adjustmentReason: "Motivo del ajuste",
+    saveAdjustment: "Guardar ajuste",
+    rewardType_REFERRAL_PURCHASE: "Compra referida",
+    rewardType_DAILY_SPIN: "Ruleta diaria",
+    rewardType_MONTH_REDEEMED: "Mes canjeado",
+    rewardType_ADMIN_ADJUSTMENT: "Ajuste administrativo",
+    moderationDecisionError: "No pudimos guardar la decisión de moderación.",
+    moderation: "Moderación de beats",
+    moderationHint: "Revisá las publicaciones pendientes y consultá el historial de decisiones.",
+    pendingBeatReview: "Beats pendientes de revisión",
+    draftsReviewNote: "Los borradores aparecen aquí para su aprobación o rechazo.",
+    searchModeration: "Buscar beat o productor…",
+    moderationLoadError: "No pudimos cargar la cola de moderación.",
+    noPendingBeats: "No hay beats pendientes de revisión.",
+    enabled: "Activa",
+    disabled: "Desactivada",
+    previewUnavailable: "No hay una vista previa de audio disponible.",
+    approveBeat: "Aprobar beat",
+    rejectBeat: "Rechazar beat",
+    moderationHistory: "Historial de moderación",
+    moderationHistoryHint: "Decisiones registradas para las publicaciones.",
+    noModerationHistory: "Todavía no hay decisiones de moderación.",
+    approved: "Aprobado",
+    unknownProducer: "Productor desconocido",
+    systemActor: "Sistema",
+    decisionReason: "Motivo de la decisión",
+    decisionReasonHint: "Explicá el motivo (mínimo 5 caracteres)",
+    saveDecision: "Guardar decisión",
+    auditLog: "Registro de auditoría",
+    auditLogHint: "Consultá las acciones administrativas y los cambios registrados.",
+    adminActivity: "Actividad administrativa",
+    adminActivityHint: "Eventos recientes con usuario, módulo y detalle asociado.",
+    searchAudit: "Buscar acción, usuario o entidad…",
+    filterAuditEntity: "Filtrar por tipo de entidad",
+    allEntities: "Todas las entidades",
+    auditLoadError: "No pudimos cargar el registro de auditoría.",
+    noAuditEntries: "Todavía no hay eventos de auditoría.",
+  },
+  en: {
+    assistantHistory: "Conversations",
+    assistantNewChat: "New chat",
+    assistantUntitledChat: "Untitled conversation",
+    assistantNoHistory: "There are no saved conversations yet.",
+    assistantExpand: "Expand assistant",
+    assistantMinimize: "Minimize assistant",
+    assistantDataSource: "Dashboard data",
+    assistantOpenSource: "View source",
+    assistantConfirm: "Confirm and save",
+    assistantConfirmCommand: "Confirm",
+    assistantCancelCommand: "Cancel",
+    assistantConfirmationPending: "An action is waiting for confirmation.",
+    assistantSuggestionCatalog: "Help me with the catalog",
+    assistantSuggestionReviews: "How many reviews are pending?",
+    assistantSuggestionHelp: "What can I do from here?",
+    assistantSuggestionOrders: "Show pending orders",
+    assistantSuggestionActivity: "Summarize recent activity",
+    assistantSuggestionRanking: "Show me the current ranking",
+    assistantStatGrossRevenue: "Gross revenue",
+    assistantStatRevenueChange: "Revenue change",
+    assistantStatOrders: "Paid orders",
+    assistantStatOrdersChange: "Order change",
+    assistantStatPublishedBeats: "Published beats",
+    assistantStatPendingReviews: "Pending reviews",
+    assistantStatPendingOrders: "Pending orders",
+    assistantStatSales: "Sales",
+    assistantStatPlays: "Plays",
+    assistantStatLikedBeats: "Saved beats",
+    assistantStatFavoriteProducers: "Favorite producers",
+    assistantStatValue: "Value",
+    rewardAdjustmentSaved: "Points adjustment saved.",
+    rewardAdjustmentError: "We could not adjust the points.",
+    rewardManagement: "Rewards management",
+    rewardManagementHint: "Review point history and correct balances with a recorded reason.",
+    rewardLedger: "Points ledger",
+    rewardLedgerHint: "Transactions with producer, date, and related evidence.",
+    searchRewardActivity: "Search producer or transaction…",
+    filterRewardActivity: "Filter point transactions",
+    allActivity: "All transactions",
+    rewardActivityError: "We could not load point transactions.",
+    noRewardActivity: "There are no point transactions yet.",
+    activity: "Activity",
+    rewardEvidence: "Evidence",
+    pointsBalance: "Points balance",
+    reviewRewardActivity: "Review this transaction",
+    noOrderEvidence: "No linked order",
+    adjustPoints: "Adjust points",
+    pointsDelta: "Point adjustment",
+    pointsDeltaHint: "Enter a positive or negative value",
+    adjustmentReason: "Reason for adjustment",
+    saveAdjustment: "Save adjustment",
+    rewardType_REFERRAL_PURCHASE: "Referral purchase",
+    rewardType_DAILY_SPIN: "Daily spin",
+    rewardType_MONTH_REDEEMED: "Redeemed month",
+    rewardType_ADMIN_ADJUSTMENT: "Admin adjustment",
+    moderationDecisionError: "We could not save the moderation decision.",
+    moderation: "Beat moderation",
+    moderationHint: "Review pending submissions and check the decision history.",
+    pendingBeatReview: "Beats awaiting review",
+    draftsReviewNote: "Drafts appear here for approval or rejection.",
+    searchModeration: "Search beat or producer…",
+    moderationLoadError: "We could not load the moderation queue.",
+    noPendingBeats: "There are no beats awaiting review.",
+    enabled: "Enabled",
+    disabled: "Disabled",
+    previewUnavailable: "No audio preview is available.",
+    approveBeat: "Approve beat",
+    rejectBeat: "Reject beat",
+    moderationHistory: "Moderation history",
+    moderationHistoryHint: "Recorded decisions for submissions.",
+    noModerationHistory: "There are no moderation decisions yet.",
+    approved: "Approved",
+    unknownProducer: "Unknown producer",
+    systemActor: "System",
+    decisionReason: "Decision reason",
+    decisionReasonHint: "Explain the reason (at least 5 characters)",
+    saveDecision: "Save decision",
+    auditLog: "Audit log",
+    auditLogHint: "Review administrative actions and recorded changes.",
+    adminActivity: "Administrative activity",
+    adminActivityHint: "Recent events with user, module, and related details.",
+    searchAudit: "Search action, user, or entity…",
+    filterAuditEntity: "Filter by entity type",
+    allEntities: "All entities",
+    auditLoadError: "We could not load the audit log.",
+    noAuditEntries: "There are no audit events yet.",
+  },
+  pt: {
+    assistantHistory: "Conversas",
+    assistantNewChat: "Nova conversa",
+    assistantUntitledChat: "Conversa sem título",
+    assistantNoHistory: "Ainda não há conversas salvas.",
+    assistantExpand: "Ampliar assistente",
+    assistantMinimize: "Reduzir assistente",
+    assistantDataSource: "Dados do painel",
+    assistantOpenSource: "Ver fonte",
+    assistantConfirm: "Confirmar e salvar",
+    assistantConfirmCommand: "Confirmar",
+    assistantCancelCommand: "Cancelar",
+    assistantConfirmationPending: "Há uma ação aguardando confirmação.",
+    assistantSuggestionCatalog: "Ajude-me com o catálogo",
+    assistantSuggestionReviews: "Quantas revisões estão pendentes?",
+    assistantSuggestionHelp: "O que posso fazer aqui?",
+    assistantSuggestionOrders: "Mostre os pedidos pendentes",
+    assistantSuggestionActivity: "Resuma a atividade recente",
+    assistantSuggestionRanking: "Mostre o ranking atual",
+    assistantStatGrossRevenue: "Receita bruta",
+    assistantStatRevenueChange: "Variação da receita",
+    assistantStatOrders: "Pedidos pagos",
+    assistantStatOrdersChange: "Variação de pedidos",
+    assistantStatPublishedBeats: "Beats publicados",
+    assistantStatPendingReviews: "Revisões pendentes",
+    assistantStatPendingOrders: "Pedidos pendentes",
+    assistantStatSales: "Vendas",
+    assistantStatPlays: "Reproduções",
+    assistantStatLikedBeats: "Beats salvos",
+    assistantStatFavoriteProducers: "Produtores favoritos",
+    assistantStatValue: "Valor",
+    rewardAdjustmentSaved: "Ajuste de pontos salvo.",
+    rewardAdjustmentError: "Não foi possível ajustar os pontos.",
+    rewardManagement: "Gestão de recompensas",
+    rewardManagementHint: "Consulte o histórico de pontos e corrija saldos com um motivo registrado.",
+    rewardLedger: "Histórico de pontos",
+    rewardLedgerHint: "Movimentações com produtor, data e evidências relacionadas.",
+    searchRewardActivity: "Buscar produtor ou movimentação…",
+    filterRewardActivity: "Filtrar movimentações de pontos",
+    allActivity: "Todas as movimentações",
+    rewardActivityError: "Não foi possível carregar as movimentações de pontos.",
+    noRewardActivity: "Ainda não há movimentações de pontos.",
+    activity: "Atividade",
+    rewardEvidence: "Evidência",
+    pointsBalance: "Saldo de pontos",
+    reviewRewardActivity: "Revise esta movimentação",
+    noOrderEvidence: "Sem pedido associado",
+    adjustPoints: "Ajustar pontos",
+    pointsDelta: "Alteração de pontos",
+    pointsDeltaHint: "Informe um valor positivo ou negativo",
+    adjustmentReason: "Motivo do ajuste",
+    saveAdjustment: "Salvar ajuste",
+    rewardType_REFERRAL_PURCHASE: "Compra indicada",
+    rewardType_DAILY_SPIN: "Roleta diária",
+    rewardType_MONTH_REDEEMED: "Mês resgatado",
+    rewardType_ADMIN_ADJUSTMENT: "Ajuste administrativo",
+    moderationDecisionError: "Não foi possível salvar a decisão de moderação.",
+    moderation: "Moderação de beats",
+    moderationHint: "Revise os envios pendentes e consulte o histórico de decisões.",
+    pendingBeatReview: "Beats aguardando revisão",
+    draftsReviewNote: "Os rascunhos aparecem aqui para aprovação ou rejeição.",
+    searchModeration: "Buscar beat ou produtor…",
+    moderationLoadError: "Não foi possível carregar a fila de moderação.",
+    noPendingBeats: "Não há beats aguardando revisão.",
+    enabled: "Ativa",
+    disabled: "Desativada",
+    previewUnavailable: "Não há prévia de áudio disponível.",
+    approveBeat: "Aprovar beat",
+    rejectBeat: "Rejeitar beat",
+    moderationHistory: "Histórico de moderação",
+    moderationHistoryHint: "Decisões registradas para os envios.",
+    noModerationHistory: "Ainda não há decisões de moderação.",
+    approved: "Aprovado",
+    unknownProducer: "Produtor desconhecido",
+    systemActor: "Sistema",
+    decisionReason: "Motivo da decisão",
+    decisionReasonHint: "Explique o motivo (mínimo de 5 caracteres)",
+    saveDecision: "Salvar decisão",
+    auditLog: "Registro de auditoria",
+    auditLogHint: "Consulte as ações administrativas e as alterações registradas.",
+    adminActivity: "Atividade administrativa",
+    adminActivityHint: "Eventos recentes com usuário, módulo e detalhes relacionados.",
+    searchAudit: "Buscar ação, usuário ou entidade…",
+    filterAuditEntity: "Filtrar por tipo de entidade",
+    allEntities: "Todas as entidades",
+    auditLoadError: "Não foi possível carregar o registro de auditoria.",
+    noAuditEntries: "Ainda não há eventos de auditoria.",
+  },
+  it: {
+    assistantHistory: "Conversazioni",
+    assistantNewChat: "Nuova chat",
+    assistantUntitledChat: "Conversazione senza titolo",
+    assistantNoHistory: "Non ci sono ancora conversazioni salvate.",
+    assistantExpand: "Espandi assistente",
+    assistantMinimize: "Riduci assistente",
+    assistantDataSource: "Dati della dashboard",
+    assistantOpenSource: "Visualizza fonte",
+    assistantConfirm: "Conferma e salva",
+    assistantConfirmCommand: "Conferma",
+    assistantCancelCommand: "Annulla",
+    assistantConfirmationPending: "Un’azione è in attesa di conferma.",
+    assistantSuggestionCatalog: "Aiutami con il catalogo",
+    assistantSuggestionReviews: "Quante revisioni sono in sospeso?",
+    assistantSuggestionHelp: "Cosa posso fare da qui?",
+    assistantSuggestionOrders: "Mostrami gli ordini in sospeso",
+    assistantSuggestionActivity: "Riassumi l’attività recente",
+    assistantSuggestionRanking: "Mostrami la classifica attuale",
+    assistantStatGrossRevenue: "Ricavi lordi",
+    assistantStatRevenueChange: "Variazione dei ricavi",
+    assistantStatOrders: "Ordini pagati",
+    assistantStatOrdersChange: "Variazione degli ordini",
+    assistantStatPublishedBeats: "Beat pubblicati",
+    assistantStatPendingReviews: "Revisioni in sospeso",
+    assistantStatPendingOrders: "Ordini in sospeso",
+    assistantStatSales: "Vendite",
+    assistantStatPlays: "Riproduzioni",
+    assistantStatLikedBeats: "Beat salvati",
+    assistantStatFavoriteProducers: "Produttori preferiti",
+    assistantStatValue: "Dato",
+    rewardAdjustmentSaved: "Modifica dei punti salvata.",
+    rewardAdjustmentError: "Impossibile modificare i punti.",
+    rewardManagement: "Gestione dei premi",
+    rewardManagementHint: "Consulta lo storico dei punti e correggi i saldi indicando il motivo.",
+    rewardLedger: "Storico dei punti",
+    rewardLedgerHint: "Movimenti con produttore, data e prove collegate.",
+    searchRewardActivity: "Cerca produttore o movimento…",
+    filterRewardActivity: "Filtra i movimenti dei punti",
+    allActivity: "Tutti i movimenti",
+    rewardActivityError: "Impossibile caricare i movimenti dei punti.",
+    noRewardActivity: "Non ci sono ancora movimenti dei punti.",
+    activity: "Attività",
+    rewardEvidence: "Prova",
+    pointsBalance: "Saldo punti",
+    reviewRewardActivity: "Controlla questo movimento",
+    noOrderEvidence: "Nessun ordine collegato",
+    adjustPoints: "Modifica punti",
+    pointsDelta: "Variazione punti",
+    pointsDeltaHint: "Inserisci un valore positivo o negativo",
+    adjustmentReason: "Motivo della modifica",
+    saveAdjustment: "Salva modifica",
+    rewardType_REFERRAL_PURCHASE: "Acquisto da referral",
+    rewardType_DAILY_SPIN: "Ruota giornaliera",
+    rewardType_MONTH_REDEEMED: "Mese riscattato",
+    rewardType_ADMIN_ADJUSTMENT: "Modifica amministrativa",
+    moderationDecisionError: "Impossibile salvare la decisione di moderazione.",
+    moderation: "Moderazione dei beat",
+    moderationHint: "Esamina gli invii in attesa e consulta lo storico delle decisioni.",
+    pendingBeatReview: "Beat in attesa di revisione",
+    draftsReviewNote: "Le bozze sono qui per essere approvate o rifiutate.",
+    searchModeration: "Cerca beat o produttore…",
+    moderationLoadError: "Impossibile caricare la coda di moderazione.",
+    noPendingBeats: "Non ci sono beat in attesa di revisione.",
+    enabled: "Attiva",
+    disabled: "Disattivata",
+    previewUnavailable: "Nessuna anteprima audio disponibile.",
+    approveBeat: "Approva beat",
+    rejectBeat: "Rifiuta beat",
+    moderationHistory: "Storico della moderazione",
+    moderationHistoryHint: "Decisioni registrate per gli invii.",
+    noModerationHistory: "Non ci sono ancora decisioni di moderazione.",
+    approved: "Approvato",
+    unknownProducer: "Produttore sconosciuto",
+    systemActor: "Sistema",
+    decisionReason: "Motivo della decisione",
+    decisionReasonHint: "Spiega il motivo (almeno 5 caratteri)",
+    saveDecision: "Salva decisione",
+    auditLog: "Registro di controllo",
+    auditLogHint: "Consulta le azioni amministrative e le modifiche registrate.",
+    adminActivity: "Attività amministrativa",
+    adminActivityHint: "Eventi recenti con utente, modulo e dettagli associati.",
+    searchAudit: "Cerca azione, utente o entità…",
+    filterAuditEntity: "Filtra per tipo di entità",
+    allEntities: "Tutte le entità",
+    auditLoadError: "Impossibile caricare il registro di controllo.",
+    noAuditEntries: "Non ci sono ancora eventi di controllo.",
+  },
+  de: {
+    assistantHistory: "Unterhaltungen",
+    assistantNewChat: "Neuer Chat",
+    assistantUntitledChat: "Unbenanntes Gespräch",
+    assistantNoHistory: "Es gibt noch keine gespeicherten Unterhaltungen.",
+    assistantExpand: "Assistent vergrößern",
+    assistantMinimize: "Assistent verkleinern",
+    assistantDataSource: "Dashboard-Daten",
+    assistantOpenSource: "Quelle öffnen",
+    assistantConfirm: "Bestätigen und speichern",
+    assistantConfirmCommand: "Bestätigen",
+    assistantCancelCommand: "Abbrechen",
+    assistantConfirmationPending: "Eine Aktion wartet auf Bestätigung.",
+    assistantSuggestionCatalog: "Hilf mir mit dem Katalog",
+    assistantSuggestionReviews: "Wie viele Prüfungen sind offen?",
+    assistantSuggestionHelp: "Was kann ich hier tun?",
+    assistantSuggestionOrders: "Zeige offene Bestellungen",
+    assistantSuggestionActivity: "Fasse die letzten Aktivitäten zusammen",
+    assistantSuggestionRanking: "Zeige die aktuelle Rangliste",
+    assistantStatGrossRevenue: "Bruttoumsatz",
+    assistantStatRevenueChange: "Umsatzänderung",
+    assistantStatOrders: "Bezahlte Bestellungen",
+    assistantStatOrdersChange: "Bestelländerung",
+    assistantStatPublishedBeats: "Veröffentlichte Beats",
+    assistantStatPendingReviews: "Ausstehende Prüfungen",
+    assistantStatPendingOrders: "Ausstehende Bestellungen",
+    assistantStatSales: "Verkäufe",
+    assistantStatPlays: "Wiedergaben",
+    assistantStatLikedBeats: "Gespeicherte Beats",
+    assistantStatFavoriteProducers: "Lieblingsproduzenten",
+    assistantStatValue: "Wert",
+    rewardAdjustmentSaved: "Punkteanpassung gespeichert.",
+    rewardAdjustmentError: "Punkte konnten nicht angepasst werden.",
+    rewardManagement: "Prämienverwaltung",
+    rewardManagementHint: "Prüfe den Punktestand und passe ihn mit dokumentiertem Grund an.",
+    rewardLedger: "Punkteverlauf",
+    rewardLedgerHint: "Transaktionen mit Produzent, Datum und zugehörigen Belegen.",
+    searchRewardActivity: "Produzent oder Transaktion suchen…",
+    filterRewardActivity: "Punktetransaktionen filtern",
+    allActivity: "Alle Transaktionen",
+    rewardActivityError: "Punktetransaktionen konnten nicht geladen werden.",
+    noRewardActivity: "Es gibt noch keine Punktetransaktionen.",
+    activity: "Aktivität",
+    rewardEvidence: "Beleg",
+    pointsBalance: "Punktestand",
+    reviewRewardActivity: "Diese Transaktion prüfen",
+    noOrderEvidence: "Keine verknüpfte Bestellung",
+    adjustPoints: "Punkte anpassen",
+    pointsDelta: "Punkteänderung",
+    pointsDeltaHint: "Positiven oder negativen Wert eingeben",
+    adjustmentReason: "Grund der Anpassung",
+    saveAdjustment: "Anpassung speichern",
+    rewardType_REFERRAL_PURCHASE: "Empfehlungskauf",
+    rewardType_DAILY_SPIN: "Tägliches Glücksrad",
+    rewardType_MONTH_REDEEMED: "Eingelöster Monat",
+    rewardType_ADMIN_ADJUSTMENT: "Administrative Anpassung",
+    moderationDecisionError: "Die Moderationsentscheidung konnte nicht gespeichert werden.",
+    moderation: "Beat-Moderation",
+    moderationHint: "Prüfe ausstehende Einreichungen und den Verlauf der Entscheidungen.",
+    pendingBeatReview: "Beats zur Prüfung",
+    draftsReviewNote: "Entwürfe können hier genehmigt oder abgelehnt werden.",
+    searchModeration: "Beat oder Produzent suchen…",
+    moderationLoadError: "Die Moderationswarteschlange konnte nicht geladen werden.",
+    noPendingBeats: "Es gibt keine Beats zur Prüfung.",
+    enabled: "Aktiviert",
+    disabled: "Deaktiviert",
+    previewUnavailable: "Keine Audiovorschau verfügbar.",
+    approveBeat: "Beat genehmigen",
+    rejectBeat: "Beat ablehnen",
+    moderationHistory: "Moderationsverlauf",
+    moderationHistoryHint: "Gespeicherte Entscheidungen zu Einreichungen.",
+    noModerationHistory: "Es gibt noch keine Moderationsentscheidungen.",
+    approved: "Genehmigt",
+    unknownProducer: "Unbekannter Produzent",
+    systemActor: "System",
+    decisionReason: "Grund der Entscheidung",
+    decisionReasonHint: "Begründung eingeben (mindestens 5 Zeichen)",
+    saveDecision: "Entscheidung speichern",
+    auditLog: "Auditprotokoll",
+    auditLogHint: "Prüfe administrative Aktionen und protokollierte Änderungen.",
+    adminActivity: "Administrative Aktivität",
+    adminActivityHint: "Aktuelle Ereignisse mit Nutzer, Modul und zugehörigen Details.",
+    searchAudit: "Aktion, Nutzer oder Entität suchen…",
+    filterAuditEntity: "Nach Entitätstyp filtern",
+    allEntities: "Alle Entitäten",
+    auditLoadError: "Das Auditprotokoll konnte nicht geladen werden.",
+    noAuditEntries: "Es gibt noch keine Auditereignisse.",
+  },
+  fr: {
+    assistantHistory: "Conversations",
+    assistantNewChat: "Nouvelle conversation",
+    assistantUntitledChat: "Conversation sans titre",
+    assistantNoHistory: "Aucune conversation enregistrée pour le moment.",
+    assistantExpand: "Agrandir l’assistant",
+    assistantMinimize: "Réduire l’assistant",
+    assistantDataSource: "Données du tableau de bord",
+    assistantOpenSource: "Voir la source",
+    assistantConfirm: "Confirmer et enregistrer",
+    assistantConfirmCommand: "Confirmer",
+    assistantCancelCommand: "Annuler",
+    assistantConfirmationPending: "Une action attend votre confirmation.",
+    assistantSuggestionCatalog: "Aidez-moi avec le catalogue",
+    assistantSuggestionReviews: "Combien de révisions sont en attente ?",
+    assistantSuggestionHelp: "Que puis-je faire ici ?",
+    assistantSuggestionOrders: "Afficher les commandes en attente",
+    assistantSuggestionActivity: "Résumer l’activité récente",
+    assistantSuggestionRanking: "Afficher le classement actuel",
+    assistantStatGrossRevenue: "Revenus bruts",
+    assistantStatRevenueChange: "Évolution des revenus",
+    assistantStatOrders: "Commandes payées",
+    assistantStatOrdersChange: "Évolution des commandes",
+    assistantStatPublishedBeats: "Beats publiés",
+    assistantStatPendingReviews: "Révisions en attente",
+    assistantStatPendingOrders: "Commandes en attente",
+    assistantStatSales: "Ventes",
+    assistantStatPlays: "Écoutes",
+    assistantStatLikedBeats: "Beats enregistrés",
+    assistantStatFavoriteProducers: "Producteurs favoris",
+    assistantStatValue: "Valeur",
+    rewardAdjustmentSaved: "Ajustement des points enregistré.",
+    rewardAdjustmentError: "Impossible d’ajuster les points.",
+    rewardManagement: "Gestion des récompenses",
+    rewardManagementHint: "Consultez l’historique des points et corrigez les soldes en indiquant un motif.",
+    rewardLedger: "Historique des points",
+    rewardLedgerHint: "Mouvements avec producteur, date et justificatifs associés.",
+    searchRewardActivity: "Rechercher un producteur ou un mouvement…",
+    filterRewardActivity: "Filtrer les mouvements de points",
+    allActivity: "Tous les mouvements",
+    rewardActivityError: "Impossible de charger les mouvements de points.",
+    noRewardActivity: "Aucun mouvement de points pour le moment.",
+    activity: "Activité",
+    rewardEvidence: "Justificatif",
+    pointsBalance: "Solde de points",
+    reviewRewardActivity: "Vérifier ce mouvement",
+    noOrderEvidence: "Aucune commande associée",
+    adjustPoints: "Ajuster les points",
+    pointsDelta: "Variation des points",
+    pointsDeltaHint: "Saisissez une valeur positive ou négative",
+    adjustmentReason: "Motif de l’ajustement",
+    saveAdjustment: "Enregistrer l’ajustement",
+    rewardType_REFERRAL_PURCHASE: "Achat par parrainage",
+    rewardType_DAILY_SPIN: "Roue quotidienne",
+    rewardType_MONTH_REDEEMED: "Mois utilisé",
+    rewardType_ADMIN_ADJUSTMENT: "Ajustement administratif",
+    moderationDecisionError: "Impossible d’enregistrer la décision de modération.",
+    moderation: "Modération des beats",
+    moderationHint: "Examinez les publications en attente et consultez l’historique des décisions.",
+    pendingBeatReview: "Beats à examiner",
+    draftsReviewNote: "Les brouillons peuvent être approuvés ou refusés ici.",
+    searchModeration: "Rechercher un beat ou un producteur…",
+    moderationLoadError: "Impossible de charger la file de modération.",
+    noPendingBeats: "Aucun beat en attente d’examen.",
+    enabled: "Activée",
+    disabled: "Désactivée",
+    previewUnavailable: "Aucun aperçu audio n’est disponible.",
+    approveBeat: "Approuver le beat",
+    rejectBeat: "Refuser le beat",
+    moderationHistory: "Historique de modération",
+    moderationHistoryHint: "Décisions enregistrées pour les publications.",
+    noModerationHistory: "Aucune décision de modération pour le moment.",
+    approved: "Approuvé",
+    unknownProducer: "Producteur inconnu",
+    systemActor: "Système",
+    decisionReason: "Motif de la décision",
+    decisionReasonHint: "Expliquez le motif (5 caractères minimum)",
+    saveDecision: "Enregistrer la décision",
+    auditLog: "Journal d’audit",
+    auditLogHint: "Consultez les actions administratives et les modifications enregistrées.",
+    adminActivity: "Activité administrative",
+    adminActivityHint: "Événements récents avec utilisateur, module et détails associés.",
+    searchAudit: "Rechercher une action, un utilisateur ou une entité…",
+    filterAuditEntity: "Filtrer par type d’entité",
+    allEntities: "Toutes les entités",
+    auditLoadError: "Impossible de charger le journal d’audit.",
+    noAuditEntries: "Aucun événement d’audit pour le moment.",
+  },
 };
-const LanguageContext = createContext<LanguageContextValue | null>(null);
-function storedLanguage(): Language {
-  const cookie = document.cookie
-    .split("; ")
-    .find((item) => item.startsWith("mundo-sonoro-language="))
-    ?.split("=")[1];
-  return languages.some((item) => item.code === cookie)
-    ? (cookie as Language)
-    : "es";
-}
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("es");
-  useEffect(() => setLanguage(storedLanguage()), []);
-  useEffect(() => {
-    document.cookie = `mundo-sonoro-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    document.documentElement.lang = language;
-    window.localStorage.setItem("mundo-sonoro-language", language);
-  }, [language]);
-  const value = useMemo(
-    () => ({
-      language,
-      setLanguage,
-      t: (key: string, fallback?: string) =>
-        resolveTranslation(language, key, fallback),
-    }),
-    [language],
-  );
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  );
-}
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context)
-    throw new Error("useLanguage debe usarse dentro de LanguageProvider");
-  return context;
-}
-export function LanguageSwitcher() {
-  const { language, setLanguage, t } = useLanguage();
-  return (
-    <label className="inline-flex items-center">
-      <span className="sr-only">{t("language")}</span>
-      <select
-        aria-label={t("language")}
-        value={language}
-        onChange={(event) => setLanguage(event.target.value as Language)}
-        className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-      >
-        {languages.map((item) => (
-          <option key={item.code} value={item.code}>
-            {item.nativeLabel} · {item.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
+for (const language of languages)
+  Object.assign(extra[language.code], assistantEnhancements[language.code]);
+
 const superadminToolsCopy: Record<Language, TranslationMap> = {
   es: {
     businessDashboard: "Indicadores del negocio",
@@ -4962,3 +5612,200 @@ const superadminToolsCopy: Record<Language, TranslationMap> = {
 };
 for (const language of languages)
   Object.assign(extra[language.code], superadminToolsCopy[language.code]);
+
+const additionalDashboardTranslations: Record<Language, TranslationMap> = {
+  es: {
+    businessDashboard: 'Indicadores del negocio',
+    businessDashboardHint: 'Métricas de usuarios y suscripciones para el período seleccionado.',
+    fromDate: 'Desde',
+    toDate: 'Hasta',
+    businessDashboardError: 'No pudimos cargar los indicadores del negocio.',
+    newUsers: 'Usuarios nuevos',
+    newProducers: 'Productores nuevos',
+    activeSubscriptions: 'Suscripciones activas',
+    activeTrials: 'Pruebas activas',
+    trialConversions: 'Pruebas convertidas',
+    subscriptionRenewals: 'Renovaciones',
+    subscriptionChurn: 'Bajas de suscripción',
+    subscriptionRevenue: 'Ingresos por suscripción',
+  },
+  en: {
+    businessDashboard: 'Business overview',
+    businessDashboardHint: 'User and subscription metrics for the selected period.',
+    fromDate: 'From',
+    toDate: 'To',
+    businessDashboardError: 'We could not load business metrics.',
+    newUsers: 'New users',
+    newProducers: 'New producers',
+    activeSubscriptions: 'Active subscriptions',
+    activeTrials: 'Active trials',
+    trialConversions: 'Trial conversions',
+    subscriptionRenewals: 'Renewals',
+    subscriptionChurn: 'Subscription churn',
+    subscriptionRevenue: 'Subscription revenue',
+  },
+  pt: {
+    businessDashboard: 'Visão geral do negócio',
+    businessDashboardHint: 'Métricas de usuários e assinaturas no período selecionado.',
+    fromDate: 'De',
+    toDate: 'Até',
+    businessDashboardError: 'Não foi possível carregar as métricas do negócio.',
+    newUsers: 'Novos usuários',
+    newProducers: 'Novos produtores',
+    activeSubscriptions: 'Assinaturas ativas',
+    activeTrials: 'Períodos de teste ativos',
+    trialConversions: 'Conversões de teste',
+    subscriptionRenewals: 'Renovações',
+    subscriptionChurn: 'Cancelamentos de assinatura',
+    subscriptionRevenue: 'Receita de assinaturas',
+  },
+  it: {
+    businessDashboard: 'Panoramica aziendale',
+    businessDashboardHint: 'Metriche di utenti e abbonamenti per il periodo selezionato.',
+    fromDate: 'Dal',
+    toDate: 'Al',
+    businessDashboardError: 'Impossibile caricare le metriche aziendali.',
+    newUsers: 'Nuovi utenti',
+    newProducers: 'Nuovi produttori',
+    activeSubscriptions: 'Abbonamenti attivi',
+    activeTrials: 'Prove attive',
+    trialConversions: 'Conversioni delle prove',
+    subscriptionRenewals: 'Rinnovi',
+    subscriptionChurn: 'Abbonamenti annullati',
+    subscriptionRevenue: 'Ricavi dagli abbonamenti',
+  },
+  de: {
+    businessDashboard: 'Geschäftsübersicht',
+    businessDashboardHint: 'Nutzer- und Abonnementkennzahlen für den ausgewählten Zeitraum.',
+    fromDate: 'Von',
+    toDate: 'Bis',
+    businessDashboardError: 'Geschäftskennzahlen konnten nicht geladen werden.',
+    newUsers: 'Neue Nutzer',
+    newProducers: 'Neue Produzenten',
+    activeSubscriptions: 'Aktive Abonnements',
+    activeTrials: 'Aktive Testphasen',
+    trialConversions: 'Umgewandelte Testphasen',
+    subscriptionRenewals: 'Verlängerungen',
+    subscriptionChurn: 'Abonnementkündigungen',
+    subscriptionRevenue: 'Abonnementumsatz',
+  },
+  fr: {
+    businessDashboard: 'Vue d’ensemble de l’activité',
+    businessDashboardHint: 'Indicateurs d’utilisateurs et d’abonnements pour la période choisie.',
+    fromDate: 'Du',
+    toDate: 'Au',
+    businessDashboardError: 'Impossible de charger les indicateurs de l’activité.',
+    newUsers: 'Nouveaux utilisateurs',
+    newProducers: 'Nouveaux producteurs',
+    activeSubscriptions: 'Abonnements actifs',
+    activeTrials: 'Essais actifs',
+    trialConversions: 'Essais convertis',
+    subscriptionRenewals: 'Renouvellements',
+    subscriptionChurn: 'Résiliations d’abonnement',
+    subscriptionRevenue: 'Revenus des abonnements',
+  },
+};
+for (const language of languages) {
+  Object.assign(assistantEnhancements[language.code], additionalDashboardTranslations[language.code]);
+  Object.assign(extra[language.code], assistantEnhancements[language.code]);
+}
+
+const warnedMissingTranslations = new Set<string>();
+
+function resolveTranslation(
+  language: Language,
+  key: string,
+  fallback?: string,
+): string {
+  const translated =
+    featureTranslations[language][key] ??
+    freeAccessTranslations[language][key] ??
+    extra[language][key] ??
+    translations[language][key];
+  if (translated) return translated;
+
+  const spanish =
+    featureTranslations.es[key] ??
+    freeAccessTranslations.es[key] ??
+    extra.es[key] ??
+    translations.es[key];
+  if (spanish) {
+    if (language !== "es" && import.meta.env?.DEV) {
+      const warningKey = `${language}:${key}`;
+      if (!warnedMissingTranslations.has(warningKey)) {
+        warnedMissingTranslations.add(warningKey);
+        console.warn(
+          `[i18n] Falta traducción ${warningKey}; se usa español como fallback.`,
+        );
+      }
+    }
+    return spanish;
+  }
+
+  return fallback ?? key;
+}
+
+type LanguageContextValue = {
+  language: Language;
+  setLanguage: (language: Language) => void;
+  t: (key: string, fallback?: string) => string;
+};
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+function storedLanguage(): Language {
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith("mundo-sonoro-language="))
+    ?.split("=")[1];
+  return languages.some((item) => item.code === cookie)
+    ? (cookie as Language)
+    : "es";
+}
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>("es");
+  useEffect(() => setLanguage(storedLanguage()), []);
+  useEffect(() => {
+    document.cookie = `mundo-sonoro-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    document.documentElement.lang = language;
+    window.localStorage.setItem("mundo-sonoro-language", language);
+  }, [language]);
+  const value = useMemo(
+    () => ({
+      language,
+      setLanguage,
+      t: (key: string, fallback?: string) =>
+        resolveTranslation(language, key, fallback),
+    }),
+    [language],
+  );
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (!context)
+    throw new Error("useLanguage debe usarse dentro de LanguageProvider");
+  return context;
+}
+export function LanguageSwitcher() {
+  const { language, setLanguage, t } = useLanguage();
+  return (
+    <label className="inline-flex items-center">
+      <span className="sr-only">{t("language")}</span>
+      <select
+        aria-label={t("language")}
+        value={language}
+        onChange={(event) => setLanguage(event.target.value as Language)}
+        className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+      >
+        {languages.map((item) => (
+          <option key={item.code} value={item.code}>
+            {item.nativeLabel} · {item.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

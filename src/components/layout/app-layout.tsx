@@ -195,7 +195,7 @@ export function AppLayout() {
                     )}
                   >
                     <UserRound size={16} />
-                    {t("profile")}
+                    {t(user.role === "superadmin" ? "profileOnly" : "profile")}
                   </Link>
                   {user.role === "producer" &&
                     canAccess(user.role, "landing") && (
