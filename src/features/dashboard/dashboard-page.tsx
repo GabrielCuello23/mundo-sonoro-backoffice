@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowUpRight,
@@ -20,6 +21,8 @@ import {
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PaginationControls } from "@/components/shared/pagination-controls";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { capitalizeFirstLetter, formatCurrency, formatNumber } from "@/lib/utils";
 import type { DashboardStats, RecentBeat } from "@/types";
@@ -44,6 +47,9 @@ export function DashboardPage() {
 
 function AdminDashboardPage() {
   const { t, language } = useLanguage();
+  const [rewardPage, setRewardPage] = useState(1);
+  const [showAllRewards, setShowAllRewards] = useState(false);
+  const rewardPageSize = 10;
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard"],
     queryFn: getDashboard,
@@ -75,6 +81,10 @@ function AdminDashboardPage() {
     PUBLISHED: t("published"),
     ARCHIVED: t("archived"),
   };
+  const rewardPages = Math.max(1, Math.ceil(data.rewardsTop.length / rewardPageSize));
+  const visibleRewards = showAllRewards
+    ? data.rewardsTop
+    : data.rewardsTop.slice((rewardPage - 1) * rewardPageSize, rewardPage * rewardPageSize);
   const cards = [
     {
       label: t("grossRevenue"),
@@ -244,9 +254,36 @@ function AdminDashboardPage() {
             </TR>
           </THead>
           <TBody>
-            {data.rewardsTop.length === 0 ? <TR><TD colSpan={4} className="py-10 text-center">{t("noRewardProducers")}</TD></TR> : data.rewardsTop.map((producer) => <TR key={producer.id}><TD className="font-bold text-slate-500">{producer.rank}</TD><TD><div className="font-medium text-slate-900 dark:text-white">{capitalizeFirstLetter(producer.displayName)}</div><div className="text-xs text-slate-500">{producer.username ? `@${producer.username}` : t("noPublicUsername")}</div></TD><TD><Badge className="bg-brand-50 font-mono text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{producer.referralCode ?? '—'}</Badge></TD><TD className="font-bold text-slate-900 dark:text-white">{formatNumber(producer.points)}</TD></TR>)}
+            {data.rewardsTop.length === 0 ? <TR><TD colSpan={4} className="py-10 text-center">{t("noRewardProducers")}</TD></TR> : visibleRewards.map((producer) => <TR key={producer.id}><TD className="font-bold text-slate-500">{producer.rank}</TD><TD><div className="font-medium text-slate-900 dark:text-white">{capitalizeFirstLetter(producer.displayName)}</div><div className="text-xs text-slate-500">{producer.username ? `@${producer.username}` : t("noPublicUsername")}</div></TD><TD><Badge className="bg-brand-50 font-mono text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">{producer.referralCode ?? '—'}</Badge></TD><TD className="font-bold text-slate-900 dark:text-white">{formatNumber(producer.points)}</TD></TR>)}
           </TBody>
         </Table>
+        {data.rewardsTop.length > rewardPageSize && (
+          <CardContent className="pt-0">
+            <div className="flex justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setShowAllRewards((current) => !current);
+                  setRewardPage(1);
+                }}
+              >
+                {showAllRewards ? t("enableRewardsPagination") : t("expandRewardsList")}
+              </Button>
+            </div>
+            {!showAllRewards && (
+              <PaginationControls
+                page={rewardPage}
+                pageSize={rewardPageSize}
+                total={data.rewardsTop.length}
+                totalPages={rewardPages}
+                language={language}
+                t={t}
+                onPageChange={setRewardPage}
+              />
+            )}
+          </CardContent>
+        )}
       </Card>
       <Card>
         <CardHeader>
