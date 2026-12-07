@@ -4171,6 +4171,14 @@ Object.assign(extra.fr, {
 });
 
 Object.assign(extra.es, {
+  landingPublicUrl: "URL de mi web",
+  landingCopyUrl: "Copiar URL",
+  landingUrlCopied: "URL copiada",
+  landingOpenWebsite: "Abrir web",
+  landingFirstPublishEyebrow: "¡Ya está en línea!",
+  landingFirstPublishTitle: "¡Tu web está lista!",
+  landingFirstPublishDescription: "Tu landing ya está publicada. Compartila con el mundo y empezá a mostrar tu música.",
+  landingViewMyWebsite: "Ver mi web",
   landingSaved: "Landing guardada.",
   landingPlanLabel: "Plan Pro",
   myLanding: "Mi landing",
@@ -4196,6 +4204,14 @@ Object.assign(extra.es, {
   moveDown: "Mover abajo",
 });
 Object.assign(extra.en, {
+  landingPublicUrl: "My website URL",
+  landingCopyUrl: "Copy URL",
+  landingUrlCopied: "URL copied",
+  landingOpenWebsite: "Open website",
+  landingFirstPublishEyebrow: "You're live!",
+  landingFirstPublishTitle: "Your website is ready!",
+  landingFirstPublishDescription: "Your landing page is published. Share it with the world and start showing your music.",
+  landingViewMyWebsite: "View my website",
   landingSaved: "Landing saved.",
   landingPlanLabel: "Pro plan",
   myLanding: "My landing",
@@ -4221,6 +4237,14 @@ Object.assign(extra.en, {
   moveDown: "Move down",
 });
 Object.assign(extra.pt, {
+  landingPublicUrl: "URL do meu site",
+  landingCopyUrl: "Copiar URL",
+  landingUrlCopied: "URL copiada",
+  landingOpenWebsite: "Abrir site",
+  landingFirstPublishEyebrow: "Já está no ar!",
+  landingFirstPublishTitle: "Seu site está pronto!",
+  landingFirstPublishDescription: "Sua landing está publicada. Compartilhe com o mundo e comece a mostrar sua música.",
+  landingViewMyWebsite: "Ver meu site",
   landingSaved: "Landing salva.",
   landingPlanLabel: "Plano Pro",
   myLanding: "Minha landing",
@@ -4246,6 +4270,14 @@ Object.assign(extra.pt, {
   moveDown: "Mover para baixo",
 });
 Object.assign(extra.it, {
+  landingPublicUrl: "URL del mio sito",
+  landingCopyUrl: "Copia URL",
+  landingUrlCopied: "URL copiata",
+  landingOpenWebsite: "Apri il sito",
+  landingFirstPublishEyebrow: "È online!",
+  landingFirstPublishTitle: "Il tuo sito è pronto!",
+  landingFirstPublishDescription: "La tua landing è pubblicata. Condividila con il mondo e inizia a mostrare la tua musica.",
+  landingViewMyWebsite: "Visualizza il mio sito",
   landingSaved: "Landing salvata.",
   landingPlanLabel: "Piano Pro",
   myLanding: "La mia landing",
@@ -4271,6 +4303,14 @@ Object.assign(extra.it, {
   moveDown: "Sposta giù",
 });
 Object.assign(extra.de, {
+  landingPublicUrl: "URL meiner Website",
+  landingCopyUrl: "URL kopieren",
+  landingUrlCopied: "URL kopiert",
+  landingOpenWebsite: "Website öffnen",
+  landingFirstPublishEyebrow: "Du bist online!",
+  landingFirstPublishTitle: "Deine Website ist fertig!",
+  landingFirstPublishDescription: "Deine Landingpage ist veröffentlicht. Teile sie mit der Welt und zeige deine Musik.",
+  landingViewMyWebsite: "Meine Website ansehen",
   landingSaved: "Landing gespeichert.",
   landingPlanLabel: "Pro-Tarif",
   myLanding: "Meine Landingpage",
@@ -4296,6 +4336,14 @@ Object.assign(extra.de, {
   moveDown: "Nach unten",
 });
 Object.assign(extra.fr, {
+  landingPublicUrl: "URL de mon site",
+  landingCopyUrl: "Copier l’URL",
+  landingUrlCopied: "URL copiée",
+  landingOpenWebsite: "Ouvrir le site",
+  landingFirstPublishEyebrow: "C’est en ligne !",
+  landingFirstPublishTitle: "Votre site est prêt !",
+  landingFirstPublishDescription: "Votre landing page est publiée. Partagez-la avec le monde et présentez votre musique.",
+  landingViewMyWebsite: "Voir mon site",
   landingSaved: "Landing enregistrée.",
   landingPlanLabel: "Formule Pro",
   myLanding: "Ma landing",

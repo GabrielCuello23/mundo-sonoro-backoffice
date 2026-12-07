@@ -14,6 +14,7 @@ export interface LandingDocument {
 }
 
 export interface ProducerLanding {
+  id?: string;
   enabled: boolean;
   heroTitle: string | null;
   heroSubtitle: string | null;

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Globe2, Lock, Settings2, Sparkles } from 'lucide-react';
+import { Copy, ExternalLink, Globe2, Lock, Settings2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,17 +13,21 @@ import { getProducerLanding, updateProducerLanding, type ProducerLanding } from 
 import { LandingBuilder, normalizeLandingDocument } from './landing-builder';
 import { PlanActivationModal } from './plan-activation-modal';
 import { Button } from '@/components/ui/button';
+import { useAuthStore } from '@/stores/auth-store';
 
 const frontendUrl = import.meta.env.VITE_FRONTEND_URL || import.meta.env.VITE_PUBLIC_APP_URL || 'http://localhost:3000';
 const storeDomain = (import.meta.env.VITE_STORE_DOMAIN || new URL(frontendUrl).hostname).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 export function ProducerLandingPage() {
   const { t } = useLanguage();
+  const user = useAuthStore((state) => state.user);
   const queryClient = useQueryClient();
   const landingQuery = useQuery({ queryKey: ['producer-landing'], queryFn: getProducerLanding });
   const subscriptionQuery = useQuery({ queryKey: ['producer-subscription'], queryFn: getProducerSubscription });
   const [draft, setDraft] = useState<ProducerLanding | null>(null);
   const [activatePlanModalOpen, setActivatePlanModalOpen] = useState(false);
+  const [firstPublishModalOpen, setFirstPublishModalOpen] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
     if (landingQuery.data) setDraft(landingQuery.data.public);
@@ -32,23 +36,38 @@ export function ProducerLandingPage() {
   const saveMutation = useMutation({
     mutationFn: () => updateProducerLanding(draft ?? {}),
     onSuccess: (result) => {
+      const isFirstCreation = !landingQuery.data?.public.id;
       queryClient.setQueryData(['producer-landing'], result);
       setDraft(result.public);
       toast.success(t('landingSaved'));
+      if (isFirstCreation) setFirstPublishModalOpen(true);
     },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
 
   const update = (patch: Partial<ProducerLanding>) => setDraft((current) => current ? { ...current, ...patch } : current);
+  const publicUrl = useMemo(() => {
+    if (!user?.username) return null;
+    const frontend = new URL(frontendUrl);
+    return `${frontend.protocol}//${user.username}.${storeDomain}`;
+  }, [user?.username]);
   if (landingQuery.isLoading || subscriptionQuery.isLoading || !draft) return <div className="py-16 text-center text-sm text-slate-500">{t('loading')}</div>;
 
   const canCustomize = landingQuery.data?.canCustomize && subscriptionQuery.data?.canUseProStorefront;
   const document = normalizeLandingDocument(draft.document, draft.heroTitle ?? '');
+  const hasChanges = JSON.stringify(draft) !== JSON.stringify(landingQuery.data?.public);
+  const copyPublicUrl = async () => {
+    if (!publicUrl) return;
+    await navigator.clipboard.writeText(publicUrl);
+    setCopiedUrl(true);
+    window.setTimeout(() => setCopiedUrl(false), 1800);
+  };
 
   return <div className="space-y-6">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{t('landingPlanLabel')}</p><h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{t('myLanding')}</h1><p className="mt-1 max-w-2xl text-sm text-slate-500">{t('landingDescription')}</p></div>{canCustomize && <Badge className="w-fit bg-brand-100 text-brand-700"><Sparkles size={13} /> {t('landingProActive')}</Badge>}</div>
+    {publicUrl && <Card><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t('landingPublicUrl')}</p><a href={publicUrl} target="_blank" rel="noreferrer" className="mt-1 block truncate text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">{publicUrl}</a></div><div className="flex shrink-0 gap-2"><Button type="button" variant="outline" onClick={copyPublicUrl}><Copy size={15} />{copiedUrl ? t('landingUrlCopied') : t('landingCopyUrl')}</Button><Button type="button" variant="outline" onClick={() => window.open(publicUrl, '_blank', 'noopener,noreferrer')} disabled={!draft.enabled}><ExternalLink size={15} />{t('landingOpenWebsite')}</Button></div></CardContent></Card>}
     {!canCustomize && <Card className="overflow-hidden border-brand-200 dark:border-brand-500/30"><CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300"><Lock size={19} /></span><div><h2 className="font-bold text-slate-900 dark:text-white">{t('landingProRequired')}</h2><p className="mt-1 max-w-xl text-sm leading-6 text-slate-500">{t('landingProRequiredDescription')} <strong>{t('storeSubdomainHint').replace('{domain}', storeDomain)}</strong>.</p></div></div><Button type="button" onClick={() => setActivatePlanModalOpen(true)} className="shrink-0">{t('activatePro')}</Button></CardContent></Card>}
-    <Card className={!canCustomize ? 'opacity-60' : ''}><CardHeader><CardTitle className="flex items-center gap-2"><Globe2 size={19} className="text-brand-600" /> {t('landingBuilderSection')}</CardTitle><span className="hidden items-center gap-1 text-xs text-slate-500 sm:flex"><Settings2 size={13} /> {t('landingBuilderMode')}</span></CardHeader><CardContent><fieldset disabled={!canCustomize || saveMutation.isPending}><LandingBuilder value={document} title={draft.heroTitle ?? ''} primaryColor={draft.primaryColor} onChange={(next) => update({ document: next })} onSave={() => saveMutation.mutate()} saving={saveMutation.isPending} /></fieldset></CardContent></Card>
+    <Card className={!canCustomize ? 'opacity-60' : ''}><CardHeader><CardTitle className="flex items-center gap-2"><Globe2 size={19} className="text-brand-600" /> {t('landingBuilderSection')}</CardTitle><span className="hidden items-center gap-1 text-xs text-slate-500 sm:flex"><Settings2 size={13} /> {t('landingBuilderMode')}</span></CardHeader><CardContent><fieldset disabled={!canCustomize || saveMutation.isPending}><LandingBuilder value={document} title={draft.heroTitle ?? ''} primaryColor={draft.primaryColor} onChange={(next) => update({ document: next })} onSave={() => saveMutation.mutate()} saving={saveMutation.isPending} hasChanges={hasChanges} /></fieldset></CardContent></Card>
     <Card className={!canCustomize ? 'opacity-60' : ''}><CardHeader><CardTitle>{t('landingAdvancedSettings')}</CardTitle></CardHeader><CardContent className="space-y-5"><fieldset disabled={!canCustomize || saveMutation.isPending} className="space-y-5"><div className="grid gap-4 sm:grid-cols-2"><div><Label htmlFor="landing-primary-color">{t('landingPrimaryColor')}</Label><Input id="landing-primary-color" type="color" value={draft.primaryColor} onChange={(event) => update({ primaryColor: event.target.value })} className="h-10 p-1" /></div><div><Label htmlFor="landing-secondary-color">{t('landingSecondaryColor')}</Label><Input id="landing-secondary-color" type="color" value={draft.secondaryColor} onChange={(event) => update({ secondaryColor: event.target.value })} className="h-10 p-1" /></div></div><div className="grid gap-4 sm:grid-cols-2"><div><Label htmlFor="landing-logo-url">{t('landingLogoUrl')}</Label><Input id="landing-logo-url" type="url" value={draft.logoUrl ?? ''} onChange={(event) => update({ logoUrl: event.target.value })} placeholder="https://…" /></div><div><Label htmlFor="landing-cover-url">{t('landingCoverUrl')}</Label><Input id="landing-cover-url" type="url" value={draft.coverUrl ?? ''} onChange={(event) => update({ coverUrl: event.target.value })} placeholder="https://…" /></div></div><div><Label htmlFor="landing-seo-title">{t('landingSeoTitle')}</Label><Input id="landing-seo-title" value={draft.seoTitle ?? ''} onChange={(event) => update({ seoTitle: event.target.value })} /></div><div><Label htmlFor="landing-seo-description">{t('landingSeoDescription')}</Label><textarea id="landing-seo-description" value={draft.seoDescription ?? ''} onChange={(event) => update({ seoDescription: event.target.value })} rows={3} maxLength={320} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></div><label className="flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-200"><input type="checkbox" checked={draft.enabled} onChange={(event) => update({ enabled: event.target.checked })} /> {t('publishLanding')}</label></fieldset></CardContent></Card>
     <PlanActivationModal
       open={activatePlanModalOpen}
@@ -56,5 +75,6 @@ export function ProducerLandingPage() {
       plan="PRO"
       paymentLabel="activatePro"
     />
+    {firstPublishModalOpen && publicUrl && <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-slate-950/70 p-4 backdrop-blur-sm" role="presentation"><div className="landing-confetti pointer-events-none absolute inset-0" aria-hidden="true">{Array.from({ length: 48 }, (_, index) => <span key={index} style={{ left: `${(index * 37) % 100}%`, animationDelay: `${(index % 12) * 0.12}s`, backgroundColor: ['#d8fa6d', '#ff846c', '#8b5cf6', '#38bdf8', '#facc15'][index % 5] }} />)}</div><section role="dialog" aria-modal="true" aria-labelledby="landing-first-publish-title" className="relative z-10 w-full max-w-lg rounded-3xl border border-white/20 bg-white p-7 text-center shadow-2xl dark:bg-slate-900"><div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"><Sparkles size={30} /></div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">{t('landingFirstPublishEyebrow')}</p><h2 id="landing-first-publish-title" className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{t('landingFirstPublishTitle')}</h2><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{t('landingFirstPublishDescription')}</p><p className="mt-4 break-all rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{publicUrl}</p><div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row"><Button type="button" variant="outline" onClick={() => setFirstPublishModalOpen(false)}>{t('close')}</Button><Button type="button" onClick={() => window.open(publicUrl, '_blank', 'noopener,noreferrer')}><ExternalLink size={16} />{t('landingViewMyWebsite')}</Button></div></section></div>}
   </div>;
 }
