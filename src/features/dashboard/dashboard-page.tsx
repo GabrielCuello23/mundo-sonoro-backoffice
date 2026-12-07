@@ -8,8 +8,6 @@ import {
   PackageCheck,
   Trophy,
 } from "lucide-react";
-import { format, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
 import {
   Bar,
   BarChart,
@@ -22,6 +20,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { capitalizeFirstLetter, formatCurrency, formatNumber } from "@/lib/utils";
@@ -31,12 +30,20 @@ import { ProducerDashboardPage } from "./producer-dashboard-page";
 import { BuyerDashboardPage } from "./buyer-dashboard-page";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLanguage } from "@/providers/language-provider";
+import { getBusinessOverview } from "@/features/admin-tools/admin-tools-api";
 
 const statusStyles: Record<RecentBeat["status"], string> = {
   DRAFT: "bg-amber-50 text-amber-700",
   PUBLISHED: "bg-emerald-50 text-emerald-700",
   ARCHIVED: "bg-slate-100 text-slate-600",
 };
+
+function dateInputValue(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 export function DashboardPage() {
   const role = useAuthStore((state) => state.user?.role);
@@ -47,12 +54,23 @@ export function DashboardPage() {
 
 function AdminDashboardPage() {
   const { t, language } = useLanguage();
+  const [periodTo, setPeriodTo] = useState(() => dateInputValue(new Date()));
+  const [periodFrom, setPeriodFrom] = useState(() => {
+    const date = new Date();
+    date.setDate(date.getDate() - 29);
+    return dateInputValue(date);
+  });
   const [rewardPage, setRewardPage] = useState(1);
   const [showAllRewards, setShowAllRewards] = useState(false);
   const rewardPageSize = 5;
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard"],
     queryFn: getDashboard,
+  });
+  const businessQuery = useQuery({
+    queryKey: ["admin-business-overview", periodFrom, periodTo],
+    queryFn: () => getBusinessOverview(periodFrom, periodTo),
+    enabled: Boolean(periodFrom && periodTo && periodFrom <= periodTo),
   });
   if (isLoading || !data)
     return (
@@ -123,6 +141,55 @@ function AdminDashboardPage() {
         </h1>
         <p className="mt-1 text-sm text-slate-500">{t("dashboardSummary")}</p>
       </div>
+      <Card>
+        <CardHeader className="flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <CardTitle>{t("businessDashboard")}</CardTitle>
+            <p className="mt-1 text-xs text-slate-500">{t("businessDashboardHint")}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:w-72">
+            <label className="text-xs font-medium text-slate-500">
+              <span className="mb-1 block">{t("fromDate")}</span>
+              <Input type="date" value={periodFrom} max={periodTo} onChange={(event) => setPeriodFrom(event.target.value)} />
+            </label>
+            <label className="text-xs font-medium text-slate-500">
+              <span className="mb-1 block">{t("toDate")}</span>
+              <Input type="date" value={periodTo} min={periodFrom} max={dateInputValue(new Date())} onChange={(event) => setPeriodTo(event.target.value)} />
+            </label>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {businessQuery.isLoading ? (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {Array.from({ length: 8 }, (_, index) => (
+                <div key={index} className="h-24 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
+              ))}
+            </div>
+          ) : businessQuery.isError ? (
+            <p className="py-6 text-center text-sm text-red-600">{t("businessDashboardError")}</p>
+          ) : businessQuery.data ? (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                [t("newUsers"), businessQuery.data.newUsers],
+                [t("newProducers"), businessQuery.data.newProducers],
+                [t("activeSubscriptions"), businessQuery.data.activeSubscriptions],
+                [t("activeTrials"), businessQuery.data.activeTrials],
+                [t("trialConversions"), businessQuery.data.trialConversions],
+                [t("subscriptionRenewals"), businessQuery.data.renewals],
+                [t("subscriptionChurn"), businessQuery.data.churnedSubscriptions],
+                [t("subscriptionRevenue"), Object.entries(businessQuery.data.subscriptionRevenue).map(([currency, amount]) => new Intl.NumberFormat(language, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount)).join(" · ") || "—"],
+              ].map(([label, value]) => (
+                <div key={String(label)} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                  <p className="text-xs text-slate-500">{label}</p>
+                  <p className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
+                    {typeof value === "number" ? new Intl.NumberFormat(language).format(value) : value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </CardContent>
+      </Card>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {cards.map(({ label, icon: Icon, value, change, color }) => {
           const percentage = change(data.stats);
@@ -313,9 +380,12 @@ function AdminDashboardPage() {
                   </TD>
                   <TD>{beat.producer}</TD>
                   <TD>
-                    {format(parseISO(beat.createdAt), "d MMM, HH:mm", {
-                      locale: language === "es" ? es : undefined,
-                    })}
+                    {new Intl.DateTimeFormat(language, {
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }).format(new Date(beat.createdAt))}
                   </TD>
                   <TD>
                     <Badge className={statusStyles[beat.status]}>

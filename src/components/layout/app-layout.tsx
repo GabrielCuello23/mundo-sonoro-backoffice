@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   ChevronLeft,
+  ClipboardList,
   Crown,
   Disc3,
   Globe2,
@@ -12,6 +13,7 @@ import {
   LogOut,
   Medal,
   Menu,
+  ShieldAlert,
   Moon,
   Package,
   ShoppingCart,
@@ -72,8 +74,10 @@ const navigation = [
     icon: ListMusic,
   },
   { key: "rewards", to: "/rewards", resource: "rewards", icon: Trophy },
+  { key: "moderation", to: "/moderation", resource: "moderation", icon: ShieldAlert },
   { key: "rankings", to: "/rankings", resource: "rankings", icon: Medal },
   { key: "codes", to: "/codes", resource: "subscriptionTickets", icon: Ticket },
+  { key: "auditLog", to: "/audit", resource: "audit", icon: ClipboardList },
 ];
 
 export function AppLayout() {

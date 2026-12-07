@@ -22,6 +22,9 @@ import { RankingsPage } from "@/features/rankings/rankings-page";
 import { ProductsPage } from "@/features/products/products-page";
 import { MembershipsPage } from "@/features/memberships/memberships-page";
 import { CodesPage } from "@/features/codes/codes-page";
+import { AdminRewardsPage } from "@/features/admin-tools/admin-rewards-page";
+import { ModerationPage } from "@/features/admin-tools/moderation-page";
+import { AuditPage } from "@/features/admin-tools/audit-page";
 import { useAuthStore } from "@/stores/auth-store";
 import { apiClient } from "@/lib/api-client";
 import { mapApiUser } from "@/lib/auth";
@@ -80,6 +83,11 @@ function defaultRoute(role: string) {
 function NotFoundPage() {
   const { t } = useLanguage();
   return <PlaceholderPage title={t("notFoundTitle")} description={t("notFoundDescription")} />;
+}
+
+function RoleRewardsPage() {
+  const role = useAuthStore((state) => state.user?.role);
+  return role === "superadmin" ? <AdminRewardsPage /> : <RewardsPage />;
 }
 
 function AccessRoute({
@@ -210,7 +218,7 @@ export function App() {
               path="rewards"
               element={
                 <AccessRoute resource="rewards">
-                  <RewardsPage />
+                  <RoleRewardsPage />
                 </AccessRoute>
               }
             />
@@ -219,6 +227,22 @@ export function App() {
               element={
                 <AccessRoute resource="rankings">
                   <RankingsPage />
+                </AccessRoute>
+              }
+            />
+            <Route
+              path="moderation"
+              element={
+                <AccessRoute resource="moderation">
+                  <ModerationPage />
+                </AccessRoute>
+              }
+            />
+            <Route
+              path="audit"
+              element={
+                <AccessRoute resource="audit">
+                  <AuditPage />
                 </AccessRoute>
               }
             />
