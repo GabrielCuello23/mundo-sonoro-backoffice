@@ -13,7 +13,6 @@ export const permissions = {
     "payments",
     "files",
     "playlists",
-    "rewards",
     "rankings",
     "subscriptionTickets",
     "audit",

@@ -231,7 +231,7 @@ export function CodesPage() {
               className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <option value="all">{t("allCodes")}</option>
-              <option value="available">{t("codesAvailable")}</option>
+              <option value="available">{t("notUsed")}</option>
               <option value="used">{t("codesUsed")}</option>
             </select>
             <Button

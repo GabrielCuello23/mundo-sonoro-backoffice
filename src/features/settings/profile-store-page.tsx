@@ -629,7 +629,7 @@ export function ProfileStorePage() {
                     <CheckCircle2 size={13} /> {t("active")}
                   </Badge>
                 </div>
-                {publicHandle && (
+                {user?.role === "producer" && publicHandle && (
                   <a
                     href={publicUrl}
                     target="_blank"
