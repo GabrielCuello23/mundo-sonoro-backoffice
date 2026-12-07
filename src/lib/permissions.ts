@@ -17,6 +17,7 @@ export const permissions = {
     "rankings",
     "subscriptionTickets",
     "audit",
+    "youtubeProducers",
     "settings",
     "profile",
     "licenses",

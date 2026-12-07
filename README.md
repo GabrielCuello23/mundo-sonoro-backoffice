@@ -6,7 +6,7 @@ Backoffice administrativo de Mundo Sonoro construido con React, TypeScript y Vit
 
 - Node.js 22+
 - npm 10+
-- API de Mundo Sonoro disponible en `http://localhost:3001` (opcional para navegar con mocks)
+- API de Mundo Sonoro disponible en `http://localhost:3001` para iniciar sesión y cargar los datos de la aplicación.
 
 ## Desarrollo
 
@@ -39,6 +39,6 @@ El backoffice queda disponible en `http://localhost:5173`.
 - `src/stores`: estado de cliente con Zustand.
 - `src/lib/api-client.ts`: instancia Axios centralizada.
 
-El dashboard utiliza datos mock hasta que estén disponibles los endpoints administrativos del backend. La sesión está preparada para migrar a cookies `HttpOnly` sin acoplar las páginas a un mecanismo de autenticación concreto.
+Los dashboards de administración, productor y comprador cargan sus datos desde los endpoints del backend. La autenticación consulta `/auth/me` y usa la sesión del backend en una cookie `HttpOnly`. El backoffice incluye módulos para catálogo, productos, membresías, ofertas, compras, operaciones, archivos, playlists, notificaciones, recompensas, rankings, moderación y configuración de la tienda.
 
 Vite carga automáticamente `.env`, `.env.local` y el archivo asociado al modo indicado por el script. Las variables `VITE_*` quedan incorporadas al bundle, por lo que deben definirse antes de ejecutar el build.

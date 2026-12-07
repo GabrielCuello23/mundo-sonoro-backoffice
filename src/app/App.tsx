@@ -33,6 +33,7 @@ const AdminRewardsPage = lazy(() => import("@/features/admin-tools/admin-rewards
 const ModerationPage = lazy(() => import("@/features/admin-tools/moderation-page").then((module) => ({ default: module.ModerationPage })));
 const RecommendationsPage = lazy(() => import("@/features/admin-tools/recommendations-page").then((module) => ({ default: module.RecommendationsPage })));
 const AuditPage = lazy(() => import("@/features/admin-tools/audit-page").then((module) => ({ default: module.AuditPage })));
+const YoutubeProducersPage = lazy(() => import("@/features/admin-tools/youtube-producers-page").then((module) => ({ default: module.YoutubeProducersPage })));
 
 function AuthInitializer({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -263,6 +264,14 @@ export function App() {
               element={
                 <AccessRoute resource="audit">
                   <AuditPage />
+                </AccessRoute>
+              }
+            />
+            <Route
+              path="youtube-producers"
+              element={
+                <AccessRoute resource="youtubeProducers">
+                  <YoutubeProducersPage />
                 </AccessRoute>
               }
             />

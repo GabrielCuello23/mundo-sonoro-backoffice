@@ -45,6 +45,36 @@ export interface PaginatedResponse<T> {
   pagination: { page: number; pageSize: number; total: number; totalPages: number };
 }
 
+export type ProducerProspectStatus = 'PENDING_REVIEW' | 'REVIEWING' | 'NO_CONTACT_DATA' | 'IN_NEGOTIATION' | 'REJECTED' | 'NO_RESPONSE';
+
+export interface ProducerProspect {
+  id: string;
+  name: string | null;
+  youtubeChannelUrl: string | null;
+  youtubeHandle: string | null;
+  latestVideoTitle: string | null;
+  latestVideoSourceUrl: string | null;
+  latestBeatVideoId: string | null;
+  latestBeatPublishedAt: string | null;
+  lastBeatCheckedAt: string | null;
+  emails: string[];
+  phoneNumbers: string[];
+  socialLinks: Record<string, unknown> | null;
+  websiteUrl: string | null;
+  notes: string | null;
+  status: ProducerProspectStatus;
+  statusChangedAt: string;
+  videos: Array<{ id: string; title: string; sourceUrl: string; publishedAgeLabel: string | null }>;
+}
+
+export async function getProducerProspects(params: { page: number; pageSize: number; q: string; type?: ProducerProspectStatus }) {
+  return (await apiClient.get<PaginatedResponse<ProducerProspect>>('/admin/youtube-producers', { params })).data;
+}
+
+export async function updateProducerProspectStatus(id: string, status: Exclude<ProducerProspectStatus, 'NO_RESPONSE'>) {
+  return (await apiClient.patch<ProducerProspect>(`/admin/youtube-producers/${id}/status`, { status })).data;
+}
+
 export interface ModerationBeat {
   id: string;
   title: string;

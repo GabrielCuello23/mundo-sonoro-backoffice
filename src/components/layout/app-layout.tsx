@@ -82,6 +82,7 @@ const navigation = [
   { key: "rankings", to: "/rankings", resource: "rankings", icon: Medal },
   { key: "codes", to: "/codes", resource: "subscriptionTickets", icon: Ticket },
   { key: "auditLog", to: "/audit", resource: "audit", icon: ClipboardList },
+  { key: "youtubeProspects", to: "/youtube-producers", resource: "youtubeProducers", icon: Globe2 },
 ];
 
 export function AppLayout() {
