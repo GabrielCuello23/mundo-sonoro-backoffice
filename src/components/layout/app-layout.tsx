@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   BarChart3,
+  BadgeAlert,
   ChevronLeft,
   ClipboardList,
   Crown,
@@ -60,6 +61,7 @@ const navigation = [
   { key: "offers", to: "/offers", resource: "offers", icon: Tag },
   { key: "orders", to: "/orders", resource: "orders", icon: ShoppingBag },
   { key: "payments", to: "/payments", resource: "payments", icon: BarChart3 },
+  { key: "afterSales", to: "/after-sales", resource: "afterSales", icon: BadgeAlert },
   { key: "files", to: "/files", resource: "files", icon: FileAudio },
   {
     key: "purchases",

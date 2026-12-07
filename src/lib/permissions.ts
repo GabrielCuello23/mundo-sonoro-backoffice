@@ -11,6 +11,7 @@ export const permissions = {
     "products",
     "orders",
     "payments",
+    "afterSales",
     "files",
     "playlists",
     "rewards",

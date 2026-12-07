@@ -1,35 +1,37 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { AppLayout } from "@/components/layout/app-layout";
-import { LoginPage } from "@/features/auth/login-page";
-import { DashboardPage } from "@/features/dashboard/dashboard-page";
-import { CatalogPage } from "@/features/catalog/catalog-page";
-import { BeatDetailPage } from "@/features/catalog/beat-detail-page";
 import { PlaceholderPage } from "@/features/shared/placeholder-page";
-import { ProducersPage } from "@/features/producers/producers-page";
-import { SettingsPage } from "@/features/settings/settings-page";
-import { ProfileStorePage } from "@/features/settings/profile-store-page";
-import { ProducerLandingPage } from "@/features/settings/producer-landing-page";
-import { UsersPage } from "@/features/users/users-page";
-import { PurchasesPage } from "@/features/purchases/purchases-page";
-import { OffersPage } from "@/features/offers/offers-page";
-import { OrdersPage } from "@/features/operations/orders-page";
-import { PaymentsPage } from "@/features/operations/payments-page";
-import { FilesPage } from "@/features/files/files-page";
-import { PlaylistsPage } from "@/features/playlists/playlists-page";
-import { RewardsPage } from "@/features/rewards/rewards-page";
-import { RankingsPage } from "@/features/rankings/rankings-page";
-import { ProductsPage } from "@/features/products/products-page";
-import { MembershipsPage } from "@/features/memberships/memberships-page";
-import { CodesPage } from "@/features/codes/codes-page";
-import { AdminRewardsPage } from "@/features/admin-tools/admin-rewards-page";
-import { ModerationPage } from "@/features/admin-tools/moderation-page";
-import { AuditPage } from "@/features/admin-tools/audit-page";
 import { useAuthStore } from "@/stores/auth-store";
 import { apiClient } from "@/lib/api-client";
 import { mapApiUser } from "@/lib/auth";
 import { canAccess } from "@/lib/permissions";
 import { useLanguage } from "@/providers/language-provider";
+
+const LoginPage = lazy(() => import("@/features/auth/login-page").then((module) => ({ default: module.LoginPage })));
+const DashboardPage = lazy(() => import("@/features/dashboard/dashboard-page").then((module) => ({ default: module.DashboardPage })));
+const CatalogPage = lazy(() => import("@/features/catalog/catalog-page").then((module) => ({ default: module.CatalogPage })));
+const BeatDetailPage = lazy(() => import("@/features/catalog/beat-detail-page").then((module) => ({ default: module.BeatDetailPage })));
+const ProducersPage = lazy(() => import("@/features/producers/producers-page").then((module) => ({ default: module.ProducersPage })));
+const SettingsPage = lazy(() => import("@/features/settings/settings-page").then((module) => ({ default: module.SettingsPage })));
+const ProfileStorePage = lazy(() => import("@/features/settings/profile-store-page").then((module) => ({ default: module.ProfileStorePage })));
+const ProducerLandingPage = lazy(() => import("@/features/settings/producer-landing-page").then((module) => ({ default: module.ProducerLandingPage })));
+const UsersPage = lazy(() => import("@/features/users/users-page").then((module) => ({ default: module.UsersPage })));
+const PurchasesPage = lazy(() => import("@/features/purchases/purchases-page").then((module) => ({ default: module.PurchasesPage })));
+const OffersPage = lazy(() => import("@/features/offers/offers-page").then((module) => ({ default: module.OffersPage })));
+const OrdersPage = lazy(() => import("@/features/operations/orders-page").then((module) => ({ default: module.OrdersPage })));
+const PaymentsPage = lazy(() => import("@/features/operations/payments-page").then((module) => ({ default: module.PaymentsPage })));
+const AfterSalesPage = lazy(() => import("@/features/operations/after-sales-page").then((module) => ({ default: module.AfterSalesPage })));
+const FilesPage = lazy(() => import("@/features/files/files-page").then((module) => ({ default: module.FilesPage })));
+const PlaylistsPage = lazy(() => import("@/features/playlists/playlists-page").then((module) => ({ default: module.PlaylistsPage })));
+const RewardsPage = lazy(() => import("@/features/rewards/rewards-page").then((module) => ({ default: module.RewardsPage })));
+const RankingsPage = lazy(() => import("@/features/rankings/rankings-page").then((module) => ({ default: module.RankingsPage })));
+const ProductsPage = lazy(() => import("@/features/products/products-page").then((module) => ({ default: module.ProductsPage })));
+const MembershipsPage = lazy(() => import("@/features/memberships/memberships-page").then((module) => ({ default: module.MembershipsPage })));
+const CodesPage = lazy(() => import("@/features/codes/codes-page").then((module) => ({ default: module.CodesPage })));
+const AdminRewardsPage = lazy(() => import("@/features/admin-tools/admin-rewards-page").then((module) => ({ default: module.AdminRewardsPage })));
+const ModerationPage = lazy(() => import("@/features/admin-tools/moderation-page").then((module) => ({ default: module.ModerationPage })));
+const AuditPage = lazy(() => import("@/features/admin-tools/audit-page").then((module) => ({ default: module.AuditPage })));
 
 function AuthInitializer({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -106,6 +108,7 @@ function AccessRoute({
 export function App() {
   return (
     <AuthInitializer>
+      <Suspense fallback={<div className="min-h-screen animate-pulse bg-slate-50 dark:bg-slate-950" />}>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
@@ -187,6 +190,14 @@ export function App() {
               element={
                 <AccessRoute resource="payments">
                   <PaymentsPage />
+                </AccessRoute>
+              }
+            />
+            <Route
+              path="after-sales"
+              element={
+                <AccessRoute resource="afterSales">
+                  <AfterSalesPage />
                 </AccessRoute>
               }
             />
@@ -289,6 +300,7 @@ export function App() {
           </Route>
         </Route>
       </Routes>
+      </Suspense>
     </AuthInitializer>
   );
 }
