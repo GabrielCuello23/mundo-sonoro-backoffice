@@ -57,3 +57,13 @@ export async function updateProducerLanding(payload: Partial<ProducerLanding>): 
   const response = await apiClient.patch<ProducerLandingResponse>('/settings/landing', editablePayload);
   return response.data;
 }
+
+export type LandingColorTarget = { id: string; label: string };
+export type LandingColorTargets = { beats: LandingColorTarget[]; licenses: LandingColorTarget[] };
+
+export async function getLandingColorTargets(username: string, language: string): Promise<LandingColorTargets> {
+  const response = await apiClient.get<{ beats: Array<{ id: string; title: string; licenses: Array<{ id: string; name: string; type: string; priceCents: number }> }> }>(`/public/producers/${encodeURIComponent(username)}`);
+  const beats = response.data.beats ?? [];
+  const licenses = Array.from(new Map(beats.flatMap((beat) => beat.licenses).map((license) => [`${license.type}:${license.name}:${license.priceCents}`, license])).values());
+  return { beats: beats.map((beat) => ({ id: beat.id, label: beat.title })), licenses: licenses.map((license) => ({ id: license.id, label: `${license.name} · ${new Intl.NumberFormat(language, { style: 'currency', currency: 'USD' }).format(license.priceCents / 100)}` })) };
+}

@@ -23,7 +23,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/providers/language-provider';
-import type { LandingBlock, LandingBlockType, LandingDocument } from './landing-api';
+import type { LandingBlock, LandingBlockType, LandingDocument, LandingColorTargets } from './landing-api';
 
 type BlockValue = string | number | boolean | null;
 
@@ -123,7 +123,36 @@ function BlockSettings({ block, onChange }: { block: LandingBlock; onChange: (bl
   return <div className="space-y-4"><div className="grid gap-4 sm:grid-cols-2"><SettingsField label={t('landingEyebrow')}><Input value={value(block, 'eyebrow')} onChange={(event) => update('eyebrow', event.target.value)} /></SettingsField><SettingsField label={t('landingAlignment')}><select value={value(block, 'align') || 'left'} onChange={(event) => update('align', event.target.value)} className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white"><option value="left">{t('landingAlignLeft')}</option><option value="center">{t('landingAlignCenter')}</option></select></SettingsField></div><SettingsField label={t('landingSectionTitle')}><Input value={value(block, 'title')} onChange={(event) => update('title', event.target.value)} /></SettingsField><SettingsField label={t('landingSectionDescription')}><textarea value={value(block, 'description')} onChange={(event) => update('description', event.target.value)} rows={3} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white" /></SettingsField>{hasImage && <SettingsField label={t('landingBackgroundImage')}><Input value={value(block, 'imageUrl')} onChange={(event) => update('imageUrl', event.target.value)} placeholder={t('landingImageUrlPlaceholder')} /></SettingsField>}{(block.type === 'hero' || block.type === 'cta') && <div className="grid gap-4 sm:grid-cols-2"><SettingsField label={t('landingButtonLabel')}><Input value={value(block, 'buttonLabel')} onChange={(event) => update('buttonLabel', event.target.value)} /></SettingsField><SettingsField label={t('landingButtonUrl')}><Input value={value(block, 'buttonUrl')} onChange={(event) => update('buttonUrl', event.target.value)} placeholder="#store-catalog" /></SettingsField></div>}</div>;
 }
 
-export function LandingBuilder({ value: initialValue, title, previewUrl, landing, onChange, onSave, saving, hasChanges }: { value: LandingDocument | null | undefined; title?: string; previewUrl: string | null; landing: import("./landing-api").ProducerLanding; onChange: (value: LandingDocument) => void; onSave: () => void; saving: boolean; hasChanges: boolean }) {
+function OptionalBlockColor({ label, color, fallback, onChange }: { label: string; color: string; fallback: string; onChange: (color: string) => void }) {
+  const { t } = useLanguage();
+  const [hex, setHex] = useState(color);
+  useEffect(() => setHex(color), [color]);
+  const valid = /^#[0-9a-f]{6}$/i;
+  return <div className="space-y-1.5">
+    <Label>{label}</Label>
+    <div className="flex items-center gap-2">
+      <input type="color" aria-label={label} value={valid.test(color) ? color : valid.test(fallback) ? fallback : '#000000'} onChange={(event) => onChange(event.target.value)} className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-950" />
+      <Input aria-label={`${label} — ${t('landingHexCode')}`} value={hex} maxLength={7} spellCheck={false} placeholder={t('landingColorDefault')} onChange={(event) => { const next = event.target.value; setHex(next); if (valid.test(next)) onChange(next); else if (!next) onChange(''); }} onBlur={() => setHex(color)} className="min-w-0 font-mono uppercase" />
+    </div>
+    {color && <button type="button" className="text-xs font-semibold text-brand-700 underline dark:text-brand-300" onClick={() => onChange('')}>{t('landingUseDefaultColor')}</button>}
+  </div>;
+}
+
+function BlockColorSettings({ block, landing, colorTargets, colorTargetsUnavailable, onChange }: { block: LandingBlock; landing: import('./landing-api').ProducerLanding; colorTargets?: LandingColorTargets; colorTargetsUnavailable: boolean; onChange: (block: LandingBlock) => void }) {
+  const { t, language } = useLanguage();
+  if (block.type === 'spacer') return null;
+  const change = (key: string, color: string) => onChange(setValue(block, key, color));
+  const supportsButton = ['hero', 'catalog', 'cta', 'services', 'contact', 'licenseInfo'].includes(block.type);
+  return <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 dark:border-slate-700">
+    <div><h4 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingSectionColors')}</h4><p className="mt-1 text-xs leading-5 text-slate-500">{t('landingSectionColorsHint')}</p></div>
+    <OptionalBlockColor key={`${block.id}-section`} label={t('landingSectionBackground')} color={value(block, 'sectionColor')} fallback={block.type === 'cta' ? landing.secondaryColor : '#151515'} onChange={(color) => change('sectionColor', color)} />
+    {supportsButton && <OptionalBlockColor key={`${block.id}-button`} label={t('landingSectionButtonColor')} color={value(block, 'buttonColor')} fallback={landing.primaryColor} onChange={(color) => change('buttonColor', color)} />}
+    {block.type === 'stats' && <div className="space-y-4"><p className="text-xs font-semibold text-slate-500">{t('landingIndividualCardsHint')}</p>{[1, 2, 3].map((index) => <OptionalBlockColor key={`${block.id}-stat-${index}`} label={t('landingCardColor').replace('{number}', index.toLocaleString(language))} color={value(block, `stat${index}Color`)} fallback="#151515" onChange={(color) => change(`stat${index}Color`, color)} />)}</div>}
+    {(block.type === 'catalog' || block.type === 'licenseInfo') && <details className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"><summary className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200">{t('landingIndividualItems')}</summary><div className="mt-3 space-y-4">{colorTargetsUnavailable ? <p className="text-xs text-slate-500">{t('landingIndividualItemsUnavailable')}</p> : !colorTargets ? <p className="text-xs text-slate-500">{t('loading')}</p> : (block.type === 'catalog' ? colorTargets.beats : colorTargets.licenses).length === 0 ? <p className="text-xs text-slate-500">{t('landingIndividualItemsEmpty')}</p> : (block.type === 'catalog' ? colorTargets.beats : colorTargets.licenses).map((item) => <div key={item.id} className="space-y-3 border-t border-slate-200 pt-3 dark:border-slate-700"><p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{item.label}</p><OptionalBlockColor key={`${block.id}-${item.id}-card`} label={t('landingItemBackground')} color={value(block, `${block.type === 'catalog' ? 'beat' : 'license'}CardColor:${item.id}`)} fallback="#151515" onChange={(color) => change(`${block.type === 'catalog' ? 'beat' : 'license'}CardColor:${item.id}`, color)} /><OptionalBlockColor key={`${block.id}-${item.id}-button`} label={t('landingItemButton')} color={value(block, `${block.type === 'catalog' ? 'beat' : 'license'}ButtonColor:${item.id}`)} fallback={value(block, 'buttonColor') || landing.primaryColor} onChange={(color) => change(`${block.type === 'catalog' ? 'beat' : 'license'}ButtonColor:${item.id}`, color)} /></div>)}</div></details>}
+  </div>;
+}
+
+export function LandingBuilder({ colorTargets, colorTargetsUnavailable, value: initialValue, title, previewUrl, landing, onChange, onSave, saving, hasChanges }: { colorTargets?: LandingColorTargets; colorTargetsUnavailable: boolean; value: LandingDocument | null | undefined; title?: string; previewUrl: string | null; landing: import("./landing-api").ProducerLanding; onChange: (value: LandingDocument) => void; onSave: () => void; saving: boolean; hasChanges: boolean }) {
   const { t } = useLanguage();
   const [document, setDocument] = useState(() => normalizeLandingDocument(initialValue, title));
   const [selectedId, setSelectedId] = useState(document.blocks[0]?.id ?? null);
@@ -194,7 +223,7 @@ export function LandingBuilder({ value: initialValue, title, previewUrl, landing
         </aside>
         <aside className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-4 flex items-start justify-between gap-2"><div><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingEditSection')}</h3><p className="mt-1 text-xs text-slate-500">{selected ? t(`landingBlock${selected.type}`) : t('landingSelectBlock')}</p></div>{selected && <div className="flex gap-1"><button type="button" aria-label={t('duplicateBlock')} title={t('duplicateBlock')} onClick={() => duplicate(selected)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><Copy size={15} /></button><button type="button" aria-label={t('deleteBlock')} title={t('deleteBlock')} onClick={() => remove(selected.id)} className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"><Trash2 size={15} /></button></div>}</div>
-          {selected ? <BlockSettings block={selected} onChange={(next) => commit({ ...document, blocks: document.blocks.map((item) => item.id === next.id ? next : item) })} /> : <p className="text-sm text-slate-500">{t('landingEmptySections')}</p>}
+          {selected ? <><BlockSettings block={selected} onChange={(next) => commit({ ...document, blocks: document.blocks.map((item) => item.id === next.id ? next : item) })} /><BlockColorSettings block={selected} landing={landing} colorTargets={colorTargets} colorTargetsUnavailable={colorTargetsUnavailable} onChange={(next) => commit({ ...document, blocks: document.blocks.map((item) => item.id === next.id ? next : item) })} /></> : <p className="text-sm text-slate-500">{t('landingEmptySections')}</p>}
         </aside>
         <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700"><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingLivePreview')}</h3><p className="mt-1 text-xs text-slate-500">{t('landingPreviewHint')}</p></div>
