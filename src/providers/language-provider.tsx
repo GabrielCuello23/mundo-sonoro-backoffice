@@ -3936,6 +3936,11 @@ Object.assign(extra.fr, {
 });
 
 Object.assign(extra.es, {
+  landingColorsTitle: "Colores de tu web",
+  landingColorsHint: "Elegí cualquier color con el selector o escribí su código hexadecimal. Mirá el resultado en la vista previa y guardá los cambios.",
+  landingPrimaryColorHint: "Botones, enlaces y detalles destacados.",
+  landingSecondaryColorHint: "Fondo de las secciones de llamada a la acción.",
+  landingHexCode: "Código hexadecimal",
   landingGettingStarted: "Empezá por una sección",
   landingGettingStartedHint: "Elegí una sección, editá su contenido y revisá cómo queda en la vista previa. Guardá cuando estés conforme.",
   landingUnsavedChanges: "Tenés cambios sin guardar",
@@ -3993,6 +3998,11 @@ Object.assign(extra.es, {
   deleteBlock: "Eliminar bloque",
 });
 Object.assign(extra.en, {
+  landingColorsTitle: "Your website colors",
+  landingColorsHint: "Choose any color with the picker or enter its hexadecimal code. Check the preview and save your changes.",
+  landingPrimaryColorHint: "Buttons, links and highlighted details.",
+  landingSecondaryColorHint: "Background of call-to-action sections.",
+  landingHexCode: "Hexadecimal code",
   landingGettingStarted: "Start with a section",
   landingGettingStartedHint: "Choose a section, edit its content and check the preview. Save when you are ready.",
   landingUnsavedChanges: "You have unsaved changes",
@@ -4050,6 +4060,11 @@ Object.assign(extra.en, {
   deleteBlock: "Delete block",
 });
 Object.assign(extra.pt, {
+  landingColorsTitle: "Cores do seu site",
+  landingColorsHint: "Escolha qualquer cor no seletor ou digite seu código hexadecimal. Confira a prévia e salve as alterações.",
+  landingPrimaryColorHint: "Botões, links e detalhes destacados.",
+  landingSecondaryColorHint: "Fundo das seções de chamada para ação.",
+  landingHexCode: "Código hexadecimal",
   landingGettingStarted: "Comece por uma seção",
   landingGettingStartedHint: "Escolha uma seção, edite seu conteúdo e confira a prévia. Salve quando estiver pronto.",
   landingUnsavedChanges: "Você tem alterações não salvas",
@@ -4107,6 +4122,11 @@ Object.assign(extra.pt, {
   deleteBlock: "Excluir bloco",
 });
 Object.assign(extra.it, {
+  landingColorsTitle: "Colori del tuo sito",
+  landingColorsHint: "Scegli un colore con il selettore o inserisci il codice esadecimale. Controlla l’anteprima e salva le modifiche.",
+  landingPrimaryColorHint: "Pulsanti, link e dettagli in evidenza.",
+  landingSecondaryColorHint: "Sfondo delle sezioni di invito all’azione.",
+  landingHexCode: "Codice esadecimale",
   landingGettingStarted: "Inizia da una sezione",
   landingGettingStartedHint: "Scegli una sezione, modifica il contenuto e controlla l’anteprima. Salva quando sei pronto.",
   landingUnsavedChanges: "Hai modifiche non salvate",
@@ -4164,6 +4184,11 @@ Object.assign(extra.it, {
   deleteBlock: "Elimina blocco",
 });
 Object.assign(extra.de, {
+  landingColorsTitle: "Farben deiner Website",
+  landingColorsHint: "Wähle eine Farbe oder gib ihren Hexadezimalcode ein. Prüfe die Vorschau und speichere deine Änderungen.",
+  landingPrimaryColorHint: "Schaltflächen, Links und hervorgehobene Details.",
+  landingSecondaryColorHint: "Hintergrund der Call-to-Action-Abschnitte.",
+  landingHexCode: "Hexadezimalcode",
   landingGettingStarted: "Beginne mit einem Abschnitt",
   landingGettingStartedHint: "Wähle einen Abschnitt, bearbeite den Inhalt und prüfe die Vorschau. Speichere, wenn du fertig bist.",
   landingUnsavedChanges: "Du hast ungespeicherte Änderungen",
@@ -4221,6 +4246,11 @@ Object.assign(extra.de, {
   deleteBlock: "Block löschen",
 });
 Object.assign(extra.fr, {
+  landingColorsTitle: "Couleurs de votre site",
+  landingColorsHint: "Choisissez une couleur ou saisissez son code hexadécimal. Vérifiez l’aperçu et enregistrez vos modifications.",
+  landingPrimaryColorHint: "Boutons, liens et éléments mis en évidence.",
+  landingSecondaryColorHint: "Fond des sections d’appel à l’action.",
+  landingHexCode: "Code hexadécimal",
   landingGettingStarted: "Commencez par une section",
   landingGettingStartedHint: "Choisissez une section, modifiez son contenu et vérifiez l’aperçu. Enregistrez quand vous êtes prêt.",
   landingUnsavedChanges: "Vous avez des modifications non enregistrées",
