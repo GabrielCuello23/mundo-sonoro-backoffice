@@ -38,12 +38,18 @@ const statusKeys: Record<ProducerProspectStatus, string> = {
   NO_RESPONSE: "prospectNoResponse",
 };
 
-function hasSocialLinks(socialLinks: Record<string, unknown> | null): boolean {
+function hasSocialLinks(
+  socialLinks: Record<string, unknown> | null,
+  youtubeChannelUrl: string | null,
+  youtubeHandle: string | null,
+): boolean {
   return Boolean(
-    socialLinks &&
-      Object.values(socialLinks).some((value) =>
-        typeof value === "string" ? Boolean(value.trim()) : Boolean(value),
-      ),
+    youtubeChannelUrl ||
+      youtubeHandle ||
+      (socialLinks &&
+        Object.values(socialLinks).some((value) =>
+          typeof value === "string" ? Boolean(value.trim()) : Boolean(value),
+        )),
   );
 }
 
@@ -187,7 +193,11 @@ export function YoutubeProducersPage() {
               {query.data.items.map((prospect) => {
                 const isNew = new Date(prospect.createdAt).getTime() >= newProspectCutoff;
                 const hasEmail = prospect.emails.length > 0;
-                const socialsAvailable = hasSocialLinks(prospect.socialLinks);
+                const socialsAvailable = hasSocialLinks(
+                  prospect.socialLinks,
+                  prospect.youtubeChannelUrl,
+                  prospect.youtubeHandle,
+                );
                 return (
                   <article key={prospect.id} className={`relative overflow-hidden rounded-xl border p-4 shadow-sm transition-colors ${isNew ? "border-emerald-300 bg-emerald-50/40 dark:border-emerald-900 dark:bg-emerald-950/10" : "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900/50"}`}>
                   {isNew && <div className="absolute inset-y-0 left-0 w-1 bg-emerald-500" />}
