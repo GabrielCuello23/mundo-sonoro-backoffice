@@ -111,13 +111,12 @@ const LICENSE_PRESETS: LicenseDraft[] = [
   },
 ];
 
-function formatBytes(bytes: number): string {
-  return bytes < 1024 * 1024
-    ? `${(bytes / 1024).toFixed(1)} KB`
-    : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+function formatBytes(bytes: number, language: string): string {
+  const kilo = bytes < 1024 * 1024;
+  return new Intl.NumberFormat(language, { style: "unit", unit: kilo ? "kilobyte" : "megabyte", maximumFractionDigits: 1 }).format(bytes / (kilo ? 1024 : 1024 * 1024));
 }
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("es-AR", {
+function formatDate(value: string, language: string): string {
+  return new Intl.DateTimeFormat(language, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
@@ -217,7 +216,7 @@ export function CatalogPage() {
     setEditingBeat(null);
     toast.success(
       scheduledAt
-        ? t("scheduledBeat").replace("{date}", formatDate(scheduledAt))
+        ? t("scheduledBeat").replace("{date}", formatDate(scheduledAt, language))
         : editing
           ? t("beatUpdated")
           : status === "PUBLISHED"
@@ -411,7 +410,7 @@ export function CatalogPage() {
                     {selectedFile.name}
                   </p>
                   <p className="text-xs text-slate-500">
-                    {formatBytes(selectedFile.size)}
+                    {formatBytes(selectedFile.size, language)}
                   </p>
                 </div>
               </div>
@@ -513,7 +512,7 @@ function BeatUploadForm({
   onCancel: () => void;
   onCreated: (status: "DRAFT" | "PUBLISHED") => void;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState("");
@@ -698,7 +697,7 @@ function BeatUploadForm({
                     {audioFile?.name ?? t("chooseAudio")}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {audioFile ? formatBytes(audioFile.size) : t("max500Mb")}
+                    {audioFile ? formatBytes(audioFile.size, language) : t("max500Mb")}
                   </span>
                 </span>
               </button>
@@ -1005,14 +1004,14 @@ function BeatRow({
             </Badge>
           </div>
           <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-500">
-            <span>{formatBytes(beat.audio.sizeBytes)}</span>
+            <span>{formatBytes(beat.audio.sizeBytes, language)}</span>
             <span>·</span>
-            <span>{formatDate(beat.createdAt)}</span>
+            <span>{formatDate(beat.createdAt, language)}</span>
             {isScheduled && beat.scheduledAt && (
               <>
                 <span>·</span>
                 <span>
-                  {t("publicationDate")}: {formatDate(beat.scheduledAt)}
+                  {t("publicationDate")}: {formatDate(beat.scheduledAt, language)}
                 </span>
               </>
             )}
@@ -1110,7 +1109,7 @@ function AudioAssetRow({
   onDelete: () => void;
   deleting: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-slate-200 p-4 lg:flex-row lg:items-center lg:justify-between dark:border-slate-700">
       <div className="flex min-w-0 items-center gap-3">
@@ -1125,9 +1124,9 @@ function AudioAssetRow({
             <Badge className="bg-slate-100 uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {asset.extension}
             </Badge>
-            <span>{formatBytes(asset.sizeBytes)}</span>
+            <span>{formatBytes(asset.sizeBytes, language)}</span>
             <span>·</span>
-            <span>{formatDate(asset.createdAt)}</span>
+            <span>{formatDate(asset.createdAt, language)}</span>
             {linkedBeat && (
               <Badge className="bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                 {t("audioLinked")}: {linkedBeat.title}
