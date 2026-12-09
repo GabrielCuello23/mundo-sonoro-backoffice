@@ -47,12 +47,12 @@ export function PlaylistsPage() {
   useEffect(() => { if (!selectedPlaylistId && playlists[0]) setSelectedPlaylistId(playlists[0].id); }, [playlists, selectedPlaylistId]);
   const createMutation = useMutation({
     mutationFn: () => createPlaylist(newPlaylistName.trim(), newPlaylistDescription.trim()),
-    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => [playlist, ...(current ?? [])]); setSelectedPlaylistId(playlist.id); setNewPlaylistName(''); setNewPlaylistDescription(''); toast.success('Playlist creada'); },
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => [playlist, ...(current ?? [])]); setSelectedPlaylistId(playlist.id); setNewPlaylistName(''); setNewPlaylistDescription(''); toast.success(t("playlistCreateSuccess")); },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
   const updateMutation = useMutation({
     mutationFn: () => updatePlaylist(editingPlaylistId!, { name: editingPlaylistName.trim(), description: editingPlaylistDescription.trim() || null }),
-    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setEditingPlaylistId(null); toast.success('Playlist actualizada'); },
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setEditingPlaylistId(null); toast.success(t("playlistUpdateSuccess")); },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
   const addMutation = useMutation({
@@ -80,7 +80,7 @@ export function PlaylistsPage() {
   });
   const reorderMutation = useMutation({
     mutationFn: ({ playlistId, beatIds }: { playlistId: string; beatIds: string[] }) => reorderPlaylist(playlistId, beatIds),
-    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setDraggedPlaylistItemId(null); toast.success('Orden de la playlist actualizado'); },
+    onSuccess: (playlist) => { queryClient.setQueryData<Playlist[]>(['playlists'], (current) => (current ?? []).map((item) => item.id === playlist.id ? playlist : item)); setDraggedPlaylistItemId(null); toast.success(t("playlistOrderSuccess")); },
     onError: (error) => { void queryClient.invalidateQueries({ queryKey: ['playlists'] }); setDraggedPlaylistItemId(null); toast.error(getApiErrorMessage(error)); },
   });
   const handlePlaylistItemDrop = (playlistId: string, targetItemId: string) => {

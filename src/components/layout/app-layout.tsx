@@ -40,6 +40,7 @@ import { apiClient } from "@/lib/api-client";
 import { canAccess } from "@/lib/permissions";
 import { LanguageSwitcher, useLanguage } from "@/providers/language-provider";
 import { NotificationsBell } from "@/features/notifications/notifications-bell";
+import { ProducerSetupGuide } from "@/features/dashboard/producer-setup-guide";
 import { AssistantPanel } from "@/features/assistant/assistant-panel";
 
 const navigation = [
@@ -311,6 +312,7 @@ export function AppLayout() {
           </div>
         </header>
         <main className="p-4 md:p-8">
+          {user?.role === "producer" && <ProducerSetupGuide />}
           <Outlet />
         </main>
       </div>

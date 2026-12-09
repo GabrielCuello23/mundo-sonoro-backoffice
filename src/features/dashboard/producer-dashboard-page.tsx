@@ -10,8 +10,6 @@ import {
   PackageCheck,
   ShoppingBag,
 } from "lucide-react";
-import { format, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
 import {
   Area,
   AreaChart,
@@ -34,7 +32,7 @@ export function ProducerDashboardPage() {
     queryKey: ["producer-dashboard"],
     queryFn: getProducerDashboard,
   });
-  if (isLoading || !data)
+  if (isLoading)
     return (
       <div className="space-y-6">
         <div className="h-10 w-72 animate-pulse rounded bg-slate-200" />
@@ -48,54 +46,54 @@ export function ProducerDashboardPage() {
         </div>
       </div>
     );
-  if (isError)
+  if (isError || !data)
     return (
       <Card>
         <CardContent className="py-16 text-center text-sm text-red-600">
-          {t("producerAnalyticsDescription")}
+          {t("producerDashboardError")}
         </CardContent>
       </Card>
     );
   const cards = [
     {
       label: t("grossRevenue"),
-      value: formatCurrency(data.stats.grossRevenue),
+      value: formatCurrency(data.stats.grossRevenue, language),
       icon: DollarSign,
       color: "bg-emerald-50 text-emerald-600",
     },
     {
       label: t("licenseSales"),
-      value: formatNumber(data.stats.sales),
+      value: formatNumber(data.stats.sales, language),
       icon: ShoppingBag,
       color: "bg-coral-50 text-coral-600",
     },
     {
       label: t("publishedBeats"),
-      value: formatNumber(data.stats.publishedBeats),
+      value: formatNumber(data.stats.publishedBeats, language),
       icon: Disc3,
       color: "bg-mint-50 text-mint-700",
     },
     {
       label: t("paidOrders"),
-      value: formatNumber(data.stats.orders),
+      value: formatNumber(data.stats.orders, language),
       icon: PackageCheck,
       color: "bg-amber-50 text-amber-600",
     },
     {
       label: t("likesReceived"),
-      value: formatNumber(data.stats.totalLikes),
+      value: formatNumber(data.stats.totalLikes, language),
       icon: Heart,
       color: "bg-pink-50 text-pink-600",
     },
     {
-      label: "Reproducciones",
-      value: formatNumber(data.stats.plays),
+      label: t("producerPlayCount"),
+      value: formatNumber(data.stats.plays, language),
       icon: Activity,
       color: "bg-violet-50 text-violet-600",
     },
     {
-      label: "Descargas gratis",
-      value: formatNumber(data.stats.freeDownloads),
+      label: t("producerFreeDownloadCount"),
+      value: formatNumber(data.stats.freeDownloads, language),
       icon: Download,
       color: "bg-sky-50 text-sky-600",
     },
@@ -134,12 +132,12 @@ export function ProducerDashboardPage() {
           <CardContent className="pt-5">
             <p className="text-sm text-slate-500">{t("averageSale")}</p>
             <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-              {formatCurrency(data.stats.averageSale)}
+              {formatCurrency(data.stats.averageSale, language)}
             </p>
             {data.stats.revenueChange !== null && (
               <p className="mt-3 flex items-center gap-1 text-xs font-medium text-emerald-600">
                 <ArrowUpRight size={14} />
-                {data.stats.revenueChange}%{" "}
+                {data.stats.revenueChange.toLocaleString(language)}%{" "}
                 <span className="font-normal text-slate-400">
                   {t("previousMonth")}
                 </span>
@@ -152,14 +150,14 @@ export function ProducerDashboardPage() {
             <p className="text-sm text-slate-500">{t("catalogStatus")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge className="bg-emerald-50 text-emerald-700">
-                {formatNumber(data.stats.publishedBeats)}{" "}
+                {formatNumber(data.stats.publishedBeats, language)}{" "}
                 {t("published").toLowerCase()}
               </Badge>
               <Badge className="bg-amber-50 text-amber-700">
-                {formatNumber(data.stats.draftBeats)} {t("drafts")}
+                {formatNumber(data.stats.draftBeats, language)} {t("drafts")}
               </Badge>
               <Badge className="bg-slate-100 text-slate-600">
-                {formatNumber(data.stats.totalBeats)} {t("total")}
+                {formatNumber(data.stats.totalBeats, language)} {t("total")}
               </Badge>
             </div>
           </CardContent>
@@ -205,8 +203,8 @@ export function ProducerDashboardPage() {
               <Tooltip
                 formatter={(value, name) => [
                   name === "revenue"
-                    ? formatCurrency(Number(value))
-                    : formatNumber(Number(value)),
+                    ? formatCurrency(Number(value), language)
+                    : formatNumber(Number(value), language),
                   name === "revenue" ? t("revenue") : t("sales"),
                 ]}
               />
@@ -270,7 +268,7 @@ export function ProducerDashboardPage() {
                           fill="currentColor"
                           className="text-pink-600"
                         />
-                        {formatNumber(beat.likes)}
+                        {formatNumber(beat.likes, language)}
                       </span>
                     </TD>
                   </TR>
@@ -312,9 +310,7 @@ export function ProducerDashboardPage() {
                     </TD>
                     <TD>{sale.licenseName}</TD>
                     <TD>
-                      {format(parseISO(sale.createdAt), "d MMM, HH:mm", {
-                        locale: language === "es" ? es : undefined,
-                      })}
+                      {new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(sale.createdAt))}
                     </TD>
                   </TR>
                 ))

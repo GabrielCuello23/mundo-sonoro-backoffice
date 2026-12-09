@@ -756,7 +756,7 @@ export function ProfileStorePage() {
               <Card>
                 <CardHeader>
                   <div>
-                    <CardTitle>{t("payments")}</CardTitle>
+                    <CardTitle id="payments">{t("payments")}</CardTitle>
                     <p className="mt-1 text-xs text-slate-500">
                       {t("paymentConnectionHint")}
                     </p>
@@ -780,7 +780,7 @@ export function ProfileStorePage() {
                       </p>
                       <p className="mt-1 leading-5 text-slate-500">
                         {mercadoPagoQuery.data?.connected
-                          ? `Cuenta vinculada: ${mercadoPagoQuery.data.mpUserId}`
+                          ? t("mercadoPagoLinkedAccount").replace("{id}", mercadoPagoQuery.data.mpUserId ?? "")
                           : t("mercadoPagoConnectError")}
                       </p>
                     </div>

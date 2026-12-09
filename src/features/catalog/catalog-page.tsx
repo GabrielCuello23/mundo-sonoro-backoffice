@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -137,7 +138,8 @@ export function CatalogPage() {
   const [assetsPageSize, setAssetsPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
-  const [showBeatForm, setShowBeatForm] = useState(false);
+  const [searchParams] = useSearchParams();
+  const [showBeatForm, setShowBeatForm] = useState(searchParams.get("create") === "1");
   const [createFromAsset, setCreateFromAsset] = useState<AudioAsset | null>(
     null,
   );
@@ -531,11 +533,11 @@ function BeatUploadForm({
     if (!file) return;
     const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
     if (!ACCEPTED_AUDIO_EXTENSIONS.includes(extension)) {
-      toast.error("El beat debe ser MP3, WAV, FLAC o M4A.");
+      toast.error(t("beatAudioFormatError"));
       return;
     }
     if (file.size > MAX_AUDIO_SIZE) {
-      toast.error("El audio supera el límite de 500 MB.");
+      toast.error(t("beatAudioSizeError"));
       return;
     }
     setAudioFile(file);
@@ -544,11 +546,11 @@ function BeatUploadForm({
     if (!file) return;
     const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
     if (!ACCEPTED_IMAGE_EXTENSIONS.includes(extension)) {
-      toast.error("La portada debe ser JPG, PNG o WEBP.");
+      toast.error(t("beatCoverFormatError"));
       return;
     }
     if (file.size > MAX_IMAGE_SIZE) {
-      toast.error("La portada supera el límite de 10 MB.");
+      toast.error(t("beatCoverSizeError"));
       return;
     }
     setCoverFile(file);
@@ -562,18 +564,18 @@ function BeatUploadForm({
   }
   async function save(status: "DRAFT" | "PUBLISHED") {
     if (!title.trim()) {
-      toast.error("Agregá un título para el beat.");
+      toast.error(t("beatTitleRequired"));
       return;
     }
     if (!audioFile) {
-      toast.error("Seleccioná el audio del beat.");
+      toast.error(t("beatAudioRequired"));
       return;
     }
     if (
       status === "PUBLISHED" &&
       !licenses.some((license) => license.enabled)
     ) {
-      toast.error("Activá al menos una licencia para publicar el beat.");
+      toast.error(t("beatLicenseRequired"));
       return;
     }
     setIsSaving(true);
