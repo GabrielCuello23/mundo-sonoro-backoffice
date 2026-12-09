@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  CalendarClock,
   ExternalLink,
   Loader2,
   Mail,
@@ -170,10 +169,6 @@ export function YoutubeProducersPage() {
               <option value="BOTH">{t("prospectContactBoth")}</option>
             </select>
           </div>
-          <p className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <CalendarClock size={14} />
-            {t("prospectNewHint")}
-          </p>
         </CardHeader>
         <CardContent className="space-y-4">
           {query.isLoading ? (
