@@ -6857,6 +6857,12 @@ Object.assign(translations.es, {
   prospectHasSocials: "Redes disponibles",
   prospectNoSocials: "Sin redes",
   prospectPublishedCount: "videos",
+  prospectFavorites: "Canales favoritos",
+  prospectFavoriteCount: "canales guardados",
+  prospectFavoritesEmpty: "Todavía no guardaste canales favoritos.",
+  prospectAddFavorite: "Agregar a favoritos",
+  prospectRemoveFavorite: "Quitar de favoritos",
+  prospectOpenChannel: "Abrir canal",
 });
 Object.assign(translations.en, {
   prospectSortBy: "Sort by",
@@ -6879,6 +6885,12 @@ Object.assign(translations.en, {
   prospectHasSocials: "Social links available",
   prospectNoSocials: "No social links",
   prospectPublishedCount: "videos",
+  prospectFavorites: "Favorite channels",
+  prospectFavoriteCount: "saved channels",
+  prospectFavoritesEmpty: "You have not saved any favorite channels yet.",
+  prospectAddFavorite: "Add to favorites",
+  prospectRemoveFavorite: "Remove from favorites",
+  prospectOpenChannel: "Open channel",
 });
 Object.assign(translations.pt, {
   prospectSortBy: "Ordenar por",
@@ -6901,6 +6913,12 @@ Object.assign(translations.pt, {
   prospectHasSocials: "Redes disponíveis",
   prospectNoSocials: "Sem redes",
   prospectPublishedCount: "vídeos",
+  prospectFavorites: "Canais favoritos",
+  prospectFavoriteCount: "canais salvos",
+  prospectFavoritesEmpty: "Você ainda não salvou canais favoritos.",
+  prospectAddFavorite: "Adicionar aos favoritos",
+  prospectRemoveFavorite: "Remover dos favoritos",
+  prospectOpenChannel: "Abrir canal",
 });
 Object.assign(translations.it, {
   prospectSortBy: "Ordina per",
@@ -6923,6 +6941,12 @@ Object.assign(translations.it, {
   prospectHasSocials: "Profili social disponibili",
   prospectNoSocials: "Senza profili social",
   prospectPublishedCount: "video",
+  prospectFavorites: "Canali preferiti",
+  prospectFavoriteCount: "canali salvati",
+  prospectFavoritesEmpty: "Non hai ancora salvato canali preferiti.",
+  prospectAddFavorite: "Aggiungi ai preferiti",
+  prospectRemoveFavorite: "Rimuovi dai preferiti",
+  prospectOpenChannel: "Apri canale",
 });
 Object.assign(translations.de, {
   prospectSortBy: "Sortieren nach",
@@ -6945,6 +6969,12 @@ Object.assign(translations.de, {
   prospectHasSocials: "Social-Media-Links vorhanden",
   prospectNoSocials: "Keine Social-Media-Links",
   prospectPublishedCount: "Videos",
+  prospectFavorites: "Bevorzugte Kanäle",
+  prospectFavoriteCount: "gespeicherte Kanäle",
+  prospectFavoritesEmpty: "Du hast noch keine Lieblingskanäle gespeichert.",
+  prospectAddFavorite: "Zu Favoriten hinzufügen",
+  prospectRemoveFavorite: "Aus Favoriten entfernen",
+  prospectOpenChannel: "Kanal öffnen",
 });
 Object.assign(translations.fr, {
   prospectSortBy: "Trier par",
@@ -6967,4 +6997,10 @@ Object.assign(translations.fr, {
   prospectHasSocials: "Réseaux disponibles",
   prospectNoSocials: "Sans réseaux",
   prospectPublishedCount: "vidéos",
+  prospectFavorites: "Chaînes favorites",
+  prospectFavoriteCount: "chaînes enregistrées",
+  prospectFavoritesEmpty: "Vous n’avez pas encore enregistré de chaîne favorite.",
+  prospectAddFavorite: "Ajouter aux favoris",
+  prospectRemoveFavorite: "Retirer des favoris",
+  prospectOpenChannel: "Ouvrir la chaîne",
 });

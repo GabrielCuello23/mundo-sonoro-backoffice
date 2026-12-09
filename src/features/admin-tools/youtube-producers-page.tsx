@@ -1,24 +1,65 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Bookmark,
   ExternalLink,
   Loader2,
   Mail,
   Music2,
+  X,
   Search,
   Share2,
   Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { useLanguage } from "@/providers/language-provider";
+import { useAuthStore } from "@/stores/auth-store";
 import {
   getProducerProspects,
   updateProducerProspectStatus,
   type ProducerProspectStatus,
 } from "./admin-tools-api";
+
+interface SavedYoutubeProspect {
+  id: string;
+  name: string;
+  youtubeChannelUrl: string | null;
+  youtubeHandle: string | null;
+}
+
+function readSavedProspects(storageKey: string | null): SavedYoutubeProspect[] {
+  if (!storageKey) return [];
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    if (!Array.isArray(value)) return [];
+    return value.filter(
+      (item): item is SavedYoutubeProspect =>
+        Boolean(item) &&
+        typeof item.id === "string" &&
+        typeof item.name === "string" &&
+        (typeof item.youtubeChannelUrl === "string" || item.youtubeChannelUrl === null) &&
+        (typeof item.youtubeHandle === "string" || item.youtubeHandle === null),
+    );
+  } catch {
+    return [];
+  }
+}
+
+function getYoutubeChannelUrl(
+  youtubeChannelUrl: string | null,
+  youtubeHandle: string | null,
+): string | null {
+  if (youtubeChannelUrl) return youtubeChannelUrl;
+  if (!youtubeHandle) return null;
+  const handle = youtubeHandle.startsWith("@")
+    ? youtubeHandle
+    : `@${youtubeHandle}`;
+  return `https://www.youtube.com/${handle}`;
+}
 
 const editableStatuses: Array<Exclude<ProducerProspectStatus, "NO_RESPONSE">> =
   [
@@ -54,7 +95,13 @@ function hasSocialLinks(
 
 export function YoutubeProducersPage() {
   const { t, language } = useLanguage();
+  const userId = useAuthStore((state) => state.user?.id);
+  const favoritesStorageKey = userId ? `youtube-producer-favorites:${userId}` : null;
   const queryClient = useQueryClient();
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const [favorites, setFavorites] = useState<SavedYoutubeProspect[]>(() =>
+    readSavedProspects(favoritesStorageKey),
+  );
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<ProducerProspectStatus | "">("");
   const [sortBy, setSortBy] = useState<"RECENT" | "MOST_PUBLISHED">("RECENT");
@@ -62,6 +109,24 @@ export function YoutubeProducersPage() {
   const [contact, setContact] = useState<"ANY" | "EMAIL" | "SOCIALS" | "BOTH">("ANY");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const saveFavorites = (nextFavorites: SavedYoutubeProspect[]) => {
+    setFavorites(nextFavorites);
+    if (favoritesStorageKey) {
+      try {
+        localStorage.setItem(favoritesStorageKey, JSON.stringify(nextFavorites));
+      } catch {
+        // Keep the current list available for this session if storage is unavailable.
+      }
+    }
+  };
+  const toggleFavorite = (prospect: SavedYoutubeProspect) => {
+    const isFavorite = favorites.some((favorite) => favorite.id === prospect.id);
+    saveFavorites(
+      isFavorite
+        ? favorites.filter((favorite) => favorite.id !== prospect.id)
+        : [prospect, ...favorites],
+    );
+  };
   const query = useQuery({
     queryKey: ["youtube-producer-prospects", page, pageSize, search, status, sortBy, periodDays, contact],
     queryFn: () =>
@@ -104,13 +169,79 @@ export function YoutubeProducersPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {t("youtubeProspects")}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          {t("youtubeProspectsHint")}
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {t("youtubeProspects")}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {t("youtubeProspectsHint")}
+          </p>
+        </div>
+        <div className="relative shrink-0">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setFavoritesOpen((current) => !current)}
+            aria-label={`${t("prospectFavorites")} (${favorites.length})`}
+            aria-expanded={favoritesOpen}
+            title={t("prospectFavorites")}
+          >
+            <Bookmark size={18} fill={favorites.length ? "currentColor" : "none"} />
+            {favorites.length > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-bold text-white">
+                {favorites.length > 99 ? "99+" : favorites.length}
+              </span>
+            )}
+          </Button>
+          {favoritesOpen && (
+            <div className="absolute right-0 top-12 z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
+              <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+                <p className="text-sm font-bold text-slate-900 dark:text-white">
+                  {t("prospectFavorites")}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {new Intl.NumberFormat(language).format(favorites.length)} {t("prospectFavoriteCount")}
+                </p>
+              </div>
+              <div className="max-h-96 overflow-y-auto">
+                {favorites.length ? (
+                  favorites.map((favorite) => (
+                    <div key={favorite.id} className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 last:border-0 dark:border-slate-800">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{favorite.name}</p>
+                        {favorite.youtubeHandle && <p className="truncate text-xs text-slate-500">{favorite.youtubeHandle}</p>}
+                      </div>
+                      {favorite.youtubeChannelUrl && (
+                        <a
+                          href={favorite.youtubeChannelUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${t("prospectOpenChannel")}: ${favorite.name}`}
+                          title={t("prospectOpenChannel")}
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-brand-700 transition hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-slate-800"
+                        >
+                          <ExternalLink size={16} />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => saveFavorites(favorites.filter((item) => item.id !== favorite.id))}
+                        aria-label={`${t("prospectRemoveFavorite")}: ${favorite.name}`}
+                        title={t("prospectRemoveFavorite")}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-slate-800"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p className="p-6 text-center text-sm text-slate-500">{t("prospectFavoritesEmpty")}</p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <Card>
         <CardHeader className="space-y-4">
@@ -202,6 +333,24 @@ export function YoutubeProducersPage() {
                         <h2 className="text-base font-semibold text-slate-950 dark:text-white">
                           {prospect.name || t("unknownProducer")}
                         </h2>
+                        <button
+                          type="button"
+                          onClick={() => toggleFavorite({
+                            id: prospect.id,
+                            name: prospect.name || t("unknownProducer"),
+                            youtubeChannelUrl: getYoutubeChannelUrl(
+                              prospect.youtubeChannelUrl,
+                              prospect.youtubeHandle,
+                            ),
+                            youtubeHandle: prospect.youtubeHandle,
+                          })}
+                          aria-label={`${favorites.some((favorite) => favorite.id === prospect.id) ? t("prospectRemoveFavorite") : t("prospectAddFavorite")}: ${prospect.name || t("unknownProducer")}`}
+                          aria-pressed={favorites.some((favorite) => favorite.id === prospect.id)}
+                          title={favorites.some((favorite) => favorite.id === prospect.id) ? t("prospectRemoveFavorite") : t("prospectAddFavorite")}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${favorites.some((favorite) => favorite.id === prospect.id) ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" : "text-slate-400 hover:bg-slate-100 hover:text-amber-600 dark:hover:bg-slate-800"}`}
+                        >
+                          <Bookmark size={16} fill={favorites.some((favorite) => favorite.id === prospect.id) ? "currentColor" : "none"} />
+                        </button>
                         {isNew && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"><Sparkles size={12} />{t("prospectNew")}</span>}
                         <span className={`rounded-full border px-2 py-1 text-xs font-medium ${statusTone[prospect.status]}`}>
                           {t(statusKeys[prospect.status])}
