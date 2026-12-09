@@ -184,7 +184,7 @@ export function ProducerDashboardPage() {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={290}>
-            <AreaChart data={data.salesTrend}>
+            <AreaChart data={data.salesTrend.map((item) => ({ ...item, month: item.monthStart ? new Intl.DateTimeFormat(language, { month: "short" }).format(new Date(item.monthStart)) : item.month }))}>
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}

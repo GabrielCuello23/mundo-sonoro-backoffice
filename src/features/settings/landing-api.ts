@@ -62,8 +62,15 @@ export type LandingColorTarget = { id: string; label: string };
 export type LandingColorTargets = { beats: LandingColorTarget[]; licenses: LandingColorTarget[] };
 
 export async function getLandingColorTargets(username: string, language: string): Promise<LandingColorTargets> {
-  const response = await apiClient.get<{ beats: Array<{ id: string; title: string; licenses: Array<{ id: string; name: string; type: string; priceCents: number }> }> }>(`/public/producers/${encodeURIComponent(username)}`);
-  const beats = response.data.beats ?? [];
+  type BeatOption = { id: string; title: string; licenses: Array<{ id: string; name: string; type: string; priceCents: number }> };
+  type OptionsPage = { items: BeatOption[]; pagination: { totalPages: number } };
+  const load = async (page: number) => (await apiClient.get<OptionsPage>(`/public/producers/${encodeURIComponent(username)}/catalog-options`, { params: { page, pageSize: 100 } })).data;
+  const first = await load(1);
+  const beats = [...first.items];
+  for (let page = 2; page <= first.pagination.totalPages; page += 4) {
+    const pages = await Promise.all(Array.from({ length: Math.min(4, first.pagination.totalPages - page + 1) }, (_, index) => load(page + index)));
+    beats.push(...pages.flatMap((result) => result.items));
+  }
   const licenses = Array.from(new Map(beats.flatMap((beat) => beat.licenses).map((license) => [`${license.type}:${license.name}:${license.priceCents}`, license])).values());
-  return { beats: beats.map((beat) => ({ id: beat.id, label: beat.title })), licenses: licenses.map((license) => ({ id: license.id, label: `${license.name} · ${new Intl.NumberFormat(language, { style: 'currency', currency: 'USD' }).format(license.priceCents / 100)}` })) };
+  return { beats: beats.map((beat) => ({ id: beat.id, label: beat.title })), licenses: licenses.map((license) => ({ id: license.id, label: `${license.name} · ${new Intl.NumberFormat(language, { style: 'currency', currency: 'ARS' }).format(license.priceCents / 100)}` })) };
 }

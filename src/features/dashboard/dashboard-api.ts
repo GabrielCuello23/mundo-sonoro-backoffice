@@ -37,7 +37,7 @@ export interface ProducerDashboardData {
     freeDownloads: number;
     conversionRate: number;
   };
-  salesTrend: { month: string; sales: number; revenue: number }[];
+  salesTrend: { month: string; monthStart?: string; sales: number; revenue: number }[];
   topBeats: {
     beatId: string;
     title: string;
