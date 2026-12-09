@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -11,7 +11,6 @@ import {
   LayoutTemplate,
   Megaphone,
   MoveVertical,
-  Save,
   Plus,
   Sparkles,
   Trash2,
@@ -152,25 +151,28 @@ function BlockColorSettings({ block, landing, colorTargets, colorTargetsUnavaila
   </div>;
 }
 
-export function LandingBuilder({ colorTargets, colorTargetsUnavailable, value: initialValue, title, previewUrl, landing, onChange, onSave, saving, hasChanges }: { colorTargets?: LandingColorTargets; colorTargetsUnavailable: boolean; value: LandingDocument | null | undefined; title?: string; previewUrl: string | null; landing: import("./landing-api").ProducerLanding; onChange: (value: LandingDocument) => void; onSave: () => void; saving: boolean; hasChanges: boolean }) {
+export function LandingBuilder({ colorTargets, colorTargetsUnavailable, value: initialValue, title, previewUrl, landing, onChange, activeStep = 'content', selectedBlockId = null, onSelectBlock = () => {}, onSave: _onSave, saving: _saving, hasChanges: _hasChanges }: { colorTargets?: LandingColorTargets; colorTargetsUnavailable: boolean; value: LandingDocument | null | undefined; title?: string; previewUrl: string | null; landing: import("./landing-api").ProducerLanding; onChange: (value: LandingDocument) => void; activeStep?: 'content' | 'design' | 'publish'; selectedBlockId?: string | null; onSelectBlock?: (blockId: string) => void; onSave?: () => void; saving?: boolean; hasChanges?: boolean }) {
   const { t } = useLanguage();
   const [document, setDocument] = useState(() => normalizeLandingDocument(initialValue, title));
   const [selectedId, setSelectedId] = useState(document.blocks[0]?.id ?? null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const sendDraft = () => {
+  useEffect(() => { if (selectedBlockId && document.blocks.some((block) => block.id === selectedBlockId)) setSelectedId(selectedBlockId); }, [selectedBlockId, document.blocks]);
+  const sendDraft = useCallback(() => {
     if (!previewUrl) return;
     frameRef.current?.contentWindow?.postMessage({ type: 'mundo-sonoro-landing-draft', landing: { ...landing, document } }, new URL(previewUrl).origin);
-  };
-  useEffect(() => { sendDraft(); });
+  }, [previewUrl, landing, document]);
+  useEffect(() => { sendDraft(); }, [sendDraft]);
   useEffect(() => {
     if (!previewUrl) return;
     const receive = (event: MessageEvent) => {
-      if (event.origin === new URL(previewUrl).origin && event.source === frameRef.current?.contentWindow && event.data?.type === 'mundo-sonoro-preview-ready') sendDraft();
+      if (event.origin !== new URL(previewUrl).origin || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type === 'mundo-sonoro-preview-ready') sendDraft();
+      if (event.data?.type === 'mundo-sonoro-preview-select' && typeof event.data.blockId === 'string') { setSelectedId(event.data.blockId); onSelectBlock(event.data.blockId); }
     };
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  });
+  }, [previewUrl, sendDraft, onSelectBlock]);
 
   const selected = useMemo(() => document.blocks.find((block) => block.id === selectedId) ?? document.blocks[0], [document.blocks, selectedId]);
   const commit = (next: LandingDocument) => { setDocument(next); onChange(next); };
@@ -194,17 +196,40 @@ export function LandingBuilder({ colorTargets, colorTargetsUnavailable, value: i
   const duplicate = (block: LandingBlock) => { const copy = { ...block, id: newId(), settings: { ...block.settings } }; const index = document.blocks.findIndex((item) => item.id === block.id); const blocks = [...document.blocks]; blocks.splice(index + 1, 0, copy); commit({ ...document, blocks }); setSelectedId(copy.id); };
   const drop = (targetId: string) => { if (!draggedId || draggedId === targetId) return; const from = document.blocks.findIndex((block) => block.id === draggedId); const to = document.blocks.findIndex((block) => block.id === targetId); const blocks = [...document.blocks]; const [moved] = blocks.splice(from, 1); blocks.splice(to, 0, moved); commit({ ...document, blocks }); setDraggedId(null); };
 
+  const firstUse = !landing.document?.blocks?.length;
+  const applyTemplate = (kind: 'showcase' | 'services' | 'blank') => {
+    const content: LandingBlock[] = kind === 'showcase'
+      ? [
+          { id: newId(), type: 'hero' as const, settings: { eyebrow: t('landingTemplateShowcaseEyebrow'), title: title || t('landingTemplateShowcaseTitle'), description: t('landingTemplateShowcaseDescription'), buttonLabel: t('landingTemplateShowcaseButton'), buttonUrl: '#store-catalog', align: 'center' } },
+          { id: newId(), type: 'catalog' as const, settings: { eyebrow: '', title: t('landingTemplateCatalogTitle'), description: '', layout: 'list' } },
+          { id: newId(), type: 'licenseInfo' as const, settings: { title: t('landingTemplateLicenseTitle'), description: '' } },
+        ]
+      : kind === 'services'
+        ? [
+            { id: newId(), type: 'hero' as const, settings: { eyebrow: t('landingTemplateServicesEyebrow'), title: title || t('landingTemplateServicesTitle'), description: t('landingTemplateServicesDescription'), buttonLabel: t('landingTemplateServicesButton'), buttonUrl: '#store-catalog', align: 'left' } },
+            { id: newId(), type: 'catalog' as const, settings: { eyebrow: '', title: t('landingTemplateCatalogTitle'), description: '', layout: 'list' } },
+            { id: newId(), type: 'services' as const, settings: { title: t('landingTemplateServicesBlockTitle'), description: '' } },
+            { id: newId(), type: 'contact' as const, settings: { title: t('landingTemplateContactTitle'), description: '' } },
+          ]
+        : [
+            { id: newId(), type: 'hero' as const, settings: { eyebrow: '', title: title || '', description: '', buttonLabel: '', buttonUrl: '#store-catalog', align: 'left' } },
+            { id: newId(), type: 'catalog' as const, settings: { eyebrow: '', title: '', description: '', layout: 'list' } },
+          ];
+    const next = { version: 1 as const, blocks: content };
+    commit(next);
+    setSelectedId(content[0]?.id ?? null);
+  };
+
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 rounded-xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/5 sm:flex-row sm:items-center sm:justify-between">
+      {firstUse && <section className="rounded-xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/5"><p className="text-sm font-bold text-slate-900 dark:text-white">{t('landingChooseStartingPoint')}</p><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t('landingChooseStartingPointHint')}</p><div className="mt-3 grid gap-2 sm:grid-cols-3">{(['showcase', 'services', 'blank'] as const).map((kind) => <Button key={kind} type="button" variant={kind === 'showcase' ? 'default' : 'outline'} onClick={() => applyTemplate(kind)}>{t(`landingTemplate${kind === 'showcase' ? 'Showcase' : kind === 'services' ? 'Services' : 'Blank'}`)}</Button>)}</div></section>}
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-bold text-slate-900 dark:text-white">{t('landingGettingStarted')}</p>
-          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{t('landingGettingStartedHint')}</p>
-          <p className="mt-2 text-xs font-semibold text-slate-500">{hasChanges ? t('landingUnsavedChanges') : t('landingNoUnsavedChanges')}</p>
+          <p className="text-sm font-bold text-slate-900 dark:text-white">{t(activeStep === 'content' ? 'landingStepContent' : activeStep === 'design' ? 'landingStepDesign' : 'landingStepPublish')}</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{t(activeStep === 'content' ? 'landingStepContentHint' : activeStep === 'design' ? 'landingStepDesignHint' : 'landingStepPublishHint')}</p>
         </div>
-        <Button type="button" onClick={onSave} disabled={saving || !hasChanges}><Save size={16} /> {saving ? t('saving') : t('saveLanding')}</Button>
       </div>
-      <div className="grid items-start gap-5 xl:grid-cols-[16rem_19rem_minmax(0,1fr)]">
+      <div className={`grid items-start gap-5 ${activeStep === 'publish' ? 'xl:grid-cols-[19rem_minmax(0,1fr)]' : 'xl:grid-cols-[16rem_19rem_minmax(0,1fr)]'}`}>
         <aside className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
           <div><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingYourSections')}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{t('landingSectionsHint')}</p></div>
           <div className="space-y-2">{document.blocks.map((block, index) => {
@@ -221,10 +246,13 @@ export function LandingBuilder({ colorTargets, colorTargetsUnavailable, value: i
             <div className="grid grid-cols-2 gap-2 border-t border-slate-100 p-3 dark:border-slate-800">{(['hero', 'richText', 'image', 'catalog', 'stats', 'cta', 'video', 'services', 'contact', 'licenseInfo', 'spacer'] as LandingBlockType[]).map((type) => { const Icon = blockIcons[type]; return <button key={type} type="button" onClick={() => addBlock(type)} className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-2 text-left text-xs font-semibold text-slate-600 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:text-slate-300"><Icon size={13} className="shrink-0" />{t(`landingBlock${type}`)}</button>; })}</div>
           </details>
         </aside>
-        <aside className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        {activeStep === 'publish' ? <aside className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"><div><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingPublishChecklist')}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{t('landingPublishChecklistHint')}</p></div>{[
+          { type: 'hero', done: document.blocks.some((block) => block.type === 'hero' && Boolean(value(block, 'title').trim())) },
+          { type: 'catalog', done: document.blocks.some((block) => block.type === 'catalog') },
+        ].map(({ type, done }) => { const block = document.blocks.find((item) => item.type === type); return <button key={type} type="button" onClick={() => { if (block) { setSelectedId(block.id); onSelectBlock(block.id); } }} className="flex w-full items-center gap-3 rounded-lg border border-slate-200 p-3 text-left dark:border-slate-700"><span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${done ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}`}>{done ? '✓' : '•'}</span><span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t(type === 'hero' ? 'landingChecklistHero' : 'landingChecklistCatalog')}</span></button>; })}<p className="text-xs leading-5 text-slate-500">{t('landingChecklistNote')}</p></aside> : <aside className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-4 flex items-start justify-between gap-2"><div><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingEditSection')}</h3><p className="mt-1 text-xs text-slate-500">{selected ? t(`landingBlock${selected.type}`) : t('landingSelectBlock')}</p></div>{selected && <div className="flex gap-1"><button type="button" aria-label={t('duplicateBlock')} title={t('duplicateBlock')} onClick={() => duplicate(selected)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><Copy size={15} /></button><button type="button" aria-label={t('deleteBlock')} title={t('deleteBlock')} onClick={() => remove(selected.id)} className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"><Trash2 size={15} /></button></div>}</div>
           {selected ? <><BlockSettings block={selected} onChange={(next) => commit({ ...document, blocks: document.blocks.map((item) => item.id === next.id ? next : item) })} /><BlockColorSettings block={selected} landing={landing} colorTargets={colorTargets} colorTargetsUnavailable={colorTargetsUnavailable} onChange={(next) => commit({ ...document, blocks: document.blocks.map((item) => item.id === next.id ? next : item) })} /></> : <p className="text-sm text-slate-500">{t('landingEmptySections')}</p>}
-        </aside>
+        </aside>}
         <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700"><h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('landingLivePreview')}</h3><p className="mt-1 text-xs text-slate-500">{t('landingPreviewHint')}</p></div>
           <div className="bg-slate-950">{previewUrl ? <iframe ref={frameRef} src={previewUrl} title={t('landingLivePreview')} onLoad={sendDraft} sandbox="allow-scripts allow-same-origin allow-forms" className="h-[800px] w-full border-0" /> : <p className="p-6 text-sm text-white">{t('landingPreviewUnavailable')}</p>}</div>
