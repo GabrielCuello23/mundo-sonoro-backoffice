@@ -68,6 +68,34 @@ export interface ProducerProspect {
   videos: Array<{ id: string; title: string; sourceUrl: string; publishedAgeLabel: string | null; publishedAt: string | null; beatType: string | null }>;
 }
 
+
+export interface YoutubeBeatSearchInput {
+  beatType: string;
+  dateFrom: string;
+  dateTo: string;
+  maxResults: number;
+}
+
+export interface YoutubeBeatSearch extends YoutubeBeatSearchInput {
+  id: string;
+  status: 'RUNNING' | 'COMPLETED' | 'FAILED';
+  videosFound: number;
+  videosAdded: number;
+  producersAdded: number;
+  errorCode: string | null;
+  startedAt: string;
+  finishedAt: string | null;
+}
+
+export async function getYoutubeBeatSearches() {
+  return (await apiClient.get<{ available: boolean; items: YoutubeBeatSearch[] }>('/admin/youtube-producers/searches')).data;
+}
+
+export async function discoverYoutubeBeats(input: YoutubeBeatSearchInput) {
+  return (await apiClient.post<YoutubeBeatSearch>('/admin/youtube-producers/searches', input)).data;
+}
+
+
 export async function getProducerProspects(params: {
   page: number;
   pageSize: number;

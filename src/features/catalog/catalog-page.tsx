@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -33,6 +33,7 @@ import {
   createBeat,
   getAudioAssets,
   getBeats,
+  getBeat,
   uploadAudioAsset,
   uploadFileAsset,
   isAudioNotPlayableError,
@@ -44,6 +45,8 @@ import {
 import { getProducerSubscription } from "../settings/subscription-api";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLanguage } from "@/providers/language-provider";
+import { SetupRequirement } from "@/features/dashboard/setup-requirement";
+import { useProducerSetup } from "@/features/dashboard/use-producer-setup";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 
 const ACCEPTED_AUDIO_EXTENSIONS = ["mp3", "wav", "flac", "m4a"];
@@ -137,12 +140,31 @@ export function CatalogPage() {
   const [assetsPageSize, setAssetsPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [showBeatForm, setShowBeatForm] = useState(searchParams.get("create") === "1");
   const [createFromAsset, setCreateFromAsset] = useState<AudioAsset | null>(
     null,
   );
   const [editingBeat, setEditingBeat] = useState<Beat | null>(null);
+  const requestedBeatId = searchParams.get("edit");
+  const requestedTab = searchParams.get("tab");
+  const requestedBeat = useQuery({
+    queryKey: ["beat", requestedBeatId], queryFn: () => getBeat(requestedBeatId!),
+    enabled: Boolean(requestedBeatId) && user?.role === "producer",
+  });
+  useEffect(() => {
+    if (requestedBeatId && requestedBeat.data && !requestedBeat.isFetching) setEditingBeat(requestedBeat.data);
+  }, [requestedBeatId, requestedBeat.data, requestedBeat.isFetching]);
+  useEffect(() => {
+    if (searchParams.get("create") === "1") setShowBeatForm(true);
+  }, [searchParams]);
+  function clearSetupNavigation() {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      for (const key of ["edit", "create", "tab", "setup"]) next.delete(key);
+      return next;
+    }, { replace: true });
+  }
   const { data: assetsResponse, isLoading: loadingAssets } = useQuery({
     queryKey: ["audio-assets", assetsPage, assetsPageSize],
     queryFn: () => getAudioAssets(assetsPage, assetsPageSize),
@@ -185,6 +207,7 @@ export function CatalogPage() {
     onSuccess: () => {
       toast.success(t("publishBeatSuccess"));
       queryClient.invalidateQueries({ queryKey: ["beats"] });
+      void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
     },
     onError: (publishError) => toast.error(getApiErrorMessage(publishError)),
   });
@@ -214,6 +237,7 @@ export function CatalogPage() {
   ) {
     setShowBeatForm(false);
     setEditingBeat(null);
+    clearSetupNavigation();
     toast.success(
       scheduledAt
         ? t("scheduledBeat").replace("{date}", formatDate(scheduledAt, language))
@@ -226,6 +250,7 @@ export function CatalogPage() {
     queryClient.invalidateQueries({ queryKey: ["beats"] });
     queryClient.invalidateQueries({ queryKey: ["audio-assets"] });
     queryClient.invalidateQueries({ queryKey: ["producer-subscription"] });
+    void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
   }
 
   return (
@@ -239,6 +264,7 @@ export function CatalogPage() {
             {t("catalogDescription")}
           </p>
         </div>
+        <SetupRequirement requirement="saveBeat">
         <Button
           type="button"
           disabled={
@@ -253,6 +279,7 @@ export function CatalogPage() {
         >
           <Plus size={17} /> {t("uploadBeat")}
         </Button>
+        </SetupRequirement>
       </div>
       {user?.role === "producer" && subscriptionQuery.data && (
         <div
@@ -298,9 +325,17 @@ export function CatalogPage() {
           )}
         </div>
       )}
+      {user?.role === "producer" && subscriptionQuery.data?.inactivityWarning && (
+        <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
+          <p className="font-semibold">{t("inactivityWarningTitle")}</p>
+          <p className="mt-1">{t("inactivityWarningMessage").replace("{days}", new Intl.NumberFormat(language).format(subscriptionQuery.data.inactivityDaysLeft))}</p>
+        </div>
+      )}
 
       {(showBeatForm || editingBeat || createFromAsset) && (
         <BeatEditorModal
+          key={`${editingBeat?.id ?? "new"}-${requestedTab ?? "details"}`}
+          initialTab={requestedTab === "files" || requestedTab === "licenses" ? requestedTab : "details"}
           beat={editingBeat ?? undefined}
           audioAssets={assets}
           initialAudioAsset={createFromAsset ?? undefined}
@@ -308,6 +343,7 @@ export function CatalogPage() {
             setShowBeatForm(false);
             setEditingBeat(null);
             setCreateFromAsset(null);
+            clearSetupNavigation();
           }}
           onSaved={handleBeatSaved}
         />
@@ -964,6 +1000,8 @@ function BeatRow({
   publishing: boolean;
 }) {
   const { t, language } = useLanguage();
+  const setup = useProducerSetup();
+  const guided = setup.data?.beatId === beat.id;
   const isScheduled =
     beat.status === "PUBLISHED" &&
     beat.scheduledAt !== null &&
@@ -1071,11 +1109,14 @@ function BeatRow({
           >
             {t("viewDetails")}
           </Link>
+          <SetupRequirement requirement="enableLicense" pending={guided}>
           <Button type="button" variant="outline" size="sm" onClick={onEdit}>
             <Edit3 size={15} />
             {t("edit",)}
           </Button>
+          </SetupRequirement>
           {beat.status === "DRAFT" && (
+            <SetupRequirement requirement="publishBeat" pending={guided}>
             <Button
               type="button"
               size="sm"
@@ -1089,6 +1130,7 @@ function BeatRow({
               )}
               {t("publish",)}
             </Button>
+            </SetupRequirement>
           )}
         </div>
       </div>

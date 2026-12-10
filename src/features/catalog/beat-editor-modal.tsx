@@ -35,6 +35,8 @@ import {
   type BeatLicense,
 } from "./catalog-api";
 import { useLanguage } from "@/providers/language-provider";
+import { SetupRequirement } from "@/features/dashboard/setup-requirement";
+import { useProducerSetup } from "@/features/dashboard/use-producer-setup";
 
 type LicenseDraft = Omit<
   BeatLicense,
@@ -170,12 +172,14 @@ function fromBeat(beat?: Beat) {
 
 export function BeatEditorModal({
   beat,
+  initialTab,
   audioAssets,
   initialAudioAsset,
   onCancel,
   onSaved,
 }: {
   beat?: Beat;
+  initialTab?: Tab;
   audioAssets?: AudioAsset[];
   initialAudioAsset?: AudioAsset;
   onCancel: () => void;
@@ -186,9 +190,11 @@ export function BeatEditorModal({
   ) => void;
 }) {
   const { t } = useLanguage();
+  const setup = useProducerSetup();
+  const guided = !setup.data?.completed && (beat ? setup.data?.beatId === beat.id : !setup.data?.upload);
   const availableAudioAssets = audioAssets ?? [];
   const initial = fromBeat(beat);
-  const [tab, setTab] = useState<Tab>(initialAudioAsset ? "files" : "details");
+  const [tab, setTab] = useState<Tab>(initialTab ?? (initialAudioAsset ? "files" : "details"));
   const [title, setTitle] = useState(initial.title);
   const [description, setDescription] = useState(initial.description);
   const [tags, setTags] = useState<string[]>(initial.tags);
@@ -480,7 +486,7 @@ export function BeatEditorModal({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`min-w-max border-b-2 px-4 py-3 text-left transition ${tab === item.id ? "border-brand-600 text-brand-700 dark:text-brand-400" : "border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"}`}
+                className={`min-w-max border-b-2 px-4 py-3 text-left transition ${guided && ((item.id === "files" && setup.pending("beatAudio") && !audioFile && !selectedAudioAssetId) || (item.id === "licenses" && setup.pending("enableLicense") && !licenses.some((license) => license.enabled))) ? "rounded-t-lg ring-2 ring-inset ring-amber-400" : ""} ${tab === item.id ? "border-brand-600 text-brand-700 dark:text-brand-400" : "border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"}`}
               >
                 <span className="block text-sm font-semibold">
                   {item.label}
@@ -494,7 +500,7 @@ export function BeatEditorModal({
           {tab === "details" && (
             <div className="space-y-5">
               <div className="grid gap-4 lg:grid-cols-2">
-                <div>
+                <SetupRequirement requirement="beatTitle" pending={guided && !title.trim()}>
                   <Label htmlFor="editor-beat-title">{t("title")} *</Label>
                   <Input
                     id="editor-beat-title"
@@ -502,7 +508,7 @@ export function BeatEditorModal({
                     onChange={(event) => setTitle(event.target.value)}
                     placeholder={t("beatTitleExample")}
                   />
-                </div>
+                </SetupRequirement>
                 <div>
                   <Label htmlFor="editor-beat-genre">{t("genre")}</Label>
                   <Input
@@ -526,6 +532,7 @@ export function BeatEditorModal({
                   className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                 />
               </div>
+              <SetupRequirement requirement="publishNow" pending={guided && scheduleEnabled}>
               <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
                 <label className="flex items-start gap-3 text-sm">
                   <input
@@ -563,6 +570,7 @@ export function BeatEditorModal({
                   </div>
                 )}
               </div>
+              </SetupRequirement>
               <label className="flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/50 p-4 text-sm dark:border-brand-900 dark:bg-brand-950/20">
                 <input
                   type="checkbox"
@@ -715,6 +723,7 @@ export function BeatEditorModal({
           )}
           {tab === "files" && (
             <div className="grid gap-5 lg:grid-cols-2">
+              {guided && setup.pending("audioProcessing") && <SetupRequirement requirement="audioProcessing" className="lg:col-span-2"><p className="text-sm">{t("setupAudioProcessingHint")}</p></SetupRequirement>}
               {!beat && availableAudioAssets.length > 0 && (
                 <div className="lg:col-span-2 rounded-xl border border-brand-100 bg-brand-50/50 p-4 dark:border-brand-900 dark:bg-brand-950/20">
                   <Label htmlFor="editor-existing-audio">
@@ -749,8 +758,9 @@ export function BeatEditorModal({
                   )}
                 </div>
               )}
+              <SetupRequirement requirement="beatAudio" pending={guided && !audioFile && !selectedAudioAssetId && !beat}>
               <FilePicker
-                label="Audio del beat *"
+                label={t("setupBeatAudioLabel")}
                 file={audioFile}
                 existingName={
                   availableAudioAssets.find(
@@ -764,10 +774,11 @@ export function BeatEditorModal({
                 }
                 inputRef={audioInput}
                 accept={AUDIO_ACCEPT}
-                helper="MP3, WAV, FLAC o M4A · máximo 500 MB"
+                helper={t("setupBeatAudioHint")}
                 icon={<FileAudio className="text-brand-600" size={25} />}
                 onPick={(file) => chooseFile(file, "audio")}
               />
+              </SetupRequirement>
               <FilePicker
                 label="Portada (opcional)"
                 file={coverFile}
@@ -812,6 +823,8 @@ export function BeatEditorModal({
                   {t("presetIndependentHint")}
                 </p>
               </div>
+              <SetupRequirement requirement="enableLicense" pending={guided && !licenses.some((license) => license.enabled)}>
+              <p className="mb-3 text-sm text-slate-500">{t("setupLicenseHint")}</p>
               <div className="grid gap-3 xl:grid-cols-2">
                 {licenses.map((license, index) => (
                   <LicenseEditor
@@ -821,6 +834,7 @@ export function BeatEditorModal({
                   />
                 ))}
               </div>
+              </SetupRequirement>
             </div>
           )}
         </div>
@@ -848,6 +862,7 @@ export function BeatEditorModal({
             >
               {t("cancel")}
             </Button>
+            <SetupRequirement requirement={setup.pending("saveBeat") ? "saveBeat" : "saveLicense"} pending={guided}>
             <Button
               type="button"
               variant="outline"
@@ -857,6 +872,8 @@ export function BeatEditorModal({
               <Save size={16} />
               {t("saveDraft")}
             </Button>
+            </SetupRequirement>
+            <SetupRequirement requirement="publishBeat" pending={guided}>
             <Button
               type="button"
               onClick={() => save("PUBLISHED")}
@@ -869,6 +886,7 @@ export function BeatEditorModal({
                   ? t("savePublication")
                   : t("publishBeat")}
             </Button>
+            </SetupRequirement>
           </div>
         </div>
       </div>

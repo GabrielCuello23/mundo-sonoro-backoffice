@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+
   Bookmark,
+
+
   ExternalLink,
   Loader2,
   Mail,
   Music2,
+
   X,
+
+
   Search,
   Share2,
   Sparkles,
@@ -17,7 +23,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { useLanguage } from "@/providers/language-provider";
+
 import { useAuthStore } from "@/stores/auth-store";
+
+import { YoutubeBeatDiscoveryPanel } from "./youtube-beat-discovery-panel";
+
 import {
   getProducerProspects,
   updateProducerProspectStatus,
@@ -243,6 +253,7 @@ export function YoutubeProducersPage() {
           )}
         </div>
       </div>
+      <YoutubeBeatDiscoveryPanel />
       <Card>
         <CardHeader className="space-y-4">
           <CardTitle>{t("producerProspectList")}</CardTitle>
@@ -333,6 +344,7 @@ export function YoutubeProducersPage() {
                         <h2 className="text-base font-semibold text-slate-950 dark:text-white">
                           {prospect.name || t("unknownProducer")}
                         </h2>
+
                         <button
                           type="button"
                           onClick={() => toggleFavorite({
@@ -351,6 +363,8 @@ export function YoutubeProducersPage() {
                         >
                           <Bookmark size={16} fill={favorites.some((favorite) => favorite.id === prospect.id) ? "currentColor" : "none"} />
                         </button>
+
+
                         {isNew && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"><Sparkles size={12} />{t("prospectNew")}</span>}
                         <span className={`rounded-full border px-2 py-1 text-xs font-medium ${statusTone[prospect.status]}`}>
                           {t(statusKeys[prospect.status])}
@@ -458,6 +472,7 @@ export function YoutubeProducersPage() {
                           </p>
                         )}
                       </div>
+                      {prospect.notes && <p className="whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300"><span className="font-medium">{t("prospectInternalNotes")}:</span> {prospect.notes}</p>}
                       {prospect.videos.length > 0 && (
                         <details className="pt-1 text-sm">
                           <summary className="cursor-pointer text-slate-600 dark:text-slate-300">

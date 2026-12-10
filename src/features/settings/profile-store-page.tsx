@@ -42,6 +42,8 @@ import {
 import { getProducerSubscription } from "./subscription-api";
 import { useLanguage } from "@/providers/language-provider";
 import { PlanActivationModal } from "./plan-activation-modal";
+import { SetupRequirement } from "@/features/dashboard/setup-requirement";
+import { useSetupFocus } from "@/features/dashboard/use-producer-setup";
 
 type ProfileDraft = Pick<
   Profile,
@@ -226,6 +228,7 @@ export function ProfileStorePage() {
     isLoading,
     refetch,
   } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
+  useSetupFocus(Boolean(profile));
   const isProducer = profile?.role?.toLowerCase() === "producer";
   const isBuyer = profile?.role?.toLowerCase() === "buyer";
   const mercadoPagoQuery = useQuery({
@@ -290,6 +293,7 @@ export function ProfileStorePage() {
     onSuccess: (updated) => {
       queryClient.setQueryData(["profile"], updated);
       syncAuthUser(updated);
+      void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
       toast.success(isBuyer ? t("profileUpdated") : t("profileStoreUpdated"));
     },
     onError: (mutationError) => toast.error(getApiErrorMessage(mutationError)),
@@ -308,8 +312,8 @@ export function ProfileStorePage() {
     onSuccess: (result) =>
       toast.success(
         result.devCode
-          ? `Código de desarrollo: ${result.devCode}`
-          : result.message,
+          ? t("setupDevCode").replace("{code}", result.devCode)
+          : t("setupCodeSent"),
       ),
     onError: (mutationError) => toast.error(getApiErrorMessage(mutationError)),
   });
@@ -321,6 +325,7 @@ export function ProfileStorePage() {
       );
       if (user) signIn({ ...user, emailVerified: true });
       setVerificationCode("");
+      void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
       toast.success(t("emailVerified"));
     },
     onError: (mutationError) => toast.error(getApiErrorMessage(mutationError)),
@@ -331,6 +336,7 @@ export function ProfileStorePage() {
       queryClient.setQueryData(["mercadopago-connection"], {
         connected: false,
       });
+      void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
       toast.success(t("mercadoPagoDisconnected"));
     },
     onError: (mutationError) => toast.error(getApiErrorMessage(mutationError)),
@@ -345,9 +351,10 @@ export function ProfileStorePage() {
     if (status === "connected") {
       toast.success(t("mercadoPagoConnected"));
       void mercadoPagoQuery.refetch();
+      void queryClient.invalidateQueries({ queryKey: ["producer-setup"] });
     }
     if (status === "error") toast.error(t("mercadoPagoConnectError"));
-  }, [mercadoPagoQuery, t]);
+  }, [mercadoPagoQuery, queryClient, t]);
 
   const publicHandle = draft.username || profile?.username || "";
   const publicUrl = `${import.meta.env.VITE_PUBLIC_APP_URL || "http://localhost:3000"}/${publicHandle}`;
@@ -472,6 +479,7 @@ export function ProfileStorePage() {
             </div>
             <div className={isBuyer ? "" : "grid gap-4 sm:grid-cols-2"}>
               <div>
+                <SetupRequirement requirement="displayName">
                 <Label htmlFor="profile-display-name">{t("visibleName")}</Label>
                 <Input
                   id="profile-display-name"
@@ -481,10 +489,12 @@ export function ProfileStorePage() {
                   }
                   placeholder="Mundo Sonoro"
                 />
+                </SetupRequirement>
               </div>
               {!isBuyer && (
                 <div>
-                  <Label htmlFor="profile-username">
+                  <SetupRequirement requirement="username">
+                <Label htmlFor="profile-username">
                     {t("publicUsername")}
                   </Label>
                   <div className="relative">
@@ -505,6 +515,7 @@ export function ProfileStorePage() {
                       placeholder={t("storeSlugExample")}
                     />
                   </div>
+                </SetupRequirement>
                   <p className="mt-1 text-xs text-slate-400">
                     {t("usernameHint")}
                   </p>
@@ -525,7 +536,8 @@ export function ProfileStorePage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="profile-bio">{t("bio")}</Label>
+                  <SetupRequirement requirement="bio">
+                <Label htmlFor="profile-bio">{t("bio")}</Label>
                   <textarea
                     id="profile-bio"
                     value={draft.bio ?? ""}
@@ -535,6 +547,7 @@ export function ProfileStorePage() {
                     placeholder={t("bioPlaceholder")}
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                   />
+                </SetupRequirement>
                   <p className="mt-1 text-right text-xs text-slate-400">
                     {draft.bio?.length ?? 0}/500
                   </p>
@@ -671,6 +684,7 @@ export function ProfileStorePage() {
               </>
             )}
             <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
+              <SetupRequirement requirement="saveProfile" pending={hasProfileChanges}>
               <Button
                 type="button"
                 onClick={() =>
@@ -698,6 +712,7 @@ export function ProfileStorePage() {
                 )}
                 {t("saveChanges")}
               </Button>
+              </SetupRequirement>
             </div>
           </CardContent>
         </Card>
@@ -764,6 +779,7 @@ export function ProfileStorePage() {
                   <Wallet className="text-brand-600" size={21} />
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  <SetupRequirement requirement="mercadoPago" pending={!mercadoPagoQuery.data?.connected}>
                   <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-900">
                     <div className="mt-0.5">
                       {mercadoPagoQuery.data?.connected ? (
@@ -811,6 +827,7 @@ export function ProfileStorePage() {
                       {t("connectMercadoPago")}
                     </Button>
                   )}
+                  </SetupRequirement>
                   <div>
                     <Label htmlFor="profile-paypal">
                       <span className="mr-1 inline-block text-[11px] font-bold text-[#003087]">
@@ -904,6 +921,7 @@ export function ProfileStorePage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
+              <SetupRequirement requirement="emailVerification" id="profile-email-verification">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-slate-500">{t("email")}</p>
@@ -941,6 +959,7 @@ export function ProfileStorePage() {
                       {t("sendCode")}
                     </Button>
                     <Input
+                      aria-label={t("setupEmailCode")}
                       className="w-36"
                       inputMode="numeric"
                       maxLength={6}
@@ -950,7 +969,7 @@ export function ProfileStorePage() {
                           event.target.value.replace(/\D/g, ""),
                         )
                       }
-                      placeholder="123456"
+                      placeholder={t("setupEmailCodePlaceholder")}
                     />
                     <Button
                       type="button"
@@ -972,6 +991,7 @@ export function ProfileStorePage() {
                   </div>
                 </div>
               )}
+              </SetupRequirement>
               <div className="flex justify-between gap-4">
                 <span className="text-slate-500">{t("role")}</span>
                 <span className="font-medium capitalize text-slate-800 dark:text-white">

@@ -9,6 +9,8 @@ export interface ProducerSubscription {
   isTrial: boolean;
   isActive: boolean;
   isFree: boolean;
+  inactivityWarning: boolean;
+  inactivityDaysLeft: number;
   canUpload: boolean;
   beatCount: number;
   beatLimit: number | null;
