@@ -193,6 +193,11 @@ const es: TranslationMap = {
   noBeatsYet: "Todavía no tenés beats cargados.",
   accountCreated: "Crear cuenta",
   welcomeBack: "Bienvenido de nuevo",
+  quickAdminLogin: "Acceso rápido de administración",
+  quickAdminPin: "PIN de administración",
+  quickAdminLoginError: "Email o PIN inválidos.",
+  quickAdminTooManyAttempts: "Demasiados intentos. Probá más tarde.",
+  quickAdminUnavailable: "El acceso rápido no está disponible.",
   registerSubtitle: "Registrá tu cuenta en Mundo Sonoro",
   legalSignupConsent: "Acepto los",
   legalTermsTitle: "Términos de uso",
@@ -4954,6 +4959,17 @@ const sharedUiTranslations: Record<Exclude<Language, "es">, TranslationMap> = {
 };
 for (const language of ["en", "pt", "it", "de", "fr"] as const) {
   Object.assign(extra[language], sharedUiTranslations[language]);
+}
+
+const quickAdminTranslations: Record<Exclude<Language, "es">, TranslationMap> = {
+  en: { quickAdminLogin: "Quick admin access", quickAdminPin: "Admin PIN", quickAdminLoginError: "Invalid email or PIN.", quickAdminTooManyAttempts: "Too many attempts. Try again later.", quickAdminUnavailable: "Quick access is unavailable." },
+  pt: { quickAdminLogin: "Acesso rápido de administração", quickAdminPin: "PIN de administração", quickAdminLoginError: "E-mail ou PIN inválido.", quickAdminTooManyAttempts: "Muitas tentativas. Tente novamente mais tarde.", quickAdminUnavailable: "O acesso rápido está indisponível." },
+  it: { quickAdminLogin: "Accesso rapido amministratore", quickAdminPin: "PIN amministratore", quickAdminLoginError: "E-mail o PIN non validi.", quickAdminTooManyAttempts: "Troppi tentativi. Riprova più tardi.", quickAdminUnavailable: "L'accesso rapido non è disponibile." },
+  de: { quickAdminLogin: "Schneller Adminzugang", quickAdminPin: "Admin-PIN", quickAdminLoginError: "Ungültige E-Mail oder PIN.", quickAdminTooManyAttempts: "Zu viele Versuche. Bitte später erneut versuchen.", quickAdminUnavailable: "Der Schnellzugang ist nicht verfügbar." },
+  fr: { quickAdminLogin: "Accès administrateur rapide", quickAdminPin: "Code PIN administrateur", quickAdminLoginError: "E-mail ou code PIN invalide.", quickAdminTooManyAttempts: "Trop de tentatives. Réessayez plus tard.", quickAdminUnavailable: "L'accès rapide est indisponible." },
+};
+for (const language of ["en", "pt", "it", "de", "fr"] as const) {
+  Object.assign(extra[language], quickAdminTranslations[language]);
 }
 
 const buyerDashboardTranslations: Record<Language, TranslationMap> = {
