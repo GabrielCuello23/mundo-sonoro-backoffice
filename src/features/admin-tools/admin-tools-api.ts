@@ -64,10 +64,19 @@ export interface ProducerProspect {
   notes: string | null;
   status: ProducerProspectStatus;
   statusChangedAt: string;
-  videos: Array<{ id: string; title: string; sourceUrl: string; publishedAgeLabel: string | null }>;
+  createdAt: string;
+  videos: Array<{ id: string; title: string; sourceUrl: string; publishedAgeLabel: string | null; publishedAt: string | null; beatType: string | null }>;
 }
 
-export async function getProducerProspects(params: { page: number; pageSize: number; q: string; type?: ProducerProspectStatus }) {
+export async function getProducerProspects(params: {
+  page: number;
+  pageSize: number;
+  q: string;
+  type?: ProducerProspectStatus;
+  sortBy?: 'RECENT' | 'MOST_PUBLISHED';
+  periodDays?: number;
+  contact?: 'ANY' | 'EMAIL' | 'SOCIALS' | 'BOTH';
+}) {
   return (await apiClient.get<PaginatedResponse<ProducerProspect>>('/admin/youtube-producers', { params })).data;
 }
 
