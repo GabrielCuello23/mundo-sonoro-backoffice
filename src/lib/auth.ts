@@ -1,3 +1,5 @@
+import { apiErrorMessage } from '@/lib/api-error';
+import { translateRuntime } from '@/lib/runtime-translations';
 import type { User, UserRole } from '@/types';
 import { capitalizeFirstLetter } from '@/lib/utils';
 
@@ -17,9 +19,9 @@ export interface ApiUser {
 
 export function mapApiUser(user: ApiUser): User {
   const role = user.role.toUpperCase();
-  const normalizedRole: UserRole = role === 'SUPERADMIN' || role === 'ADMIN'
+  const normalizedRole: UserRole = role === 'SUPERADMIN'
     ? 'superadmin'
-    : role === 'STAFF'
+    : role === 'ADMIN' ? 'admin' : role === 'STAFF'
       ? 'staff'
       : role === 'PRODUCER'
         ? 'producer'
@@ -28,18 +30,6 @@ export function mapApiUser(user: ApiUser): User {
 }
 
 export function getApiErrorMessage(error: unknown): string {
-  const candidate = error as {
-    response?: {
-      data?: {
-        message?: string | string[];
-        error?: string | { message?: string | string[] };
-      };
-    };
-  };
-  const data = candidate.response?.data;
-  const message =
-    data?.message ??
-    (typeof data?.error === 'string' ? data.error : data?.error?.message);
-  if (Array.isArray(message)) return message.join(', ');
-  return message || 'No se pudo completar la operación';
+  const candidate = error as { response?: { status?: number; data?: object } };
+  return apiErrorMessage({ ...candidate.response?.data, statusCode: candidate.response?.status }, translateRuntime);
 }

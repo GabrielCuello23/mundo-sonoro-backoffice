@@ -1,3 +1,4 @@
+import { queryClient } from '@/lib/query-client';
 import { create } from 'zustand';
 import type { User } from '@/types';
 
@@ -8,9 +9,15 @@ interface AuthState {
   signOut: () => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   isAuthenticated: false,
-  signIn: (user) => set({ user, isAuthenticated: true }),
-  signOut: () => set({ user: null, isAuthenticated: false }),
+  signIn: (user) => {
+    if (get().user?.id !== user.id || get().user?.role !== user.role) queryClient.clear();
+    set({ user, isAuthenticated: true });
+  },
+  signOut: () => {
+    queryClient.clear();
+    set({ user: null, isAuthenticated: false });
+  },
 }));

@@ -52,7 +52,7 @@ export function ProductsPage() {
   });
   const publishMutation = useMutation({ mutationFn: (id: string) => updateDigitalProductStatus(id, 'PUBLISHED'), onSuccess: invalidate, onError: (error) => toast.error(getApiErrorMessage(error)) });
   const orderStatusMutation = useMutation({ mutationFn: ({ id, status }: { id: string; status: 'ACCEPTED' | 'IN_PROGRESS' | 'REJECTED' }) => updateServiceOrderStatus(id, status), onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['service-orders'] }); }, onError: (error) => toast.error(getApiErrorMessage(error)) });
-  const deliveryMutation = useMutation({ mutationFn: async ({ id, file }: { id: string; file: File }) => { const asset = await uploadProductFile(file, 'DOCUMENT'); return deliverServiceOrder(id, asset.id, 'Entrega final'); }, onSuccess: () => { toast.success(t('deliverySent')); void queryClient.invalidateQueries({ queryKey: ['service-orders'] }); }, onError: (error) => toast.error(getApiErrorMessage(error)) });
+  const deliveryMutation = useMutation({ mutationFn: async ({ id, file }: { id: string; file: File }) => { const asset = await uploadProductFile(file, 'DOCUMENT'); return deliverServiceOrder(id, asset.id, t('finalDeliveryLabel')); }, onSuccess: () => { toast.success(t('deliverySent')); void queryClient.invalidateQueries({ queryKey: ['service-orders'] }); }, onError: (error) => toast.error(getApiErrorMessage(error)) });
 
   return <div className="space-y-6">
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -20,7 +20,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "i18n:check": "node ../scripts/check-i18n.mjs backoffice",
+    "i18n:check": "node scripts/check-i18n.mjs",
     "test": "vitest",
     "test:run": "vitest run"
   },

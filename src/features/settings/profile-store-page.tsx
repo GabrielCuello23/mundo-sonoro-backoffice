@@ -842,7 +842,7 @@ export function ProfileStorePage() {
                       onChange={(event) =>
                         update({ paypalEmail: event.target.value })
                       }
-                      placeholder="cuenta@paypal.com"
+                      placeholder={t("paypalEmailPlaceholder")}
                     />
                     <p className="mt-1 text-xs text-slate-400">
                       {t("paypalPaymentEmail")}

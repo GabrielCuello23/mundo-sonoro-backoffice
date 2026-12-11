@@ -346,6 +346,7 @@ function formatOfferStatus(status: NegotiationOffer["status"], t: (key: string) 
 
 function NegotiationsPanel() {
   const { t, language } = useLanguage();
+  const userId = useAuthStore((state) => state.user?.id);
   const role = useAuthStore((state) => state.user?.role);
   const isParticipant = role === "buyer" || role === "producer";
   const queryClient = useQueryClient();
@@ -526,8 +527,7 @@ function NegotiationsPanel() {
                   selected.status === "COUNTERED") && (
                   <>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {(role === "producer" ||
-                        selected.status === "COUNTERED") && (
+                      {selected.awaitingUserId === userId && (
                         <Button
                           size="sm"
                           onClick={() =>
@@ -569,7 +569,7 @@ function NegotiationsPanel() {
                               amountCents: Math.round(Number(counter) * 100),
                             })
                           }
-                          disabled={respond.isPending || !counter}
+                          disabled={respond.isPending || !counter || selected.awaitingUserId !== userId}
                         >
                           <Send size={14} />
                           {t("counterOffer")}

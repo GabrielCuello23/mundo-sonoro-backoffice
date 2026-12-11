@@ -13,6 +13,19 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(rootDir, 'src') },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/')) {
+            if (/recharts|d3-|victory-vendor/.test(id)) return 'charts';
+            if (/react-dom|\/react\/|scheduler|react-router/.test(id)) return 'react-vendor';
+            if (/lucide-react/.test(id)) return 'icons';
+          }
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
   },

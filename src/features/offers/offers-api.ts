@@ -35,6 +35,7 @@ export type NegotiationMessage = {
 };
 
 export type NegotiationOffer = {
+  awaitingUserId: string;
   id: string;
   status: 'PENDING' | 'COUNTERED' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED' | 'CANCELLED';
   amountCents: number;

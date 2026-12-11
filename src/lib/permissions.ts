@@ -22,6 +22,7 @@ export const permissions = {
     "profile",
     "licenses",
   ],
+  admin: ["profile", "purchases", "playlists", "rankings"],
   staff: ["producers", "playlists", "rankings", "profile"],
   producer: [
     "dashboard",
