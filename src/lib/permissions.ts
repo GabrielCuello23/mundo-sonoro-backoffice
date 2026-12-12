@@ -6,6 +6,7 @@ export const permissions = {
   superadmin: [
     "dashboard",
     "users",
+    "launchWaitlist",
     "producers",
     "orders",
     "payments",

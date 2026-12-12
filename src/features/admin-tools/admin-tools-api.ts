@@ -153,6 +153,42 @@ export interface LandingRecommendationsResponse {
   items: LandingRecommendation[];
 }
 
+export interface LaunchWaitlistEntry {
+  id: string;
+  email: string;
+  role: 'BUYER' | 'PRODUCER';
+  createdAt: string;
+  updatedAt: string;
+  notifiedAt: string | null;
+}
+
+export interface LaunchWaitlistResponse extends PaginatedResponse<LaunchWaitlistEntry> {
+  summary: { total: number; producers: number; buyers: number };
+  daily: Array<{ day: string; count: number }>;
+}
+
+export interface LaunchSettingsResponse {
+  launchAt: string;
+  betaLimit: number;
+  waitlist: { total: number; producers: number; buyers: number };
+}
+
+export async function getLaunchSettings() {
+  return (await apiClient.get<LaunchSettingsResponse>('/launch')).data;
+}
+
+export async function getLaunchWaitlist(params: { page: number; pageSize: number; role?: string; from?: string; to?: string }) {
+  return (await apiClient.get<LaunchWaitlistResponse>('/launch/waitlist', { params })).data;
+}
+
+export async function updateLaunchSettings(launchAt: string) {
+  return (await apiClient.patch<{ launchAt: string }>('/launch/settings', { launchAt })).data;
+}
+
+export async function sendLaunchAnnouncement(kind: 'PRELAUNCH' | 'LAUNCH', message?: string) {
+  return (await apiClient.post<{ sent: number; total: number; kind: string }>('/launch/announcements', { kind, message })).data;
+}
+
 export async function getLandingRecommendations() {
   return (await apiClient.get<LandingRecommendationsResponse>('/admin/landing/recommendations')).data;
 }

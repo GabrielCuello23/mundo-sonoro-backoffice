@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   BarChart3,
+  CalendarClock,
   BadgeAlert,
   ChevronLeft,
   ClipboardList,
@@ -47,6 +48,7 @@ import { AssistantPanel } from "@/features/assistant/assistant-panel";
 const navigation = [
   { key: "dashboard", to: "/", resource: "dashboard", icon: LayoutDashboard },
   { key: "users", to: "/users", resource: "users", icon: Users },
+  { key: "launchWaitlist", to: "/launch-waitlist", resource: "launchWaitlist", icon: CalendarClock },
   {
     key: "producers",
     to: "/producers",

@@ -34,6 +34,7 @@ const ModerationPage = lazy(() => import("@/features/admin-tools/moderation-page
 const RecommendationsPage = lazy(() => import("@/features/admin-tools/recommendations-page").then((module) => ({ default: module.RecommendationsPage })));
 const AuditPage = lazy(() => import("@/features/admin-tools/audit-page").then((module) => ({ default: module.AuditPage })));
 const YoutubeProducersPage = lazy(() => import("@/features/admin-tools/youtube-producers-page").then((module) => ({ default: module.YoutubeProducersPage })));
+const LaunchWaitlistPage = lazy(() => import("@/features/admin-tools/launch-waitlist-page").then((module) => ({ default: module.LaunchWaitlistPage })));
 
 function AuthInitializer({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -131,6 +132,7 @@ export function App() {
                 </AccessRoute>
               }
             />
+            <Route path="launch-waitlist" element={<AccessRoute resource="launchWaitlist"><LaunchWaitlistPage /></AccessRoute>} />
             <Route
               path="producers"
               element={
