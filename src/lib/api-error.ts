@@ -3,6 +3,7 @@ export function apiErrorMessage(payload: unknown, t: (key: string) => string): s
   const data = payload as ErrorPayload | null;
   const code = data?.code ?? data?.error?.code;
   if (code === 'PAYMENT_VERIFICATION_PENDING') return t('apiPaymentVerifying');
+  if (code === 'PRODUCER_FREE_ACCESS_BEAT_LIMIT') return t('producerFreeAccessBeatLimit');
   const status = data?.statusCode;
   if (status === 400 || status === 422) return t('apiInvalidRequest');
   if (status === 401) return t('apiSessionExpired');

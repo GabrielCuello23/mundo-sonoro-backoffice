@@ -12,6 +12,7 @@ export interface SubscriptionTicket {
   code: string;
   plan: "MONTHLY" | "PRO";
   accessDurationMonths: number;
+  beatLimit: number;
   status: "AVAILABLE" | "USED";
   createdAt: string;
   usedAt: string | null;
@@ -31,6 +32,7 @@ export interface SubscriptionTicketsResponse {
     total: number;
     totalPages: number;
   };
+  settings: { beatLimit: number };
 }
 
 export async function getSubscriptionTickets(
@@ -57,13 +59,15 @@ export async function createSubscriptionTickets(
   quantity: number,
   plan: SubscriptionTicket["plan"],
   accessDurationMonths: number,
+  beatLimit: number,
 ) {
-  const response = await apiClient.post<{ created: number }>(
+  const response = await apiClient.post<{ created: number; beatLimit: number }>(
     "/admin/subscription-tickets",
     {
       quantity,
       plan,
       accessDurationMonths,
+      beatLimit,
     },
   );
   return response.data;

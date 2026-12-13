@@ -289,7 +289,7 @@ export function CatalogPage() {
             <p className="font-semibold text-slate-800 dark:text-white">
               {subscriptionQuery.data.isFree
                 ? t("freePassActive",)
-                : subscriptionQuery.data.isActive
+                : subscriptionQuery.data.isPaid
                   ? t("monthlyPlanActive")
                   : subscriptionQuery.data.isTrial
                     ? `${t("freeTrial")} : ${subscriptionQuery.data.beatCount} / ${subscriptionQuery.data.beatLimit} ${t("usedBeats")}`
@@ -297,17 +297,17 @@ export function CatalogPage() {
             </p>
             <p className="mt-1 text-xs text-slate-500">
               {subscriptionQuery.data.isFree
-                ? `${t("unlimitedUntil",)} ${new Intl.DateTimeFormat("es-AR").format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
-                : subscriptionQuery.data.isActive
+                ? `${t("freeAccessBeatUsage").replace("{used}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatCount)).replace("{limit}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatLimit ?? 20))} ${t("freeUntil")} ${new Intl.DateTimeFormat(language).format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
+                : subscriptionQuery.data.isPaid
                   ? t("unlimitedUpload")
                   : subscriptionQuery.data.canUpload
-                    ? `Te quedan ${Math.max(0, (subscriptionQuery.data.beatLimit ?? 10) - subscriptionQuery.data.beatCount)} beats de prueba.`
+                    ? t("trialRemainingBeats").replace("{count}", new Intl.NumberFormat(language).format(Math.max(0, (subscriptionQuery.data.beatLimit ?? 10) - subscriptionQuery.data.beatCount)))
                     : t(
                         "activatePlanHint",
                        )}
             </p>
           </div>
-          {!subscriptionQuery.data.isActive && (
+          {!subscriptionQuery.data.isPaid && !subscriptionQuery.data.canUpload && (
             <Button
               type="button"
               size="sm"

@@ -11,6 +11,7 @@ import {
   Search,
   Ticket,
   Trash2,
+  X,
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -57,6 +58,8 @@ export function CodesPage() {
   const [quantity, setQuantity] = useState("10");
   const [plan, setPlan] = useState<"MONTHLY" | "PRO">("MONTHLY");
   const [accessDurationMonths, setAccessDurationMonths] = useState("1");
+  const [beatLimit, setBeatLimit] = useState("20");
+  const [createOpen, setCreateOpen] = useState(false);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["subscription-tickets", page, pageSize, debouncedSearch, filter],
     queryFn: () => getSubscriptionTickets(page, pageSize, debouncedSearch, filter),
@@ -71,11 +74,12 @@ export function CodesPage() {
   }, [search]);
 
   const createMutation = useMutation({
-    mutationFn: () => createSubscriptionTickets(Number(quantity), plan, Number(accessDurationMonths)),
+    mutationFn: () => createSubscriptionTickets(Number(quantity), plan, Number(accessDurationMonths), Number(beatLimit)),
     onSuccess: (result) => {
       toast.success(
         `${t("codesGenerated")}: ${formatNumber(result.created, language)}`,
       );
+      setCreateOpen(false);
       queryClient.invalidateQueries({ queryKey: ["subscription-tickets"] });
     },
     onError: () => toast.error(t("codesGenerateError")),
@@ -93,6 +97,12 @@ export function CodesPage() {
     if (isError) toast.error(t("codesLoadError"));
   }, [isError, t]);
 
+  useEffect(() => {
+    if (data?.settings?.beatLimit !== undefined && !createOpen) {
+      setBeatLimit(String(data.settings.beatLimit));
+    }
+  }, [createOpen, data?.settings?.beatLimit]);
+
   const filteredTickets = data?.tickets ?? [];
 
   async function copyCode(code: string) {
@@ -104,6 +114,7 @@ export function CodesPage() {
     event.preventDefault();
     const parsedQuantity = Number(quantity);
     const parsedMonths = Number(accessDurationMonths);
+    const parsedBeatLimit = Number(beatLimit);
     if (
       !Number.isInteger(parsedQuantity) ||
       parsedQuantity < 1 ||
@@ -114,6 +125,10 @@ export function CodesPage() {
     }
     if (!Number.isInteger(parsedMonths) || parsedMonths < 1 || parsedMonths > 120) {
       toast.error(t("codesDurationError"));
+      return;
+    }
+    if (!Number.isInteger(parsedBeatLimit) || parsedBeatLimit < 1 || parsedBeatLimit > 10_000) {
+      toast.error(t("codesBeatLimitError"));
       return;
     }
     createMutation.mutate();
@@ -134,56 +149,60 @@ export function CodesPage() {
           </h1>
           <p className="mt-1 text-sm text-slate-500">{t("codesDescription")}</p>
         </div>
-        <form
-          className="flex flex-col gap-2 sm:flex-row sm:items-end"
-          onSubmit={submitCreation}
-        >
-          <label className="text-xs font-medium text-slate-500">
-            <span className="mb-1 block">{t("codesQuantity")}</span>
-            <Input
-              type="number"
-              min={1}
-              max={500}
-              value={quantity}
-              onChange={(event) => setQuantity(event.target.value)}
-              aria-label={t("codesQuantity")}
-              className="w-full sm:w-28"
-            />
-          </label>
-          <label className="text-xs font-medium text-slate-500">
-            <span className="mb-1 block">{t("codesPlan")}</span>
-            <select
-              value={plan}
-              onChange={(event) => setPlan(event.target.value as "MONTHLY" | "PRO")}
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:w-36"
-              aria-label={t("codesPlan")}
-            >
-              <option value="MONTHLY">{t("monthlyPlan")}</option>
-              <option value="PRO">{t("proPlan")}</option>
-            </select>
-          </label>
-          <label className="text-xs font-medium text-slate-500">
-            <span className="mb-1 block">{t("codesDurationMonths")}</span>
-            <Input
-              type="number"
-              min={1}
-              max={120}
-              value={accessDurationMonths}
-              onChange={(event) => setAccessDurationMonths(event.target.value)}
-              aria-label={t("codesDurationMonths")}
-              className="w-full sm:w-28"
-            />
-          </label>
-          <Button type="submit" disabled={createMutation.isPending}>
-            {createMutation.isPending ? (
-              <Loader2 className="animate-spin" size={16} />
-            ) : (
-              <Plus size={16} />
-            )}
-            {t("generateCodes")}
-          </Button>
-        </form>
+        <Button type="button" onClick={() => setCreateOpen(true)}>
+          <Plus size={16} />
+          {t("generateCodes")}
+        </Button>
       </div>
+
+      {createOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="create-codes-title">
+          <Card className="w-full max-w-lg shadow-2xl">
+            <CardHeader className="flex-row items-start justify-between gap-4">
+              <div>
+                <CardTitle id="create-codes-title">{t("generateCodes")}</CardTitle>
+                <p className="mt-1 text-sm text-slate-500">{t("codesModalDescription")}</p>
+              </div>
+              <Button type="button" variant="ghost" size="icon" onClick={() => setCreateOpen(false)} aria-label={t("cancel")}>
+                <X size={18} />
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <form className="space-y-4" onSubmit={submitCreation}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <span className="mb-1 block">{t("codesQuantity")}</span>
+                    <Input type="number" min={1} max={500} value={quantity} onChange={(event) => setQuantity(event.target.value)} aria-label={t("codesQuantity")} />
+                  </label>
+                  <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <span className="mb-1 block">{t("codesPlan")}</span>
+                    <select value={plan} onChange={(event) => setPlan(event.target.value as "MONTHLY" | "PRO")} className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" aria-label={t("codesPlan")}>
+                      <option value="MONTHLY">{t("monthlyPlan")}</option>
+                      <option value="PRO">{t("proPlan")}</option>
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <span className="mb-1 block">{t("codesDurationMonths")}</span>
+                    <Input type="number" min={1} max={120} value={accessDurationMonths} onChange={(event) => setAccessDurationMonths(event.target.value)} aria-label={t("codesDurationMonths")} />
+                  </label>
+                  <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <span className="mb-1 block">{t("codesBeatLimit")}</span>
+                    <Input type="number" min={1} max={10_000} value={beatLimit} onChange={(event) => setBeatLimit(event.target.value)} aria-label={t("codesBeatLimit")} />
+                    <span className="mt-1 block text-xs font-normal text-slate-500">{t("codesBeatLimitHint")}</span>
+                  </label>
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <Button type="button" variant="outline" onClick={() => setCreateOpen(false)} disabled={createMutation.isPending}>{t("cancel")}</Button>
+                  <Button type="submit" disabled={createMutation.isPending}>
+                    {createMutation.isPending ? <Loader2 className="animate-spin" size={16} /> : <Plus size={16} />}
+                    {t("generateCodes")}
+                  </Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
@@ -275,6 +294,7 @@ export function CodesPage() {
                   <TH>{t("code")}</TH>
                   <TH>{t("codesPlan")}</TH>
                   <TH>{t("codesDuration")}</TH>
+                  <TH>{t("codesBeatLimit")}</TH>
                   <TH>{t("status")}</TH>
                   <TH>{t("usedBy")}</TH>
                   <TH>{t("usedAt")}</TH>
@@ -369,6 +389,7 @@ function CodeRow({
       </TD>
       <TD>{ticket.plan === "PRO" ? t("proPlan") : t("monthlyPlan")}</TD>
       <TD>{formatNumber(ticket.accessDurationMonths, language)} {ticket.accessDurationMonths === 1 ? t("monthUnit") : t("monthsUnit")}</TD>
+      <TD>{formatNumber(ticket.beatLimit, language)}</TD>
       <TD>
         <Badge
           className={

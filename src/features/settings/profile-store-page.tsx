@@ -220,7 +220,7 @@ function PasswordSettingsCard() {
 
 export function ProfileStorePage() {
   const queryClient = useQueryClient();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user, signIn } = useAuthStore();
   const {
     data: profile,
@@ -880,7 +880,7 @@ export function ProfileStorePage() {
                             <p className="font-medium text-slate-800 dark:text-white">
                               {subscriptionQuery.data.isFree
                                 ? t("freePassActive")
-                                : subscriptionQuery.data.isActive
+                                : subscriptionQuery.data.isPaid
                                   ? t("monthlyPlanActive")
                                   : subscriptionQuery.data.isTrial
                                     ? t("trialActive")
@@ -888,14 +888,14 @@ export function ProfileStorePage() {
                             </p>
                             <p className="mt-1 leading-5 text-slate-500">
                               {subscriptionQuery.data.isFree
-                                ? `Podés subir beats ilimitados hasta el ${new Intl.DateTimeFormat("es-AR").format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
-                                : subscriptionQuery.data.isActive
-                                  ? `Podés subir beats ilimitados hasta el ${new Intl.DateTimeFormat("es-AR").format(new Date(subscriptionQuery.data.currentPeriodEndsAt ?? ""))}.`
-                                  : `${subscriptionQuery.data.beatCount} de ${subscriptionQuery.data.beatLimit ?? 10} beats utilizados durante la prueba.`}
+                                ? `${t("freeAccessBeatUsage").replace("{used}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatCount)).replace("{limit}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatLimit ?? 20))} ${t("freeUntil")} ${new Intl.DateTimeFormat(language).format(new Date(subscriptionQuery.data.freeAccessEndsAt ?? ""))}.`
+                                : subscriptionQuery.data.isPaid
+                                  ? t("unlimitedUpload")
+                                  : t("freeAccessBeatUsage").replace("{used}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatCount)).replace("{limit}", new Intl.NumberFormat(language).format(subscriptionQuery.data.beatLimit ?? 10))}
                             </p>
                           </div>
                         </div>
-                        {!subscriptionQuery.data.isActive && (
+                        {!subscriptionQuery.data.isPaid && !subscriptionQuery.data.canUpload && (
                           <Button
                             type="button"
                             onClick={() => setActivatePlanModalOpen(true)}

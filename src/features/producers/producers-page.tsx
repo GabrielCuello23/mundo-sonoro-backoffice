@@ -27,7 +27,7 @@ export function ProducersPage() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [paymentSource, setPaymentSource] = useState('all');
+  const [paymentSource, setPaymentSource] = useState<'all' | 'paid' | 'code' | 'free' | 'unpaid'>('all');
   const [emailVerification, setEmailVerification] = useState('all');
   const currentUser = useAuthStore((state) => state.user);
   const queryClient = useQueryClient();
@@ -134,7 +134,7 @@ export function ProducersPage() {
         </CardHeader>
         <CardContent>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
-            <label className="text-xs font-medium text-slate-500">{t('paymentStatus')}<select value={paymentSource} onChange={(event) => { setPaymentSource(event.target.value); setPage(1); }} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><option value="all">{t('allPaymentStatuses')}</option><option value="paid">{t('paidMonth')}</option><option value="code">{t('paidWithCode')}</option><option value="unpaid">{t('withoutActivePayment')}</option></select></label>
+            <label className="text-xs font-medium text-slate-500">{t('paymentStatus')}<select value={paymentSource} onChange={(event) => { setPaymentSource(event.target.value as 'all' | 'paid' | 'code' | 'free' | 'unpaid'); setPage(1); }} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><option value="all">{t('allPaymentStatuses')}</option><option value="paid">{t('paidMonth')}</option><option value="code">{t('paidWithCode')}</option><option value="free">{t('freeAccessStatus')}</option><option value="unpaid">{t('withoutActivePayment')}</option></select></label>
             <label className="text-xs font-medium text-slate-500">{t('emailVerification')}<select value={emailVerification} onChange={(event) => { setEmailVerification(event.target.value); setPage(1); }} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><option value="all">{t('allStatuses')}</option><option value="verified">{t('verified')}</option><option value="unverified">{t('notVerified')}</option></select></label>
           </div>
           {isLoading ? (
@@ -222,7 +222,7 @@ function ProducerRow({
           <p className="mt-1 truncate text-xs text-slate-500">@{producer.username} · {producer.email}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Badge className={producer.emailVerified ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}>{producer.emailVerified ? t('verified') : t('notVerified')}</Badge>
-            <Badge className={producer.paymentSource === 'paid' ? 'bg-blue-100 text-blue-700' : producer.paymentSource === 'code' ? 'bg-violet-100 text-violet-700' : 'bg-slate-100 text-slate-600'}>{t(producer.paymentSource === 'paid' ? 'paidMonth' : producer.paymentSource === 'code' ? 'paidWithCode' : 'withoutActivePayment')}</Badge>
+            <Badge className={producer.paymentSource === 'paid' ? 'bg-blue-100 text-blue-700' : producer.paymentSource === 'code' ? 'bg-violet-100 text-violet-700' : producer.paymentSource === 'free' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'}>{t(producer.paymentSource === 'paid' ? 'paidMonth' : producer.paymentSource === 'code' ? 'paidWithCode' : producer.paymentSource === 'free' ? 'freeAccessStatus' : 'withoutActivePayment')}</Badge>
           </div>
           {producer.isFree && producer.freeAccessEndsAt && (
             <Badge className="mt-2 bg-amber-100 text-amber-700"><Gift size={12} /> {t('freeUntil')} {formatDate(producer.freeAccessEndsAt, language)}</Badge>
