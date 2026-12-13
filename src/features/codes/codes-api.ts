@@ -35,6 +35,28 @@ export interface SubscriptionTicketsResponse {
   settings: { beatLimit: number };
 }
 
+export interface SubscriptionTicketAnalytics {
+  summary: { total: number; available: number; used: number };
+  status: Array<{ key: 'available' | 'used'; count: number }>;
+  plans: Array<{
+    plan: 'MONTHLY' | 'PRO';
+    total: number;
+    available: number;
+    used: number;
+  }>;
+  countries: Array<{ country: string | null; count: number }>;
+  countryDataAvailable: boolean;
+  nearLimitUsers: Array<{
+    userId: string;
+    displayName: string;
+    email: string;
+    beatCount: number;
+    beatLimit: number;
+    remaining: number;
+    percentage: number;
+  }>;
+}
+
 export async function getSubscriptionTickets(
   page = 1,
   pageSize = 5,
@@ -76,6 +98,20 @@ export async function createSubscriptionTickets(
 export async function deleteSubscriptionTicket(id: string) {
   const response = await apiClient.delete<{ deleted: boolean; id: string }>(
     `/admin/subscription-tickets/${id}`,
+  );
+  return response.data;
+}
+
+export async function getSubscriptionTicketAnalytics() {
+  const response = await apiClient.get<SubscriptionTicketAnalytics>(
+    "/admin/subscription-tickets/analytics",
+  );
+  return response.data;
+}
+
+export async function notifyBeatLimitApproaching(userId: string) {
+  const response = await apiClient.post<{ sent: boolean; userId: string }>(
+    `/admin/subscription-tickets/analytics/${userId}/notify`,
   );
   return response.data;
 }

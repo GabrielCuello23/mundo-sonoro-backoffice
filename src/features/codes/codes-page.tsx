@@ -4,6 +4,8 @@ import {
   CheckCircle2,
   Clock3,
   Copy,
+  BarChart3,
+  MailCheck,
   KeyRound,
   Loader2,
   Plus,
@@ -15,6 +17,18 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart as RechartsPieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,6 +40,8 @@ import { useLanguage } from "@/providers/language-provider";
 import {
   createSubscriptionTickets,
   deleteSubscriptionTicket,
+  getSubscriptionTicketAnalytics,
+  notifyBeatLimitApproaching,
   getSubscriptionTickets,
   type SubscriptionTicket,
 } from "./codes-api";
@@ -65,6 +81,10 @@ export function CodesPage() {
     queryKey: ["subscription-tickets", page, pageSize, debouncedSearch, filter],
     queryFn: () => getSubscriptionTickets(page, pageSize, debouncedSearch, filter),
   });
+  const analytics = useQuery({
+    queryKey: ["subscription-ticket-analytics"],
+    queryFn: getSubscriptionTicketAnalytics,
+  });
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -93,6 +113,13 @@ export function CodesPage() {
     },
     onError: () => toast.error(t("codeDeleteError")),
   });
+  const notifyMutation = useMutation({
+    mutationFn: notifyBeatLimitApproaching,
+    onSuccess: () => {
+      toast.success(t("codesNotifySent"));
+    },
+    onError: () => toast.error(t("codesNotifyError")),
+  });
 
   useEffect(() => {
     if (isError) toast.error(t("codesLoadError"));
@@ -105,6 +132,20 @@ export function CodesPage() {
   }, [createOpen, data?.settings?.beatLimit]);
 
   const filteredTickets = data?.tickets ?? [];
+  const statusChartData = analytics.data?.status.map((item) => ({
+    name: item.key === "available" ? t("codesAvailable") : t("codesUsed"),
+    value: item.count,
+  })) ?? [];
+  const planChartData = analytics.data?.plans.map((item) => ({
+    name: item.plan === "PRO" ? t("proPlan") : t("monthlyPlan"),
+    total: item.total,
+    available: item.available,
+    used: item.used,
+  })) ?? [];
+  const countryChartData = analytics.data?.countries.map((item) => ({
+    name: item.country ?? t("codesCountryUnavailable"),
+    count: item.count,
+  })) ?? [];
 
   async function copyCode(code: string) {
     await navigator.clipboard.writeText(code);
@@ -228,6 +269,33 @@ export function CodesPage() {
           value={data?.summary.used ?? 0}
           icon={<Clock3 size={18} />}
         />
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 size={18} />{t("codesStatusChart")}</CardTitle></CardHeader>
+          <CardContent className="h-64">
+            {analytics.isLoading ? <div className="flex h-full items-center justify-center"><Loader2 className="animate-spin text-brand-600" /></div> : <ResponsiveContainer width="100%" height="100%"><RechartsPieChart><Pie data={statusChartData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3}>{statusChartData.map((entry, index) => <Cell key={entry.name} fill={index === 0 ? "#84cc16" : "#94a3b8"} />)}</Pie><Tooltip formatter={(value) => formatNumber(Number(value), language)} /></RechartsPieChart></ResponsiveContainer>}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 size={18} />{t("codesPlanChart")}</CardTitle></CardHeader>
+          <CardContent className="h-64">
+            {analytics.isLoading ? <div className="flex h-full items-center justify-center"><Loader2 className="animate-spin text-brand-600" /></div> : <ResponsiveContainer width="100%" height="100%"><BarChart data={planChartData}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="name" tickLine={false} axisLine={false} /><YAxis allowDecimals={false} tickLine={false} axisLine={false} tickFormatter={(value: number) => formatNumber(value, language)} /><Tooltip formatter={(value) => formatNumber(Number(value), language)} /><Bar dataKey="available" name={t("codesAvailable")} stackId="codes" fill="#84cc16" /><Bar dataKey="used" name={t("codesUsed")} stackId="codes" fill="#94a3b8" /></BarChart></ResponsiveContainer>}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 size={18} />{t("codesCountryChart")}</CardTitle></CardHeader>
+          <CardContent className="h-64">
+            {!analytics.data?.countryDataAvailable ? <p className="flex h-full items-center justify-center text-center text-sm text-slate-500">{t("codesCountryUnavailableHint")}</p> : <ResponsiveContainer width="100%" height="100%"><BarChart data={countryChartData} layout="vertical" margin={{ left: 12, right: 12 }}><CartesianGrid strokeDasharray="3 3" horizontal={false} /><XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} /><YAxis type="category" dataKey="name" width={110} tickLine={false} axisLine={false} /><Tooltip formatter={(value) => formatNumber(Number(value), language)} /><Bar dataKey="count" name={t("codesUsersByCountry")} fill="#38bdf8" radius={[0, 5, 5, 0]} /></BarChart></ResponsiveContainer>}
+          </CardContent>
+        </Card>
+        <Card className="xl:col-span-3">
+          <CardHeader><CardTitle className="flex items-center gap-2"><MailCheck size={18} />{t("codesNearLimit")}</CardTitle><p className="text-xs text-slate-500">{t("codesNearLimitHint")}</p></CardHeader>
+          <CardContent>
+            {analytics.isLoading ? <div className="flex justify-center py-10"><Loader2 className="animate-spin text-brand-600" /></div> : !analytics.data?.nearLimitUsers.length ? <p className="py-10 text-center text-sm text-slate-500">{t("codesNoNearLimitUsers")}</p> : <div className="space-y-3">{analytics.data.nearLimitUsers.map((user) => <div key={user.userId} className="flex flex-col gap-3 rounded-lg border border-slate-200 p-3 dark:border-slate-700 md:flex-row md:items-center md:justify-between"><div className="min-w-0"><p className="font-medium text-slate-900 dark:text-white">{user.displayName}</p><p className="text-xs text-slate-500">{user.email}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-amber-500" style={{ width: `${user.percentage}%` }} /></div><p className="mt-1 text-xs text-slate-500">{formatNumber(user.beatCount, language)} / {formatNumber(user.beatLimit, language)} · {formatNumber(user.remaining, language)} {t("codesRemaining")}</p></div><Button size="sm" variant="outline" disabled={notifyMutation.isPending} onClick={() => notifyMutation.mutate(user.userId)}><MailCheck size={15} />{t("codesNotifyUser")}</Button></div>)}</div>}
+          </CardContent>
+        </Card>
       </div>
 
       <Card>

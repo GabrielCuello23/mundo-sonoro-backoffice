@@ -261,7 +261,7 @@ export async function getModerationQueue(page: number, q: string, pageSize = 5) 
 export async function decideBeatModeration(
   beatId: string,
   decision: 'approve' | 'reject',
-  reason: string,
+  reason = '',
 ) {
   return (await apiClient.post(`/admin/moderation/beats/${beatId}/decision`, { decision, reason })).data;
 }
