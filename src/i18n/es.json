@@ -515,6 +515,7 @@
   "filterCodes": "Filtrar códigos",
   "allCodes": "Todos",
   "refreshCodes": "Actualizar códigos",
+  "resetCodes": "Restablecer filtros",
   "noCodes": "No hay códigos que coincidan con el filtro.",
   "usedBy": "Usado por",
   "usedAt": "Fecha de uso",

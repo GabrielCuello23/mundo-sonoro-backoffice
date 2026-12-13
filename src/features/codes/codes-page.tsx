@@ -8,6 +8,7 @@ import {
   Loader2,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   Ticket,
   Trash2,
@@ -140,6 +141,13 @@ export function CodesPage() {
     deleteMutation.mutate(ticket.id);
   }
 
+  function resetFilters() {
+    setSearch("");
+    setDebouncedSearch("");
+    setFilter("all");
+    setPage(1);
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
@@ -254,6 +262,16 @@ export function CodesPage() {
               <option value="available">{t("notUsed")}</option>
               <option value="used">{t("codesUsed")}</option>
             </select>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={resetFilters}
+              aria-label={t("resetCodes")}
+              title={t("resetCodes")}
+            >
+              <RotateCcw size={16} />
+            </Button>
             <Button
               type="button"
               variant="outline"

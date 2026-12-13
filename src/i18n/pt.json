@@ -502,6 +502,7 @@
   "filterCodes": "Filtrar códigos",
   "allCodes": "Todos",
   "refreshCodes": "Atualizar códigos",
+  "resetCodes": "Redefinir filtros",
   "noCodes": "Nenhum código corresponde ao filtro.",
   "usedBy": "Usado por",
   "usedAt": "Data de uso",
