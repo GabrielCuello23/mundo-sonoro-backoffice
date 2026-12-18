@@ -42,6 +42,7 @@ import { canAccess } from "@/lib/permissions";
 import { LanguageSwitcher, useLanguage } from "@/providers/language-provider";
 import { NotificationsBell } from "@/features/notifications/notifications-bell";
 import { ProducerSetupGuide } from "@/features/dashboard/producer-setup-guide";
+import { SixMonthPromoBanner } from "@/features/dashboard/six-month-promo-banner";
 import { ProducerSetupProvider } from "@/features/dashboard/producer-setup-provider";
 import { AssistantPanel } from "@/features/assistant/assistant-panel";
 
@@ -316,6 +317,7 @@ export function AppLayout() {
         </header>
         <main className="p-4 md:p-8">
           <ProducerSetupProvider>
+          {user?.role === "producer" && <SixMonthPromoBanner />}
           {user?.role === "producer" && <ProducerSetupGuide />}
           <Outlet />
           </ProducerSetupProvider>

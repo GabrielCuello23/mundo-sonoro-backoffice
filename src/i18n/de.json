@@ -1419,5 +1419,10 @@
   "launchSendPrealert": "Vorabhinweis senden",
   "launchSendLaunch": "Start ankündigen",
   "launchAnnouncementSent": "Ankündigung an {sent} Personen gesendet.",
-  "launchAnnouncementError": "Die Ankündigung konnte nicht gesendet werden."
+  "launchAnnouncementError": "Die Ankündigung konnte nicht gesendet werden.",
+  "sixMonthPromoTitle": "Aktiviere 6 Monate kostenlosen Zugang",
+  "sixMonthPromoHint": "Löse den 9-stelligen Aktionscode ein, den du erhalten hast. Das Angebot gilt, bis 200 Produzenten erreicht sind.",
+  "sixMonthPromoAction": "Code einlösen",
+  "copyInviteLink": "Einladungslink kopieren",
+  "inviteLinkCopied": "Einladungslink kopiert"
 }

@@ -1419,5 +1419,10 @@
   "launchSendPrealert": "Send pre-launch alert",
   "launchSendLaunch": "Announce launch",
   "launchAnnouncementSent": "Announcement sent to {sent} people.",
-  "launchAnnouncementError": "We could not send the announcement."
+  "launchAnnouncementError": "We could not send the announcement.",
+  "sixMonthPromoTitle": "Activate 6 months of free access",
+  "sixMonthPromoHint": "Redeem the 9-digit promo code you received. The promotion is available until there are 200 producers.",
+  "sixMonthPromoAction": "Redeem code",
+  "copyInviteLink": "Copy invitation link",
+  "inviteLinkCopied": "Invitation link copied"
 }

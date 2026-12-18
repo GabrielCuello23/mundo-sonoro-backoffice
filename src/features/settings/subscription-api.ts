@@ -10,6 +10,7 @@ export interface ProducerSubscription {
   isActive: boolean;
   isFree: boolean;
   isPaid: boolean;
+  sixMonthPromoAvailable: boolean;
   accessSource: 'TRIAL' | 'FREE_ACCESS' | 'PAID' | 'NONE';
   inactivityWarning: boolean;
   inactivityDaysLeft: number;

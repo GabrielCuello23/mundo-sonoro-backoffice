@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clock3,
   Copy,
+  Link2,
   BarChart3,
   MailCheck,
   KeyRound,
@@ -150,6 +151,14 @@ export function CodesPage() {
   async function copyCode(code: string) {
     await navigator.clipboard.writeText(code);
     toast.success(t("codeCopied"));
+  }
+
+  async function copyInviteLink(code: string) {
+    const url = new URL("/register", import.meta.env.VITE_PUBLIC_APP_URL || "https://mundosonoro.com");
+    url.searchParams.set("type", "producer");
+    url.searchParams.set("code", code);
+    await navigator.clipboard.writeText(url.toString());
+    toast.success(t("inviteLinkCopied"));
   }
 
   function submitCreation(event: FormEvent<HTMLFormElement>) {
@@ -397,6 +406,7 @@ export function CodesPage() {
                     ticket={ticket}
                     language={language}
                     onCopy={() => void copyCode(ticket.code)}
+                    onCopyInvite={ticket.status === "AVAILABLE" && ticket.plan === "MONTHLY" && ticket.accessDurationMonths === 6 ? () => void copyInviteLink(ticket.code) : undefined}
                     onDelete={() => requestDelete(ticket)}
                     deleting={deleteMutation.isPending}
                     t={t}
@@ -455,6 +465,7 @@ function CodeRow({
   ticket,
   language,
   onCopy,
+  onCopyInvite,
   onDelete,
   deleting,
   t,
@@ -462,6 +473,7 @@ function CodeRow({
   ticket: SubscriptionTicket;
   language: string;
   onCopy: () => void;
+  onCopyInvite?: () => void;
   onDelete: () => void;
   deleting: boolean;
   t: (key: string) => string;
@@ -504,6 +516,18 @@ function CodeRow({
       <TD>{formatDate(ticket.usedAt, language, t("notAvailable"))}</TD>
       <TD>{formatDate(ticket.createdAt, language, t("notAvailable"))}</TD>
       <TD className="text-right">
+        {onCopyInvite && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onCopyInvite}
+            aria-label={`${t("copyInviteLink")} ${ticket.code}`}
+            title={t("copyInviteLink")}
+          >
+            <Link2 size={16} />
+          </Button>
+        )}
         <Button
           type="button"
           variant="ghost"

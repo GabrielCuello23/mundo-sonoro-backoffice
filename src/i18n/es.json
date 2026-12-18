@@ -1419,5 +1419,10 @@
   "launchSendPrealert": "Enviar pre-aviso",
   "launchSendLaunch": "Avisar que ya salió",
   "launchAnnouncementSent": "Aviso enviado a {sent} personas.",
-  "launchAnnouncementError": "No pudimos enviar el aviso."
+  "launchAnnouncementError": "No pudimos enviar el aviso.",
+  "sixMonthPromoTitle": "Activá 6 meses de acceso gratis",
+  "sixMonthPromoHint": "Canjeá el código promocional de 9 dígitos que recibiste. La promoción está disponible hasta que haya 200 productores.",
+  "sixMonthPromoAction": "Canjear código",
+  "copyInviteLink": "Copiar enlace de invitación",
+  "inviteLinkCopied": "Enlace de invitación copiado"
 }
