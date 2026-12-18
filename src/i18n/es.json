@@ -1315,6 +1315,7 @@
   "producerStore": "Tienda de productor",
   "viewPublicProfile": "Ver perfil público",
   "paymentConnectionHint": "Conectá una cuenta de cobro para habilitar pagos automáticos. Si no hay ninguna, mostraremos tu email de contacto.",
+  "paymentsUnavailableUntilLaunch": "Podrás conectar Mercado Pago y configurar PayPal cuando lancemos oficialmente la plataforma.",
   "mercadoPagoDisconnected": "Cuenta de Mercado Pago desconectada",
   "mercadoPagoConnected": "Cuenta de Mercado Pago conectada",
   "mercadoPagoConnectError": "No se pudo conectar la cuenta de Mercado Pago",

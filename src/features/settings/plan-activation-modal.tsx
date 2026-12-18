@@ -1,6 +1,7 @@
 import { Zap, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/providers/language-provider";
+import { isReadyProd } from "@/lib/platform-readiness";
 
 type ActivationPlan = "MONTHLY" | "PRO";
 
@@ -60,6 +61,9 @@ export function PlanActivationModal({
           </Button>
           <Button
             type="button"
+            disabled={!isReadyProd}
+            title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
+            aria-describedby={!isReadyProd ? "plan-payment-launch-notice" : undefined}
             onClick={() => {
               onClose();
               window.open(`${subscribeUrl}${planQuery}`, "_blank", "noopener,noreferrer");
@@ -68,6 +72,7 @@ export function PlanActivationModal({
             <Zap size={16} />
             {t(paymentLabel)}
           </Button>
+          {!isReadyProd && <p id="plan-payment-launch-notice" className="text-xs leading-5 text-slate-500">{t("paymentsUnavailableUntilLaunch")}</p>}
         </div>
       </div>
     </div>

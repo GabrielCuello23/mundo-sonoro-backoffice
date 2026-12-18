@@ -38,6 +38,7 @@ import {
 } from "./offers-api";
 import { useLanguage } from "@/providers/language-provider";
 import { useAuthStore } from "@/stores/auth-store";
+import { isReadyProd } from "@/lib/platform-readiness";
 
 const money = (cents: number) =>
   new Intl.NumberFormat(document.documentElement.lang === "es" ? "es-AR" : document.documentElement.lang, { style: "currency", currency: "ARS" }).format(
@@ -536,7 +537,8 @@ function NegotiationsPanel() {
                               action: "ACCEPT",
                             })
                           }
-                          disabled={respond.isPending}
+                          disabled={respond.isPending || !isReadyProd}
+                          title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
                         >
                           {t("acceptOffer")}
                         </Button>
@@ -558,6 +560,8 @@ function NegotiationsPanel() {
                           placeholder={t("counterOfferPlaceholder")}
                           value={counter}
                           onChange={(event) => setCounter(event.target.value)}
+                          disabled={!isReadyProd}
+                          title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
                         />
                         <Button
                           size="sm"
@@ -569,13 +573,19 @@ function NegotiationsPanel() {
                               amountCents: Math.round(Number(counter) * 100),
                             })
                           }
-                          disabled={respond.isPending || !counter || selected.awaitingUserId !== userId}
+                          disabled={respond.isPending || !isReadyProd || !counter || selected.awaitingUserId !== userId}
+                          title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
                         >
                           <Send size={14} />
                           {t("counterOffer")}
                         </Button>
                       </div>
                     </div>
+                    {!isReadyProd && (
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        {t("paymentsUnavailableUntilLaunch")}
+                      </p>
+                    )}
                     <div className="mt-3 flex gap-2">
                       <Input
                         placeholder={t("messagePlaceholder")}

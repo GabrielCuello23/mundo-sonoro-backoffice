@@ -1309,6 +1309,7 @@
   "producerStore": "Boutique du producteur",
   "viewPublicProfile": "Voir le profil public",
   "paymentConnectionHint": "Connectez un compte de paiement pour activer les paiements automatiques.",
+  "paymentsUnavailableUntilLaunch": "Vous pourrez connecter Mercado Pago et configurer PayPal au lancement officiel de la plateforme.",
   "mercadoPagoNotConnected": "Mercado Pago non connecté",
   "disconnectAccount": "Déconnecter le compte",
   "connectMercadoPago": "Connecter Mercado Pago",

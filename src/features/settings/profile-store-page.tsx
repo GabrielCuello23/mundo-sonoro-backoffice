@@ -27,6 +27,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { getApiErrorMessage } from "@/lib/auth";
 import { useAuthStore } from "@/stores/auth-store";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import { isReadyProd } from "@/lib/platform-readiness";
 import {
   disconnectMercadoPago,
   changePassword,
@@ -821,13 +822,20 @@ export function ProfileStorePage() {
                       onClick={() => {
                         window.location.href = `${import.meta.env.VITE_API_URL || "http://localhost:3001/api/v1"}/payments/mercadopago/connect`;
                       }}
-                      disabled={mercadoPagoQuery.isLoading}
+                      disabled={mercadoPagoQuery.isLoading || !isReadyProd}
+                      title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
+                      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
                     >
                       <Wallet size={16} />
                       {t("connectMercadoPago")}
                     </Button>
                   )}
                   </SetupRequirement>
+                  {!isReadyProd && (
+                    <p id="payment-launch-notice" className="text-xs leading-5 text-slate-500">
+                      {t("paymentsUnavailableUntilLaunch")}
+                    </p>
+                  )}
                   <div>
                     <Label htmlFor="profile-paypal">
                       <span className="mr-1 inline-block text-[11px] font-bold text-[#003087]">
@@ -843,10 +851,14 @@ export function ProfileStorePage() {
                         update({ paypalEmail: event.target.value })
                       }
                       placeholder={t("paypalEmailPlaceholder")}
+                      disabled={!isReadyProd}
+                      title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
+                      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
                     />
                     <p className="mt-1 text-xs text-slate-400">
                       {t("paypalPaymentEmail")}
                     </p>
+                    {!isReadyProd && <p className="mt-1 text-xs leading-5 text-slate-500">{t("paymentsUnavailableUntilLaunch")}</p>}
                   </div>
                   <p className="text-xs leading-5 text-slate-400">
                     {t("paymentConnectionHint")}
