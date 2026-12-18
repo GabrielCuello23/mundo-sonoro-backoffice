@@ -24,6 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
+import { LaunchDisabledControl } from "@/components/ui/launch-disabled-control";
 import { getApiErrorMessage } from "@/lib/auth";
 import { useAuthStore } from "@/stores/auth-store";
 import { capitalizeFirstLetter } from "@/lib/utils";
@@ -378,6 +379,33 @@ export function ProfileStorePage() {
         isBuyer,
       )
     : false;
+  const paymentsUnavailableMessage = t("paymentsUnavailableUntilLaunch");
+  const connectMercadoPagoButton = (
+    <Button
+      type="button"
+      onClick={() => {
+        window.location.href = `${import.meta.env.VITE_API_URL || "http://localhost:3001/api/v1"}/payments/mercadopago/connect`;
+      }}
+      disabled={mercadoPagoQuery.isLoading || !isReadyProd}
+      className={!isReadyProd ? "cursor-not-allowed" : undefined}
+      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
+    >
+      <Wallet size={16} />
+      {t("connectMercadoPago")}
+    </Button>
+  );
+  const paypalEmailInput = (
+    <Input
+      id="profile-paypal"
+      type="email"
+      value={draft.paypalEmail ?? ""}
+      onChange={(event) => update({ paypalEmail: event.target.value })}
+      placeholder={t("paypalEmailPlaceholder")}
+      disabled={!isReadyProd}
+      className={!isReadyProd ? "cursor-not-allowed" : undefined}
+      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
+    />
+  );
 
   if (isLoading)
     return (
@@ -817,18 +845,13 @@ export function ProfileStorePage() {
                       {t("disconnectAccount")}
                     </Button>
                   ) : (
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        window.location.href = `${import.meta.env.VITE_API_URL || "http://localhost:3001/api/v1"}/payments/mercadopago/connect`;
-                      }}
-                      disabled={mercadoPagoQuery.isLoading || !isReadyProd}
-                      title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
-                      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
-                    >
-                      <Wallet size={16} />
-                      {t("connectMercadoPago")}
-                    </Button>
+                    isReadyProd ? (
+                      connectMercadoPagoButton
+                    ) : (
+                      <LaunchDisabledControl message={paymentsUnavailableMessage}>
+                        {connectMercadoPagoButton}
+                      </LaunchDisabledControl>
+                    )
                   )}
                   </SetupRequirement>
                   {!isReadyProd && (
@@ -843,18 +866,16 @@ export function ProfileStorePage() {
                       </span>
                       PayPal
                     </Label>
-                    <Input
-                      id="profile-paypal"
-                      type="email"
-                      value={draft.paypalEmail ?? ""}
-                      onChange={(event) =>
-                        update({ paypalEmail: event.target.value })
-                      }
-                      placeholder={t("paypalEmailPlaceholder")}
-                      disabled={!isReadyProd}
-                      title={!isReadyProd ? t("paymentsUnavailableUntilLaunch") : undefined}
-                      aria-describedby={!isReadyProd ? "payment-launch-notice" : undefined}
-                    />
+                    {isReadyProd ? (
+                      paypalEmailInput
+                    ) : (
+                      <LaunchDisabledControl
+                        message={paymentsUnavailableMessage}
+                        className="w-full"
+                      >
+                        {paypalEmailInput}
+                      </LaunchDisabledControl>
+                    )}
                     <p className="mt-1 text-xs text-slate-400">
                       {t("paypalPaymentEmail")}
                     </p>
