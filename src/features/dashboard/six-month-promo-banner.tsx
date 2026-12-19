@@ -17,7 +17,7 @@ export function SixMonthPromoBanner() {
   if (user?.role !== 'producer' || !subscription.data?.sixMonthPromoAvailable) return null;
 
   const publicUrl = import.meta.env.VITE_PUBLIC_APP_URL || 'https://mundosonoro.com';
-  const redeemUrl = `${publicUrl}/subscribe?mode=code`;
+  const redeemUrl = `${publicUrl}/subscribe?plan=PRO&mode=code`;
 
   return (
     <aside className="mb-6 flex flex-col gap-4 rounded-2xl border border-lime-300 bg-lime-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-lime-800 dark:bg-lime-950/30">

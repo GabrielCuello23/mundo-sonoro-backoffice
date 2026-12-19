@@ -76,6 +76,7 @@ export function CodesPage() {
   const [quantity, setQuantity] = useState("10");
   const [plan, setPlan] = useState<"MONTHLY" | "PRO">("MONTHLY");
   const [accessDurationMonths, setAccessDurationMonths] = useState("1");
+  const effectivePlan = Number(accessDurationMonths) === 6 ? "PRO" : plan;
   const [beatLimit, setBeatLimit] = useState("20");
   const [createOpen, setCreateOpen] = useState(false);
   const { data, isLoading, isError, refetch } = useQuery({
@@ -96,7 +97,7 @@ export function CodesPage() {
   }, [search]);
 
   const createMutation = useMutation({
-    mutationFn: () => createSubscriptionTickets(Number(quantity), plan, Number(accessDurationMonths), Number(beatLimit)),
+    mutationFn: () => createSubscriptionTickets(Number(quantity), effectivePlan, Number(accessDurationMonths), Number(beatLimit)),
     onSuccess: (result) => {
       toast.success(
         `${t("codesGenerated")}: ${formatNumber(result.created, language)}`,
@@ -234,7 +235,7 @@ export function CodesPage() {
                   </label>
                   <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
                     <span className="mb-1 block">{t("codesPlan")}</span>
-                    <select value={plan} onChange={(event) => setPlan(event.target.value as "MONTHLY" | "PRO")} className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" aria-label={t("codesPlan")}>
+                    <select value={effectivePlan} disabled={Number(accessDurationMonths) === 6} onChange={(event) => setPlan(event.target.value as "MONTHLY" | "PRO")} className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-brand-500 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" aria-label={t("codesPlan")}>
                       <option value="MONTHLY">{t("monthlyPlan")}</option>
                       <option value="PRO">{t("proPlan")}</option>
                     </select>
@@ -406,7 +407,7 @@ export function CodesPage() {
                     ticket={ticket}
                     language={language}
                     onCopy={() => void copyCode(ticket.code)}
-                    onCopyInvite={ticket.status === "AVAILABLE" && ticket.plan === "MONTHLY" && ticket.accessDurationMonths === 6 ? () => void copyInviteLink(ticket.code) : undefined}
+                    onCopyInvite={ticket.status === "AVAILABLE" && ticket.accessDurationMonths === 6 ? () => void copyInviteLink(ticket.code) : undefined}
                     onDelete={() => requestDelete(ticket)}
                     deleting={deleteMutation.isPending}
                     t={t}
