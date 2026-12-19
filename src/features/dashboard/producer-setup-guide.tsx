@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Circle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { apiClient } from "@/lib/api-client";
+import { isReadyProd } from "@/lib/platform-readiness";
 import { useLanguage } from "@/providers/language-provider";
 import { nextSetupStep, setupSteps, setupRequirementTarget, type Step } from "./producer-setup-progress";
 import { useProducerSetup } from "./use-producer-setup";
@@ -18,7 +19,8 @@ export function ProducerSetupGuide() {
   if (!data) return null;
   const next = nextSetupStep(data);
   if (!next) return null;
-  const completed = setupSteps.filter((step) => data[step]).length;
+  const visibleSteps = isReadyProd ? setupSteps : setupSteps.filter((step) => step !== "payments");
+  const completed = visibleSteps.filter((step) => data[step]).length;
   const targets: Record<Step, string> = {
     profile: "/settings/profile", payments: "/settings/profile#payments", upload: "/catalog?create=1&setup=1",
     license: data.beatId ? `/catalog?edit=${data.beatId}&tab=licenses&setup=1` : "/catalog?create=1&tab=licenses&setup=1",
@@ -42,9 +44,9 @@ export function ProducerSetupGuide() {
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h2 id="producer-setup-title" className="text-lg font-bold text-slate-900 dark:text-white">{t("setupTitle")}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("setupIntro")}</p></div>
-      <span className="text-sm font-semibold" aria-live="polite">{t("setupProgress").replace("{done}", completed.toLocaleString(language)).replace("{total}", setupSteps.length.toLocaleString(language))}</span>
+      <span className="text-sm font-semibold" aria-live="polite">{t("setupProgress").replace("{done}", completed.toLocaleString(language)).replace("{total}", visibleSteps.length.toLocaleString(language))}</span>
     </div>
-    <div role="progressbar" aria-label={t("setupTitle")} aria-valuenow={completed} aria-valuemin={0} aria-valuemax={setupSteps.length} className="mt-4 h-1.5 overflow-hidden rounded-full bg-lime-200 dark:bg-lime-900"><div className="h-full rounded-full bg-lime-600" style={{ width: `${completed / setupSteps.length * 100}%` }} /></div>
+    <div role="progressbar" aria-label={t("setupTitle")} aria-valuenow={completed} aria-valuemin={0} aria-valuemax={visibleSteps.length} className="mt-4 h-1.5 overflow-hidden rounded-full bg-lime-200 dark:bg-lime-900"><div className="h-full rounded-full bg-lime-600" style={{ width: `${completed / visibleSteps.length * 100}%` }} /></div>
     <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div><p className="font-semibold text-slate-900 dark:text-white">{t(`setup_${next}`)}</p>
         <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{t(`setup_${next}_hint`)}</p>
@@ -54,7 +56,7 @@ export function ProducerSetupGuide() {
       {next === "share" ? <SetupRequirement requirement="copyStore"><button type="button" disabled={sharing} onClick={() => void share()} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{sharing ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}{t("setupCopyStore")}</button></SetupRequirement> : <Link to={target} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">{t("setupContinue")}<ArrowRight size={16} /></Link>}
     </div>
     <details className="mt-4 text-sm"><summary className="cursor-pointer font-medium">{t("setupAllSteps")}</summary>
-      <ol className="mt-3 grid gap-3 sm:grid-cols-2">{setupSteps.map((step) => <li key={step} className="min-w-0 rounded-lg border border-lime-200 p-3 dark:border-lime-900">
+      <ol className="mt-3 grid gap-3 sm:grid-cols-2">{visibleSteps.map((step) => <li key={step} className="min-w-0 rounded-lg border border-lime-200 p-3 dark:border-lime-900">
         <div className="flex items-center gap-2">{data[step] ? <CheckCircle2 size={16} className="shrink-0 text-lime-700" aria-hidden="true" /> : <Circle size={16} className="shrink-0" aria-hidden="true" />}
           {data[step] ? <span className="text-slate-500 dark:text-slate-400">{t(`setup_${step}`)}</span> : <Link className="font-semibold underline-offset-4 hover:underline" to={targets[step]}>{t(`setup_${step}`)}</Link>}
           <span className="sr-only">{data[step] ? t("setupDone") : t("setupPending")}</span></div>
